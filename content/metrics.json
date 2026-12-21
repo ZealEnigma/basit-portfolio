@@ -16,7 +16,8 @@
       { "value": "9", "label": "Study destinations, UK and Europe, one shared core" },
       { "value": "500+", "label": "Agent and partner organisations onboarding" },
       { "value": "300,000+", "label": "Student records held" },
-      { "value": "1 → 9", "label": "Destinations added in six months" }
+      { "value": "1 → 9", "label": "Destinations added in six months" },
+      { "value": "4", "label": "Interface languages: English, French, Arabic, Turkish" }
     ],
     "lastUpdated": "",
     "showLastUpdated": false

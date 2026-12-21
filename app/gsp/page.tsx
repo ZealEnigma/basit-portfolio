@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const STATUS_COLOUR: Record<Status, string> = {
   Live: "var(--ink)",
   "Rolling out": "var(--ink)",
-  "Launching soon": "var(--red-text)",
+  Launching: "var(--red-text)",
   "In delivery": "var(--red-text)",
   "In build": "var(--red-text)",
   Specified: "var(--muted)",

@@ -12,7 +12,7 @@ import writingJson from "@/content/writing.json";
 import workWithMeJson from "@/content/work-with-me.json";
 
 /** The fixed status vocabulary. Keep in step with the dropdown in .pages.yml. */
-export const STATUSES = ["Live", "Launching soon", "Rolling out", "In delivery", "In build", "Specified", "Planned"] as const;
+export const STATUSES = ["Live", "Launching", "Rolling out", "In delivery", "In build", "Specified", "Planned"] as const;
 export type Status = (typeof STATUSES)[number];
 
 export type Part = "Designed" | "Specified" | "Led" | "Implemented" | "Hired";
@@ -55,10 +55,12 @@ export type AiItem = {
   title: string;
   organisation?: string;
   status: Status;
+  highlight?: boolean;
   description: string;
   stack?: string[];
   link?: string;
   image?: string;
+  imageShape?: "landscape" | "portrait";
 };
 
 export const site = siteJson;
@@ -71,9 +73,20 @@ export const caseStudy = caseStudyJson as Omit<CaseStudyJson, "myPart" | "commis
   studentPortal: WithParts<CaseStudyJson["studentPortal"]>;
   emailAutomation: WithParts<CaseStudyJson["emailAutomation"]>;
 };
-export const gspModules = modulesJson as Updated & { modules: Module[] };
-export const projects = projectsJson as Updated & { professional: Project[]; independent: Project[] };
-export const aiWork = aiJson as Omit<typeof aiJson, "items"> & { items: AiItem[] };
+// The CMS may leave out a list that was emptied, so lists are defaulted here.
+const rawModules = modulesJson as Updated & { modules: Module[] };
+export const gspModules = { ...rawModules, modules: rawModules.modules.map((m) => ({ ...m, myPart: m.myPart ?? [] })) };
+
+const rawProjects = projectsJson as Updated & { professional?: Project[]; independent?: Project[] };
+const withLists = (p: Project): Project => ({ ...p, status: p.status ?? [], stack: p.stack ?? [] });
+export const projects = {
+  ...rawProjects,
+  professional: (rawProjects.professional ?? []).map(withLists),
+  independent: (rawProjects.independent ?? []).map(withLists),
+};
+
+const rawAi = aiJson as Omit<typeof aiJson, "items"> & { items?: AiItem[] };
+export const aiWork = { ...rawAi, items: rawAi.items ?? [] };
 export const writing = writingJson;
 export const workWithMe = workWithMeJson;
 
@@ -102,6 +115,7 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 
 /** "2026-08-10" to "10 Aug 2026". Fixed month names so the output never depends on the build machine's locale data. */
 export function formatDate(iso: string): string {
+  if (!iso) return "";
   const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
   if (!y || !m || !d) return iso;
   return `${String(d).padStart(2, "0")} ${MONTHS[m - 1]} ${y}`;

@@ -76,7 +76,7 @@ export function LastUpdated({ lastUpdated, showLastUpdated }: { lastUpdated?: st
   if (!showLastUpdated || !lastUpdated) return null;
   return (
     <p className="caption" style={{ margin: 0, color: "var(--muted)" }}>
-      Last updated {formatDate(lastUpdated)}
+      {`Last updated ${formatDate(lastUpdated)}`}
     </p>
   );
 }

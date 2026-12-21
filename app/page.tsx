@@ -151,41 +151,7 @@ export default function Home() {
         </div>
         <div className="ruled cols-300">
           {projects.professional.map((w) => (
-            <article key={w.title} style={{ display: "flex", flexDirection: "column" }}>
-              <div
-                className="hatch"
-                style={{ height: 230, margin: "12px 12px 0", border: "1px solid var(--ink)", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", padding: w.imageShape === "portrait" ? "14px 0" : 0 }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={w.image}
-                  alt={`${w.title} screen`}
-                  loading="lazy"
-                  className="shot"
-                  tabIndex={0}
-                  style={
-                    w.imageShape === "portrait"
-                      ? { height: "100%", width: "auto", display: "block", border: "1.5px solid var(--ink)", borderRadius: 14 }
-                      : { width: "100%", height: "100%", objectFit: "cover", objectPosition: "left top", display: "block" }
-                  }
-                />
-              </div>
-              <div style={{ padding: "16px 18px 20px", display: "flex", flexDirection: "column", gap: 10, flex: 1 }}>
-                <div className="caption" style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
-                  <span>
-                    {w.organisation}
-                  </span>
-                  <span className={`stamp${w.highlight ? " red" : ""}`}>{projectStamp(w)}</span>
-                </div>
-                <h3 className="wide" style={{ margin: 0, fontWeight: 700, fontSize: 21, fontStretch: "112%" }}>
-                  {w.title}
-                </h3>
-                <p style={{ margin: 0, fontSize: 15, lineHeight: 1.55, color: "#2e2e2b", flex: 1 }}>{w.description}</p>
-                <div className="caption" style={{ color: "var(--muted)", borderTop: "1px dashed #9a9d9e", paddingTop: 8 }}>
-                  Materials: {w.stack.join(", ")}
-                </div>
-              </div>
-            </article>
+            <ProjectCard key={w.title} card={{ ...w, stamp: projectStamp(w) }} />
           ))}
         </div>
 
@@ -296,7 +262,18 @@ export default function Home() {
             </div>
           </figure>
         </div>
-        {/* AI_ITEMS */}
+        {aiWork.items.length ? (
+          <>
+            <div className="tag" style={{ fontWeight: 600, marginBottom: -12 }}>
+              {aiWork.itemsHeading}
+            </div>
+            <div className="ruled cols-300">
+              {aiWork.items.map((a) => (
+                <ProjectCard key={a.title} card={{ ...a, stamp: a.status, highlight: a.highlight ?? true }} />
+              ))}
+            </div>
+          </>
+        ) : null}
         <LastUpdated {...aiWork} />
       </section>
 
@@ -446,5 +423,59 @@ export default function Home() {
         </footer>
       </section>
     </Sheet>
+  );
+}
+
+type Card = {
+  title: string;
+  organisation?: string;
+  stamp: string;
+  highlight?: boolean;
+  image?: string;
+  imageShape?: "landscape" | "portrait";
+  description: string;
+  stack?: string[];
+};
+
+/** Project card: drawing frame for the screen, then a stamped title block. The frame is left out when there is no image. */
+function ProjectCard({ card: c }: { card: Card }) {
+  return (
+    <article style={{ display: "flex", flexDirection: "column" }}>
+      {c.image ? (
+        <div
+          className="hatch"
+          style={{ height: 230, margin: "12px 12px 0", border: "1px solid var(--ink)", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", padding: c.imageShape === "portrait" ? "14px 0" : 0 }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={c.image}
+            alt={`${c.title} screen`}
+            loading="lazy"
+            className="shot"
+            tabIndex={0}
+            style={
+              c.imageShape === "portrait"
+                ? { height: "100%", width: "auto", display: "block", border: "1.5px solid var(--ink)", borderRadius: 14 }
+                : { width: "100%", height: "100%", objectFit: "cover", objectPosition: "left top", display: "block" }
+            }
+          />
+        </div>
+      ) : null}
+      <div style={{ padding: "16px 18px 20px", display: "flex", flexDirection: "column", gap: 10, flex: 1 }}>
+        <div className="caption" style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
+          <span>{c.organisation}</span>
+          <span className={`stamp${c.highlight ? " red" : ""}`}>{c.stamp}</span>
+        </div>
+        <h3 className="wide" style={{ margin: 0, fontWeight: 700, fontSize: 21, fontStretch: "112%" }}>
+          {c.title}
+        </h3>
+        <p style={{ margin: 0, fontSize: 15, lineHeight: 1.55, color: "#2e2e2b", flex: 1 }}>{c.description}</p>
+        {c.stack?.length ? (
+          <div className="caption" style={{ color: "var(--muted)", borderTop: "1px dashed #9a9d9e", paddingTop: 8 }}>
+            Materials: {c.stack.join(", ")}
+          </div>
+        ) : null}
+      </div>
+    </article>
   );
 }

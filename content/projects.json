@@ -20,8 +20,8 @@
       "highlight": true,
       "image": "/drawing/monday-automations.webp",
       "imageShape": "landscape",
-      "description": "Built across the stack: Monday.com automations running commission statements, invoice documents and routing; Zapier connecting lead sources into the CRM; and now a Flow Builder inside GSP, built from scratch, with Claude calls behind a confidence gate and a human review queue.",
-      "stack": ["Monday.com", "Zapier", "GSP Flow Builder", "Claude API"],
+      "description": "Built across the stack: Monday.com automations running commission statements, invoice documents and routing; webhook integrations feeding lead sources into GSP; and now a Flow Builder inside GSP, built from scratch, with Claude calls behind a confidence gate and a human review queue.",
+      "stack": ["Monday.com", "webhooks", "GSP Flow Builder", "Claude API"],
       "link": ""
     },
     {

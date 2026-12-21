@@ -1,0 +1,22 @@
+{
+  "blocks": [
+    { "title": "What I have built", "text": "Automations on Monday.com and Zapier that run commission, invoicing and lead routing today. Now a Flow Builder inside GSP, with Claude designed in from the start under the controls below." },
+    { "title": "How I keep it honest", "text": "Schema-constrained outputs, a confidence threshold and a value limit. Anything below or above routes to a human review queue." },
+    { "title": "Tooling", "text": "Claude Code daily, with custom skills I author for the team. MCP for tool connection. RAG where retrieval beats context stuffing." },
+    { "title": "Where AI is not the answer", "text": "Anything with a correct answer and a stable rule. Partial payments and duplicate transactions are deterministic problems." }
+  ],
+  "recordFlow": {
+    "title": "How a record gets written",
+    "steps": [
+      { "title": "Model output", "detail": "Claude via API" },
+      { "title": "Schema constrained", "detail": "Defined fields, no free text" },
+      { "title": "Confidence gate", "detail": "Threshold and value limit" }
+    ],
+    "passLabel": "Writes to record",
+    "holdLabel": "Human review queue",
+    "note": "Patterns seen twice become deterministic rules. The model’s surface area shrinks over time."
+  },
+  "items": [],
+  "lastUpdated": "",
+  "showLastUpdated": false
+}

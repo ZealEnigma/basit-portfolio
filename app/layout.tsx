@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
-// Self-hosted fonts: Archivo with its width axis (display type at 125% width,
-// body at 100%) and IBM Plex Mono for drawing labels.
-import "@fontsource-variable/archivo/wdth.css";
+// Self-hosted fonts: Spectral for headlines, IBM Plex Sans for body text and
+// IBM Plex Mono for labels, references, statuses, captions and dates.
+import "@fontsource/spectral/400.css";
+import "@fontsource/spectral/500.css";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
-import "@fontsource/ibm-plex-mono/600.css";
 import "./globals.css";
 import { site } from "@/lib/content";
 

@@ -1,0 +1,72 @@
+{
+  "labels": {
+    "problem": "Problem",
+    "approach": "Approach",
+    "outcome": "Outcome",
+    "myPart": "My part",
+    "status": "Status"
+  },
+  "items": [
+    {
+      "ref": "GSP-01",
+      "title": "The system of record a seven country business runs on",
+      "featured": true,
+      "photo": "london",
+      "link": "/gsp",
+      "problem": "Study Now ran two countries on spreadsheets, then Monday.com. It had seven markets to add, two audiences on one record (partner agents and students), UK and EU immigration rules, a sister company sharing the platform, and development held by an external partner.",
+      "approach": [
+        "I designed the platform from the operating model outwards: fixed application stages, a stage to owner map, per employee permissions and stage settings. I specified each module through HTML prototypes and briefs, governed every release, and moved development in house to a team I hired. A new destination became configuration, not a rebuild.",
+        "I also led the delivery of lead attribution from external platforms, with four attribution fields and upload, match and review before commit, so conversion and revenue can be tracked by source."
+      ],
+      "outcomeLabel": "",
+      "outcome": [
+        "1 to 9 study destinations in six months",
+        "300,000+ student records on one platform",
+        "500+ partner organisations onboarding through a six stage, AQF aligned flow",
+        "Annual enrolments from 200 to 1,500+, 2023 to 2026",
+        "Interface in English, French, Arabic and Turkish"
+      ],
+      "myPart": "Designed and led the platform; designed, specified and led the commission engine, dashboard and email automation; hired the development team.",
+      "status": "Pipeline, permissions, activity log, tasks, email automation and the agent portal live. Commission engine, international reports and duplicates log launching. Student portal launching.",
+      "stamp": ""
+    },
+    {
+      "ref": "OPS-02",
+      "title": "The Monday.com operating system",
+      "featured": false,
+      "photo": "",
+      "link": "",
+      "problem": "A growing business with every department on spreadsheets and no shared record.",
+      "approach": [
+        "I built every module on Monday.com myself, from admissions to the commission boards for university claims and agent payouts, and automated the repeat work."
+      ],
+      "outcomeLabel": "",
+      "outcome": [
+        "Every department on one system, 500+ agents trained, and the design that GSP was later built from."
+      ],
+      "myPart": "",
+      "status": "Live.",
+      "stamp": "Live"
+    },
+    {
+      "ref": "AI-03",
+      "title": "The AI Foundation",
+      "featured": false,
+      "photo": "",
+      "link": "",
+      "problem": "AI projects across the group needed one governed base instead of separate experiments.",
+      "approach": [
+        "A multi-tenant AI platform with Study Now, Platinum and Applyza as separate tenants, a dedicated AWS account restricted to the London region, and GitHub governance with two approvals, code owner review and required checks. Zero data retention has been requested from the model provider. I lead the apps that connect to it, including the interview simulator."
+      ],
+      "outcomeLabel": "Outcome so far",
+      "outcome": [
+        "168 automated tests and 13 of 16 acceptance criteria passed on its first staging run, with Milestone 1 sign-off pending."
+      ],
+      "myPart": "",
+      "status": "In delivery.",
+      "stamp": "In delivery"
+    }
+  ],
+  "lastUpdated": "",
+  "showLastUpdated": false
+}

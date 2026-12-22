@@ -1,0 +1,12 @@
+{
+  "note": "Not shown on the site. Kept from the previous design so it can be brought back.",
+  "principles": [
+    { "title": "A process nobody follows is worse than no process.", "description": "Weight of governance is not quality of governance. The test is whether people use it without being chased." },
+    { "title": "Go-live is the halfway point.", "description": "Every change ships with a rewritten SOP, a named owner and a check months later." },
+    { "title": "Run the manual process yourself first.", "description": "Documentation tells you how it should work. Doing it tells you where it breaks." },
+    { "title": "Holding a defensible no makes the yeses credible.", "description": "When demand exceeds capacity, the sequence is visible and the reasoning survives argument." },
+    { "title": "Automate the thing, do not absorb it into headcount.", "description": "Adding a person to repeatable, growing work is a decision to pay for it forever." },
+    { "title": "Half the inefficiency lives in the handoffs.", "description": "Every task in a swimlane and every step with a named owner surfaces more than the map itself." },
+    { "title": "Build capability, do not centralise it.", "description": "If the process only runs when I am in the room, I have built a dependency, not a system." }
+  ]
+}

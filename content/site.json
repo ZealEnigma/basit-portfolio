@@ -1,83 +1,26 @@
 {
   "name": "Basit Adekunle Azeez",
-  "role": "Operations, business systems and transformation leader",
+  "role": "Operations, business systems and AI adoption",
   "domain": "basitazeez.com",
   "copyrightYear": "2026",
   "seo": {
-    "title": "Basit Azeez | Operations, Business Systems and Transformation Leader",
-    "description": "I build the systems that let organisations scale, then stay until people use them. Seven countries, a team of twenty, four enterprise migrations, and GSP, a platform taken from ideation to the system of record."
-  },
-  "hero": {
-    "eyebrow": "Transformation · Systems · Operations",
-    "headline": "I build systems that",
-    "headlineEmphasis": "scale.",
-    "intro": "Then I stay until people actually use them. I work where transformation, operations, technology and organisational change meet; trained as an architect, I now design how organisations work and build the platforms they run on.",
-    "portrait": "/drawing/portrait.webp",
-    "portraitAlt": "Basit Azeez",
-    "portraitLabel": "Architect turned operator",
-    "location": "West Sussex, UK",
-    "cvUrl": "/Basit_Azeez_CV.pdf",
-    "lastUpdated": "",
-    "showLastUpdated": false
-  },
-  "capabilities": {
-    "note": "Each of these is backed by the work below.",
-    "items": [
-      { "title": "Transformation", "description": "Turning fragmented ways of working into structured operating models: intake, prioritisation, governance and reporting." },
-      { "title": "Business systems", "description": "Designing and implementing the systems that connect processes, information and people across a business." },
-      { "title": "Platforms and product delivery", "description": "Translating operational requirements into internal products, from prototype and specification to release." },
-      { "title": "Automation and AI", "description": "Using automation and AI to add capacity and improve workflows, with controls that keep people in charge." },
-      { "title": "Adoption and change", "description": "Making sure systems become part of how people actually work, and checking months later that they held." }
-    ],
-    "lastUpdated": "",
-    "showLastUpdated": false
-  },
-  "principles": {
-    "items": [
-      { "title": "A process nobody follows is worse than no process.", "description": "Weight of governance is not quality of governance. The test is whether people use it without being chased." },
-      { "title": "Go-live is the halfway point.", "description": "Every change ships with a rewritten SOP, a named owner and a check months later." },
-      { "title": "Run the manual process yourself first.", "description": "Documentation tells you how it should work. Doing it tells you where it breaks." },
-      { "title": "Holding a defensible no makes the yeses credible.", "description": "When demand exceeds capacity, the sequence is visible and the reasoning survives argument." },
-      { "title": "Automate the thing, do not absorb it into headcount.", "description": "Adding a person to repeatable, growing work is a decision to pay for it forever." },
-      { "title": "Half the inefficiency lives in the handoffs.", "description": "Every task in a swimlane and every step with a named owner surfaces more than the map itself." },
-      { "title": "Build capability, do not centralise it.", "description": "If the process only runs when I am in the room, I have built a dependency, not a system." }
-    ],
-    "callout": {
-      "label": "Adoption",
-      "text": "Most technology change fails after go-live, not before it. Adoption is the part I measure."
-    },
-    "lastUpdated": "",
-    "showLastUpdated": false
-  },
-  "bio": {
-    "title": "Two countries to seven",
-    "lead": "Most growing businesses hit the same wall. The way you operated in two markets does not scale to seven.",
-    "paragraphs": [
-      "The tools that worked when everyone sat together break down across time zones. The processes that felt fine at 20 people become the constraint at 100.",
-      "I trained as an architect in Nigeria and Germany, which is where the instinct for how systems fit together comes from. I moved into operations at Getir during its German expansion, then led the systems setup for a marketplace launch at Development Hub Consulting. I joined Study Now when it ran two countries on spreadsheets and built the technology and business systems function from nothing."
-    ],
-    "places": [
-      { "organisation": "Study Now", "location": "London", "years": "2023 to now", "description": "Built the technology, business systems and operations function from nothing, and GSP with it." },
-      { "organisation": "Getir", "location": "Germany", "years": "2021 to 2022", "description": "Founding operations team for the German market launch." },
-      { "organisation": "Development Hub Consulting", "location": "Germany", "years": "2020 to 2021", "description": "Operational and systems set-up for a marketplace launch." },
-      { "organisation": "Architecture", "location": "Nigeria and Germany", "years": "2010 to 2021", "description": "Trained and practised as an architect; MA at Hochschule Anhalt, Dessau." }
-    ],
-    "before": {
-      "label": "Existing · 2023",
-      "headline": "2 countries",
-      "description": "Nigeria and the UK, run entirely on spreadsheets. About 200 enrolments a year, fragmented manual workflows, no digital infrastructure to grow into new markets."
-    },
-    "after": {
-      "label": "As built · 2026",
-      "headline": "7 countries",
-      "description": "Nine offices, 100+ staff, 500+ recruitment agents, 300,000+ student records and 1,500+ enrolments a year, on a stack that never became the constraint."
-    },
-    "lastUpdated": "",
-    "showLastUpdated": false
+    "title": "Basit Azeez | Operations, Business Systems and AI Adoption",
+    "description": "I build the systems organisations scale on, then stay until people use them. Operations, business systems and AI adoption, from operating model to platform."
   },
   "contact": {
     "email": "azeezbasit700@gmail.com",
     "bookingUrl": "https://calendly.com/azeezbasit700/30min",
-    "linkedinUrl": "https://linkedin.com/in/basitadekunle"
-  }
+    "linkedinUrl": "https://linkedin.com/in/basitadekunle",
+    "cvUrl": "/Basit_Azeez_CV.pdf"
+  },
+  "actions": {
+    "downloadCv": "Download CV",
+    "bookCall": "Book 30 minutes",
+    "readCaseStudy": "Read the GSP case study",
+    "writeToMe": "Write to me",
+    "linkedin": "LinkedIn",
+    "home": "Home",
+    "skipToContent": "Skip to content"
+  },
+  "colophon": "Set in Spectral, IBM Plex Sans and IBM Plex Mono. Photographs by the author, as SPACEFITTER_FOTO. Kept current through a content system I built for myself."
 }

@@ -6,19 +6,14 @@
   "period": "Case study · GSP · Study Now · 2024 to now",
   "logo": "/drawing/gsp-logo.png",
   "logoAlt": "Global Student Pathway",
-  "homeSummary": "The system of record a seven-country business runs on, serving B2B and B2C alike: 500+ partner agents work through it daily, and a student portal for direct applicants is about to launch. Admissions across nine destinations, agent onboarding, reporting, and a commission engine that claims from institutions and pays agents and referral partners. I built every module on Monday.com from scratch first, then took GSP from ideation to the system of record and brought development in-house.",
-  "homeFigure": {
-    "image": "/drawing/gsp-application.webp",
-    "alt": "Live GSP application record with the ten-stage tracker, officers, deposit stage and messages",
-    "caption": "Live application record: ten stages, named owners, deposit and messages in one place",
-    "note": "More in the GSP case study"
-  },
   "hero": {
     "headline": "The system of record a seven-country business",
     "headlineEmphasis": "runs on.",
     "intro": "A proprietary admissions, partner and finance platform I took from ideation and HTML prototypes to production, then brought in-house. It serves both sides of the business: B2B, where 500+ partner agents submit and track their students’ applications and see their commission, and B2C, where students apply directly, with a student portal about to launch. Counsellors, compliance and finance work from the same record, and a new destination is configuration rather than a rebuild.",
     "lastUpdated": "",
-    "showLastUpdated": false
+    "showLastUpdated": false,
+    "label": "Overview",
+    "photo": "wembley"
   },
   "liveFigures": {
     "main": {
@@ -28,46 +23,163 @@
       "note": "Live system · test record"
     },
     "more": [
-      { "image": "/drawing/gsp-pipeline.webp", "alt": "Live GSP applications pipeline grouped by stage", "caption": "Applications pipeline, grouped by stage", "note": "" },
-      { "image": "/drawing/gsp-settings.webp", "alt": "GSP settings: permissions, checklists, mandatory fields and agent tiers", "caption": "Settings: permissions, checklists, mandatory fields, agent tiers. Configuration, not code", "note": "" }
+      {
+        "image": "/drawing/gsp-pipeline.webp",
+        "alt": "Live GSP applications pipeline grouped by stage",
+        "caption": "Applications pipeline, grouped by stage",
+        "note": ""
+      },
+      {
+        "image": "/drawing/gsp-settings.webp",
+        "alt": "GSP settings: permissions, checklists, mandatory fields and agent tiers",
+        "caption": "Settings: permissions, checklists, mandatory fields, agent tiers. Configuration, not code",
+        "note": ""
+      }
     ]
   },
   "problem": {
     "items": [
-      { "title": "Where it started", "description": "Two countries run on spreadsheets, then on Monday.com. It worked at that size, but every new destination brought its own application flow, visa regime and compliance rules, and the business was about to add seven." },
-      { "title": "Why it was hard", "description": "Two audiences on one record: 500+ partner agents on the B2B side and students applying directly on the B2C side. UK and EU immigration frameworks that differ stage by stage. A sister company sharing the platform. And an external development partner building it." },
-      { "title": "What was at stake", "description": "Commission reconstructed in Excel and email, and growth that would otherwise have meant hiring people to hold the process together rather than building a system that holds it." }
+      {
+        "title": "Where it started",
+        "description": "Two countries run on spreadsheets, then on Monday.com. It worked at that size, but every new destination brought its own application flow, visa regime and compliance rules, and the business was about to add seven."
+      },
+      {
+        "title": "Why it was hard",
+        "description": "Two audiences on one record: 500+ partner agents on the B2B side and students applying directly on the B2C side. UK and EU immigration frameworks that differ stage by stage. A sister company sharing the platform. And an external development partner building it."
+      },
+      {
+        "title": "What was at stake",
+        "description": "Commission reconstructed in Excel and email, and growth that would otherwise have meant hiring people to hold the process together rather than building a system that holds it."
+      }
     ],
     "lastUpdated": "",
-    "showLastUpdated": false
+    "showLastUpdated": false,
+    "title": "The problem"
   },
   "myPart": {
     "intro": "Developers wrote GSP’s code. I designed it, specified it and led the people who built it, and this is precise about which of those I did where. Where I designed and specified, developers built from HTML prototypes I made, so the screens on this page started as my prototypes.",
     "roles": [
-      { "role": "Designed", "meaning": "I conceived it and architected how it works." },
-      { "role": "Specified", "meaning": "I turned it into HTML prototypes and briefs that showed developers exactly what to build." },
-      { "role": "Led", "meaning": "I coordinated and governed the build, and signed off every release." },
-      { "role": "Implemented", "meaning": "I configured or built it myself." },
-      { "role": "Hired", "meaning": "I recruited the people who now build it." }
+      {
+        "role": "Designed",
+        "meaning": "I conceived it and architected how it works."
+      },
+      {
+        "role": "Specified",
+        "meaning": "I turned it into HTML prototypes and briefs that showed developers exactly what to build."
+      },
+      {
+        "role": "Led",
+        "meaning": "I coordinated and governed the build, and signed off every release."
+      },
+      {
+        "role": "Implemented",
+        "meaning": "I configured or built it myself."
+      },
+      {
+        "role": "Hired",
+        "meaning": "I recruited the people who now build it."
+      }
     ],
     "ownership": [
-      { "area": "Monday.com operating system", "myPart": ["Designed", "Implemented"], "description": "Every module built from scratch; the blueprint GSP was designed from." },
-      { "area": "GSP overall", "myPart": ["Designed", "Led"], "description": "From ideation to the system of record across seven markets." },
-      { "area": "Multi-destination pipeline", "myPart": ["Designed", "Led"], "description": "UK and EU flows on one shared core." },
-      { "area": "Agent portal and onboarding", "myPart": ["Designed", "Led"], "description": "The B2B side, rolling out across 500+ partners." },
-      { "area": "Student portal", "myPart": ["Designed", "Led"], "description": "The B2C side, launching soon." },
-      { "area": "Commission engine", "myPart": ["Designed", "Specified", "Led"], "description": "Claims from institutions, payouts to partners." },
-      { "area": "Dashboard and data health", "myPart": ["Designed", "Specified", "Led"], "description": "Role-curated reporting across nine destinations." },
-      { "area": "Email automation", "myPart": ["Designed", "Specified", "Led"], "description": "Admin-configured stage emails with a delivery log." },
-      { "area": "Flow Builder", "myPart": ["Led"], "description": "GSP’s own automation layer, in build." },
-      { "area": "Development team", "myPart": ["Led", "Hired"], "description": "Three software engineers, a QA engineer, a DevOps engineer and a designer." }
+      {
+        "area": "Monday.com operating system",
+        "myPart": [
+          "Designed",
+          "Implemented"
+        ],
+        "description": "Every module built from scratch; the blueprint GSP was designed from."
+      },
+      {
+        "area": "GSP overall",
+        "myPart": [
+          "Designed",
+          "Led"
+        ],
+        "description": "From ideation to the system of record across seven markets."
+      },
+      {
+        "area": "Multi-destination pipeline",
+        "myPart": [
+          "Designed",
+          "Led"
+        ],
+        "description": "UK and EU flows on one shared core."
+      },
+      {
+        "area": "Agent portal and onboarding",
+        "myPart": [
+          "Designed",
+          "Led"
+        ],
+        "description": "The B2B side, live for 500+ partners."
+      },
+      {
+        "area": "Student portal",
+        "myPart": [
+          "Designed",
+          "Led"
+        ],
+        "description": "The B2C side, launching soon."
+      },
+      {
+        "area": "Commission engine",
+        "myPart": [
+          "Designed",
+          "Specified",
+          "Led"
+        ],
+        "description": "Claims from institutions, payouts to partners."
+      },
+      {
+        "area": "Dashboard and data health",
+        "myPart": [
+          "Designed",
+          "Specified",
+          "Led"
+        ],
+        "description": "Role-curated reporting across nine destinations."
+      },
+      {
+        "area": "Email automation",
+        "myPart": [
+          "Designed",
+          "Specified",
+          "Led"
+        ],
+        "description": "Admin-configured stage emails with a delivery log."
+      },
+      {
+        "area": "Flow Builder",
+        "myPart": [
+          "Led"
+        ],
+        "description": "GSP’s own automation layer, in build."
+      },
+      {
+        "area": "Development team",
+        "myPart": [
+          "Led",
+          "Hired"
+        ],
+        "description": "Three software engineers, a QA engineer, a DevOps engineer and a designer."
+      }
     ],
     "lastUpdated": "",
-    "showLastUpdated": false
+    "showLastUpdated": false,
+    "title": "My part",
+    "columns": {
+      "area": "Area",
+      "myPart": "My part",
+      "description": "What it is"
+    }
   },
   "commission": {
     "moduleId": "commission-engine",
-    "myPart": ["Designed", "Specified", "Led"],
+    "myPart": [
+      "Designed",
+      "Specified",
+      "Led"
+    ],
     "headline": "Money in from institutions. Money out to partners. One source of truth.",
     "intro": "Commission is where an education business either knows its numbers or reconstructs them in Excel and email. I built it twice: first from scratch on Monday.com, alongside every other module the business ran on there, and now as a native GSP module that reads straight from the application, so a claim is always true to the state of the student it belongs to.",
     "phases": [
@@ -75,106 +187,252 @@
         "label": "Phase 1 · Built from scratch on Monday.com",
         "highlight": false,
         "items": [
-          { "title": "Enrolled boards, by intake", "description": "Claiming commission from universities and pathway providers, with a Finance View that set the column standard." },
-          { "title": "Agents Commission board", "description": "Paying agents and referral partners for the students they brought in." }
+          {
+            "title": "Enrolled boards, by intake",
+            "description": "Claiming commission from universities and pathway providers, with a Finance View that set the column standard."
+          },
+          {
+            "title": "Agents Commission board",
+            "description": "Paying agents and referral partners for the students they brought in."
+          }
         ]
       },
       {
         "label": "Phase 2 · Native in GSP",
         "highlight": true,
         "items": [
-          { "title": "Commission Claims", "description": "Institution claims, grouped by university or admission provider, with currency following the institution’s region and the invoicing company set per institution." },
-          { "title": "Agents and Partners", "description": "Agents, who see their claims in the GSP agent portal, and referral partners, who have no login but must still be paid and stay visible." }
+          {
+            "title": "Commission Claims",
+            "description": "Institution claims, grouped by university or admission provider, with currency following the institution’s region and the invoicing company set per institution."
+          },
+          {
+            "title": "Agents and Partners",
+            "description": "Agents, who see their claims in the GSP agent portal, and referral partners, who have no login but must still be paid and stay visible."
+          }
         ]
       }
     ],
     "figures": [
-      { "image": "/drawing/monday-commission-board.webp", "alt": "Agents Commission board on Monday.com, grouped by claim stage", "caption": "Phase 1 as built · Agents Commission board: request to verified to invoiced to paid", "note": "" },
-      { "image": "/drawing/monday-automations.webp", "alt": "Automations on the Agents Commission board", "caption": "Phase 1 as built · 22 automations: statements, invoice documents, routing, notifications", "note": "" }
+      {
+        "image": "/drawing/monday-commission-board.webp",
+        "alt": "Agents Commission board on Monday.com, grouped by claim stage",
+        "caption": "Phase 1 as built · Agents Commission board: request to verified to invoiced to paid",
+        "note": ""
+      },
+      {
+        "image": "/drawing/monday-automations.webp",
+        "alt": "Automations on the Agents Commission board",
+        "caption": "Phase 1 as built · 22 automations: statements, invoice documents, routing, notifications",
+        "note": ""
+      }
     ],
     "flows": [
       {
         "label": "Flow A · Claiming from institutions",
         "highlight": false,
         "steps": [
-          { "title": "Enters from CAS Review", "description": "Enrolment is the default view. Drop Out with CAS never enters, since it can never be commissioned." },
-          { "title": "Mirrors the record", "description": "Student, course, intake and year stay in step with the Application and Institution modules." },
-          { "title": "Calculates, stays editable", "description": "Any value can be rewritten; every dependent figure recalculates." },
-          { "title": "Invoices correctly", "description": "Invoicing company and currency follow the institution." },
-          { "title": "Settles in place", "description": "Part and full payments on the claim itself, exported for Finance in one download." }
+          {
+            "title": "Enters from CAS Review",
+            "description": "Enrolment is the default view. Drop Out with CAS never enters, since it can never be commissioned."
+          },
+          {
+            "title": "Mirrors the record",
+            "description": "Student, course, intake and year stay in step with the Application and Institution modules."
+          },
+          {
+            "title": "Calculates, stays editable",
+            "description": "Any value can be rewritten; every dependent figure recalculates."
+          },
+          {
+            "title": "Invoices correctly",
+            "description": "Invoicing company and currency follow the institution."
+          },
+          {
+            "title": "Settles in place",
+            "description": "Part and full payments on the claim itself, exported for Finance in one download."
+          }
         ]
       },
       {
         "label": "Flow B · Paying agents and referral partners",
         "highlight": true,
         "steps": [
-          { "title": "Statement issued", "description": "What is paid and what is owed, per partner." },
-          { "title": "Accept, dispute or reject", "description": "With reasons, modelled on the agent contract flow." },
-          { "title": "Reissued until settled", "description": "A revised statement replaces the email thread." },
-          { "title": "Half or full payment", "description": "Kept simple, with no approval chain, since the flow runs both ways." },
-          { "title": "Visible on both sides", "description": "Agents see Expected, Pending, Paid and Under Review in their portal." }
+          {
+            "title": "Statement issued",
+            "description": "What is paid and what is owed, per partner."
+          },
+          {
+            "title": "Accept, dispute or reject",
+            "description": "With reasons, modelled on the agent contract flow."
+          },
+          {
+            "title": "Reissued until settled",
+            "description": "A revised statement replaces the email thread."
+          },
+          {
+            "title": "Half or full payment",
+            "description": "Kept simple, with no approval chain, since the flow runs both ways."
+          },
+          {
+            "title": "Visible on both sides",
+            "description": "Agents see Expected, Pending, Paid and Under Review in their portal."
+          }
         ]
       }
     ],
     "rules": [
-      { "title": "One source of truth", "description": "Always referenceable, always true to the state of the application." },
-      { "title": "Built for both directions", "description": "Ready for a future institution interface so universities can see claim status too." },
-      { "title": "Finance sees what it needs", "description": "Including the CAS, linked from each claim." },
-      { "title": "GSP’s own language", "description": "List or grouped by institution, with filters that match the rest of the platform." }
+      {
+        "title": "One source of truth",
+        "description": "Always referenceable, always true to the state of the application."
+      },
+      {
+        "title": "Built for both directions",
+        "description": "Ready for a future institution interface so universities can see claim status too."
+      },
+      {
+        "title": "Finance sees what it needs",
+        "description": "Including the CAS, linked from each claim."
+      },
+      {
+        "title": "GSP’s own language",
+        "description": "List or grouped by institution, with filters that match the rest of the platform."
+      }
     ],
     "lastUpdated": "",
-    "showLastUpdated": false
+    "showLastUpdated": false,
+    "title": "Commission",
+    "stampPrefix": "GSP module"
   },
   "studentPortal": {
     "moduleId": "student-portal",
-    "myPart": ["Designed", "Led"],
+    "myPart": [
+      "Designed",
+      "Led"
+    ],
     "headline": "The B2C front door, built on the same record staff and agents use.",
     "intro": "Students see exactly what the CRM knows: every application across the UK and EU pipelines on its own stepper, the actions their team has asked of them, and updates from institutions kept separate from tasks. Designed from a live sweep of GSP so the portal never shows a stage or a status the platform does not hold.",
-    "mainFigure": { "image": "/drawing/portal-applications.webp", "alt": "GSP student portal, Applications page with three applications across the UK and EU pipelines", "caption": "Applications: UK and EU pipelines, one stepper each", "note": "Prototype v8 · test data" },
+    "mainFigure": {
+      "image": "/drawing/portal-applications.webp",
+      "alt": "GSP student portal, Applications page with three applications across the UK and EU pipelines",
+      "caption": "Applications: UK and EU pipelines, one stepper each",
+      "note": "Prototype v8 · test data"
+    },
     "figures": [
-      { "image": "/drawing/portal-home.webp", "alt": "Student portal home with action-needed requests and updates", "caption": "Home: actions raised by staff, updates from institutions", "note": "" },
-      { "image": "/drawing/portal-courses.webp", "alt": "Student portal course finder across nine destinations", "caption": "Courses: search, shortlist and quick apply", "note": "" }
+      {
+        "image": "/drawing/portal-home.webp",
+        "alt": "Student portal home with action-needed requests and updates",
+        "caption": "Home: actions raised by staff, updates from institutions",
+        "note": ""
+      },
+      {
+        "image": "/drawing/portal-courses.webp",
+        "alt": "Student portal course finder across nine destinations",
+        "caption": "Courses: search, shortlist and quick apply",
+        "note": ""
+      }
     ],
     "lastUpdated": "",
-    "showLastUpdated": false
+    "showLastUpdated": false,
+    "title": "Student portal"
   },
   "emailAutomation": {
     "moduleId": "email-automation",
-    "myPart": ["Designed", "Specified", "Led"],
+    "myPart": [
+      "Designed",
+      "Specified",
+      "Led"
+    ],
     "headline": "From hard-coded rules to emails an admin can configure, and audit.",
     "intro": "Every stage email used to live in code. Now an admin builds it inside GSP’s existing Add Template steps: what it says, the moment it fires, who receives it and from which sender. Before saving, the template states in one plain sentence what it will do and is tested against sample applications, and a delivery log records what was sent, what fell back, and what did not fire and why.",
-    "mainFigure": { "image": "/drawing/email-review.webp", "alt": "Edit Template, Review and test step, with a plain-language summary of what the template will do", "caption": "Review and test: the template explains itself before it is saved", "note": "Prototype · sample data" },
+    "mainFigure": {
+      "image": "/drawing/email-review.webp",
+      "alt": "Edit Template, Review and test step, with a plain-language summary of what the template will do",
+      "caption": "Review and test: the template explains itself before it is saved",
+      "note": "Prototype · sample data"
+    },
     "figures": [
-      { "image": "/drawing/email-templates.webp", "alt": "Templates grouped by the pipeline moment that sends them", "caption": "Templates grouped by the moment that sends them", "note": "" },
-      { "image": "/drawing/email-log.webp", "alt": "Delivery log showing sent, not fired and failed emails with reasons", "caption": "Delivery log: sent, not fired, failed, with the reason", "note": "" }
+      {
+        "image": "/drawing/email-templates.webp",
+        "alt": "Templates grouped by the pipeline moment that sends them",
+        "caption": "Templates grouped by the moment that sends them",
+        "note": ""
+      },
+      {
+        "image": "/drawing/email-log.webp",
+        "alt": "Delivery log showing sent, not fired and failed emails with reasons",
+        "caption": "Delivery log: sent, not fired, failed, with the reason",
+        "note": ""
+      }
     ],
     "lastUpdated": "",
-    "showLastUpdated": false
+    "showLastUpdated": false,
+    "title": "Email automation"
   },
   "adoption": {
     "items": [
-      { "title": "Staff", "description": "Counsellors, QA, admissions, visa, compliance and finance work the same record every day, with configuration in settings rather than code." },
-      { "title": "Partners", "description": "500+ agent organisations onboarding through a six-stage, AQF-aligned flow, managing their own student pipelines." },
-      { "title": "Students", "description": "A student portal for direct applicants, launching soon, showing only what the platform actually holds." },
-      { "title": "Checked, not assumed", "description": "Every change ships with rewritten guidance and a named owner, and I come back to check that the old workaround has not returned." }
+      {
+        "title": "Staff",
+        "description": "Counsellors, QA, admissions, visa, compliance and finance work the same record every day, with configuration in settings rather than code."
+      },
+      {
+        "title": "Partners",
+        "description": "500+ agent organisations onboarding through a six-stage, AQF-aligned flow, managing their own student pipelines."
+      },
+      {
+        "title": "Students",
+        "description": "A student portal for direct applicants, launching soon, showing only what the platform actually holds."
+      },
+      {
+        "title": "Checked, not assumed",
+        "description": "Every change ships with rewritten guidance and a named owner, and I come back to check that the old workaround has not returned."
+      }
     ],
     "lastUpdated": "",
-    "showLastUpdated": false
+    "showLastUpdated": false,
+    "title": "Adoption and outcome"
   },
   "method": {
     "items": [
-      { "title": "Run it live", "description": "Study the live instance and the people using it first." },
-      { "title": "Agree in conversation", "description": "Settle the enhancement set before any artefact." },
-      { "title": "Prototype in HTML", "description": "Clickable and realistic, iterated until the shape is obvious." },
-      { "title": "Write the brief", "description": "Data points, queries and acceptance checks for the developers." },
-      { "title": "Sign off and measure", "description": "Accept the release, then check months later that it held." }
+      {
+        "title": "Run it live",
+        "description": "Study the live instance and the people using it first."
+      },
+      {
+        "title": "Agree in conversation",
+        "description": "Settle the enhancement set before any artefact."
+      },
+      {
+        "title": "Prototype in HTML",
+        "description": "Clickable and realistic, iterated until the shape is obvious."
+      },
+      {
+        "title": "Write the brief",
+        "description": "Data points, queries and acceptance checks for the developers."
+      },
+      {
+        "title": "Sign off and measure",
+        "description": "Accept the release, then check months later that it held."
+      }
     ],
     "lastUpdated": "",
-    "showLastUpdated": false
+    "showLastUpdated": false,
+    "title": "How each module gets made"
   },
   "footer": {
     "eyebrow": "B2B and B2C · Walkthrough on request",
     "headline": "Used by staff, partner agents and, soon, students.",
-    "text": "I am glad to walk through the platform, the prototypes and the thinking behind any module on a call."
+    "text": "I am glad to walk through the platform, the prototypes and the thinking behind any module on a call.",
+    "ctaLabel": "Book a walkthrough",
+    "backLabel": "Back to home"
+  },
+  "moduleTable": {
+    "title": "Every module",
+    "columns": {
+      "ref": "Ref",
+      "module": "Module",
+      "scope": "Scope",
+      "myPart": "My part",
+      "status": "Status"
+    }
   }
 }

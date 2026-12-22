@@ -1,33 +1,48 @@
 {
-  "headline": {
-    "items": [
-      { "value": "200 → 1,500+", "label": "Annual enrolments, 2023 to 2026" },
-      { "value": "2 → 7", "label": "Countries running on the systems, 2023 to 2026" },
-      { "value": "1 → 9", "label": "Study destinations on GSP, in six months" },
-      { "value": "£500k+", "label": "Technology and operations budget owned" },
-      { "value": "20", "label": "Team led, incl. engineers and analysts in roles that did not exist" },
-      { "value": "4", "label": "Enterprise migrations, Excel to Monday.com to GSP" }
-    ],
-    "lastUpdated": "",
-    "showLastUpdated": false
-  },
   "gsp": {
     "items": [
-      { "value": "9", "label": "Study destinations, UK and Europe, one shared core" },
-      { "value": "500+", "label": "Agent and partner organisations onboarding" },
-      { "value": "300,000+", "label": "Student records held" },
-      { "value": "1 → 9", "label": "Destinations added in six months" },
-      { "value": "4", "label": "Interface languages: English, French, Arabic, Turkish" }
+      {
+        "value": "9",
+        "label": "Study destinations, UK and Europe, one shared core"
+      },
+      {
+        "value": "500+",
+        "label": "Agent and partner organisations onboarding"
+      },
+      {
+        "value": "300,000+",
+        "label": "Student records held"
+      },
+      {
+        "value": "1 → 9",
+        "label": "Destinations added in six months"
+      },
+      {
+        "value": "4",
+        "label": "Interface languages: English, French, Arabic, Turkish"
+      }
     ],
     "lastUpdated": "",
     "showLastUpdated": false
   },
   "gspOutcomes": {
     "items": [
-      { "value": "200 → 1,500+", "label": "Annual enrolments, 2023 to 2026" },
-      { "value": "1 → 9", "label": "Study destinations live on GSP in six months" },
-      { "value": "300,000+", "label": "Student records held on one platform" },
-      { "value": "In-house", "label": "Development moved from an external partner to a team I hired" }
+      {
+        "value": "200 → 1,500+",
+        "label": "Annual enrolments, 2023 to 2026"
+      },
+      {
+        "value": "1 → 9",
+        "label": "Study destinations live on GSP in six months"
+      },
+      {
+        "value": "300,000+",
+        "label": "Student records held on one platform"
+      },
+      {
+        "value": "In-house",
+        "label": "Development moved from an external partner to a team I hired"
+      }
     ],
     "lastUpdated": "",
     "showLastUpdated": false

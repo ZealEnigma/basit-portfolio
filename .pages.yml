@@ -13,9 +13,16 @@ settings:
       update: "Content: update {path} (via Pages CMS)"
 
 media:
-  input: public/drawing
-  output: /drawing
-  categories: [image]
+  - name: photos
+    label: Photographs
+    input: public/photos
+    output: /photos
+    categories: [image]
+  - name: screenshots
+    label: Screenshots
+    input: public/drawing
+    output: /drawing
+    categories: [image]
 
 components:
   # Keep in step with STATUSES in lib/content.ts.
@@ -27,7 +34,7 @@ components:
   statuses:
     type: select
     label: Status
-    description: Pick one or more. Shown together on the card, for example "Live · In build".
+    description: Pick one or more.
     options:
       multiple: true
       values: [Live, Launching, Rolling out, In delivery, In build, Specified, Planned]
@@ -37,6 +44,26 @@ components:
     options:
       multiple: true
       values: [Designed, Specified, Led, Implemented, Hired]
+  action:
+    type: select
+    label: Button
+    options:
+      values:
+        - { value: downloadCv, label: Download CV }
+        - { value: bookCall, label: Book 30 minutes }
+        - { value: readCaseStudy, label: Read the GSP case study }
+        - { value: writeToMe, label: Write to me }
+        - { value: linkedin, label: LinkedIn }
+  photoId:
+    type: select
+    label: Photograph
+    description: One of the photographs in "Photographs".
+    options:
+      values: [portrait, stpauls, london, dessau-theatre, dessau-church, bognor, wembley]
+  sectionLabel:
+    type: string
+    label: Section label
+    description: The mono label in the left margin. The number is added automatically.
   lastUpdated:
     type: date
     label: Last updated
@@ -54,7 +81,7 @@ components:
   figure:
     type: object
     fields:
-      - { name: image, type: image }
+      - { name: image, type: image, options: { media: screenshots } }
       - { name: alt, label: Alt text, type: string, description: Describes the image for screen readers. }
       - { name: caption, type: string }
       - { name: note, type: string, description: Optional text on the right of the caption. }
@@ -66,7 +93,7 @@ components:
         type: object
         list: { collapsible: { collapsed: true, summary: "{fields.value} · {fields.label}" } }
         fields:
-          - { name: value, type: string, required: true, description: "For example 1,500+ or 200 → 1,500+" }
+          - { name: value, type: string, required: true, description: "For example 1,500+ or 1 → 9" }
           - { name: label, type: string, required: true }
       - { name: lastUpdated, component: lastUpdated }
       - { name: showLastUpdated, component: showLastUpdated }
@@ -74,11 +101,11 @@ components:
     type: object
     fields:
       - { name: title, type: string, required: true }
-      - { name: organisation, type: string, description: Small label at the top of the card, for example Study Now or Internal. }
+      - { name: organisation, type: string }
       - { name: status, component: statuses }
-      - { name: statusLabel, label: Status label override, type: string, description: Optional. Replaces the status on the card, for example "Internal". Leave empty to show the status. }
-      - { name: highlight, label: Highlight in red, type: boolean, default: false }
-      - { name: image, type: image }
+      - { name: note, type: string, description: Optional short note shown with the status, for example "Internal". }
+      - { name: highlight, label: Highlight, type: boolean, default: false }
+      - { name: image, type: image, options: { media: screenshots } }
       - name: imageShape
         label: Image shape
         type: select
@@ -86,17 +113,17 @@ components:
         options:
           values: [{ value: landscape, label: Landscape (desktop screen) }, { value: portrait, label: Portrait (phone screen) }]
       - { name: description, type: text, required: true }
-      - { name: stack, label: Stack, type: string, list: true, description: Shown as "Materials" on the card. }
+      - { name: stack, label: Stack, type: string, list: true }
       - { name: link, type: string, description: "Optional. Full URL, for example https://shuqs.vercel.app" }
 
 content:
   - name: site
-    label: Site, hero and bio
+    label: Site and contact
     type: file
     path: content/site.json
     fields:
       - { name: name, type: string, required: true }
-      - { name: role, type: string }
+      - { name: role, type: string, description: Short line used on the social sharing image. }
       - { name: domain, type: string }
       - { name: copyrightYear, label: Copyright year, type: string }
       - name: seo
@@ -105,84 +132,215 @@ content:
         fields:
           - { name: title, type: string }
           - { name: description, type: text }
-      - name: hero
-        type: object
-        fields:
-          - { name: eyebrow, type: string, description: Small line above the headline. }
-          - { name: headline, type: string }
-          - { name: headlineEmphasis, label: Headline end (circled in red), type: string }
-          - { name: intro, type: text }
-          - { name: portrait, type: image }
-          - { name: portraitAlt, label: Portrait alt text, type: string }
-          - { name: portraitLabel, label: Portrait label, type: string }
-          - { name: location, type: string }
-          - { name: cvUrl, label: CV file, type: string, readonly: true, description: The CV PDF is managed outside the CMS. }
-          - { name: lastUpdated, component: lastUpdated }
-          - { name: showLastUpdated, component: showLastUpdated }
-      - name: capabilities
-        label: What I do
-        type: object
-        fields:
-          - { name: items, label: Capabilities, component: item, list: { collapsible: { collapsed: true, summary: "{fields.title}" } } }
-          - { name: note, type: string }
-          - { name: lastUpdated, component: lastUpdated }
-          - { name: showLastUpdated, component: showLastUpdated }
-      - name: principles
-        label: How I work
-        type: object
-        fields:
-          - { name: items, label: Principles, component: item, list: { collapsible: { collapsed: true, summary: "{fields.title}" } } }
-          - name: callout
-            label: Closing note
-            type: object
-            fields:
-              - { name: label, type: string }
-              - { name: text, type: text }
-          - { name: lastUpdated, component: lastUpdated }
-          - { name: showLastUpdated, component: showLastUpdated }
-      - name: bio
-        label: Bio
-        type: object
-        fields:
-          - { name: title, type: string }
-          - { name: lead, type: text }
-          - { name: paragraphs, type: text, list: true }
-          - name: places
-            label: Where I have worked
-            type: object
-            list: { collapsible: { collapsed: true, summary: "{fields.organisation}" } }
-            fields:
-              - { name: organisation, type: string, required: true }
-              - { name: location, type: string }
-              - { name: years, type: string }
-              - { name: description, type: text }
-          - name: before
-            type: object
-            fields:
-              - { name: label, type: string }
-              - { name: headline, type: string }
-              - { name: description, type: text }
-          - name: after
-            type: object
-            fields:
-              - { name: label, type: string }
-              - { name: headline, type: string }
-              - { name: description, type: text }
-          - { name: lastUpdated, component: lastUpdated }
-          - { name: showLastUpdated, component: showLastUpdated }
       - name: contact
         type: object
         fields:
           - { name: email, type: string }
           - { name: bookingUrl, label: Booking link, type: string }
           - { name: linkedinUrl, label: LinkedIn URL, type: string }
+          - { name: cvUrl, label: CV file, type: string, readonly: true, description: The CV PDF is managed outside the CMS. }
+      - name: actions
+        label: Button labels
+        type: object
+        fields:
+          - { name: downloadCv, label: Download CV, type: string }
+          - { name: bookCall, label: Book a call, type: string }
+          - { name: readCaseStudy, label: Read the GSP case study, type: string }
+          - { name: writeToMe, label: Write to me, type: string }
+          - { name: linkedin, label: LinkedIn, type: string }
+          - { name: home, label: Link back to the home page, type: string }
+          - { name: skipToContent, label: Skip link (keyboard users), type: string }
+      - { name: colophon, type: text, description: The line in the footer. }
+
+  - name: home
+    label: Home page
+    type: file
+    path: content/home.json
+    fields:
+      - name: intro
+        label: 00 Introduction
+        type: object
+        fields:
+          - { name: label, component: sectionLabel }
+          - { name: headline, type: text, required: true }
+          - { name: subline, type: text }
+          - { name: availability, type: text }
+          - { name: location, type: string, description: Shown in mono under the availability line. }
+          - { name: actions, label: Buttons, component: action, list: true, description: The first button is filled. }
+          - { name: lastUpdated, component: lastUpdated }
+          - { name: showLastUpdated, component: showLastUpdated }
+      - name: atAGlance
+        label: At a glance panel
+        type: object
+        fields:
+          - { name: title, type: string }
+          - name: rows
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{fields.label}" } }
+            fields:
+              - { name: label, type: string, required: true }
+              - { name: value, type: text, required: true }
+          - name: nextStep
+            label: Next step row
+            type: object
+            fields:
+              - { name: label, type: string }
+              - { name: actions, label: Buttons, component: action, list: true }
+          - { name: lastUpdated, component: lastUpdated }
+          - { name: showLastUpdated, component: showLastUpdated }
+      - name: evidence
+        label: 01 Evidence
+        type: object
+        fields:
+          - { name: label, component: sectionLabel }
+          - { name: heading, type: string }
+          - { name: dimensionStart, label: Dimension line start, type: string }
+          - { name: dimensionEnd, label: Dimension line end, type: string }
+          - name: ledger
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{fields.label} · {fields.value}" } }
+            fields:
+              - { name: label, type: string, required: true }
+              - { name: value, type: string, required: true, description: The large figure. }
+              - { name: detail, type: string }
+          - { name: lastUpdated, component: lastUpdated }
+          - { name: showLastUpdated, component: showLastUpdated }
+      - name: practice
+        label: 02 Practice
+        type: object
+        fields:
+          - { name: label, component: sectionLabel }
+          - { name: intro, type: text }
+          - { name: rows, component: item, list: { collapsible: { collapsed: true, summary: "{fields.title}" } } }
+          - { name: lastUpdated, component: lastUpdated }
+          - { name: showLastUpdated, component: showLastUpdated }
+      - name: lead
+        label: 03 What I lead
+        type: object
+        description: The case studies in this section are edited under "Case studies".
+        fields:
+          - { name: label, component: sectionLabel }
+          - { name: intro, type: text }
+          - name: functions
+            label: Functions table
+            type: object
+            fields:
+              - name: columns
+                label: Column headings
+                type: object
+                fields:
+                  - { name: ref, type: string }
+                  - { name: function, type: string }
+                  - { name: evidence, type: string }
+              - name: items
+                label: Functions
+                type: object
+                list: { collapsible: { collapsed: true, summary: "{fields.ref} · {fields.title}" } }
+                fields:
+                  - { name: ref, type: string, required: true, description: For example F-01. }
+                  - { name: title, label: Function, type: string, required: true }
+                  - { name: evidence, type: text, required: true }
+          - { name: lastUpdated, component: lastUpdated }
+          - { name: showLastUpdated, component: showLastUpdated }
+      - name: about
+        label: 04 About
+        type: object
+        fields:
+          - { name: label, component: sectionLabel }
+          - { name: heading, type: string }
+          - { name: paragraphs, type: text, list: true }
+          - { name: lastUpdated, component: lastUpdated }
+          - { name: showLastUpdated, component: showLastUpdated }
+      - name: contact
+        label: 06 Contact
+        type: object
+        fields:
+          - { name: label, component: sectionLabel }
+          - name: routes
+            type: object
+            list: true
+            fields:
+              - { name: title, type: string, required: true }
+              - { name: description, type: text }
+              - { name: action, component: action }
+          - { name: lastUpdated, component: lastUpdated }
+          - { name: showLastUpdated, component: showLastUpdated }
+
+  - name: notes
+    label: Notes (writing)
+    type: file
+    path: content/notes.json
+    fields:
+      - { name: label, component: sectionLabel }
+      - { name: intro, type: text }
+      - { name: profileLinkText, label: Linked words in the intro, type: string, description: These words in the intro link to the profile. }
+      - { name: profileUrl, label: Profile link, type: string }
+      - name: posts
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
+        fields:
+          - { name: title, type: string, required: true }
+          - { name: date, type: date, required: true }
+          - { name: url, label: Link, type: string, description: Full URL of the post. Without one, the title shows without a link. }
+      - { name: lastUpdated, component: lastUpdated }
+      - { name: showLastUpdated, component: showLastUpdated }
+
+  - name: case_studies
+    label: Case studies
+    type: file
+    path: content/case-studies.json
+    fields:
+      - name: labels
+        label: Headings inside each case study
+        type: object
+        fields:
+          - { name: problem, type: string }
+          - { name: approach, type: string }
+          - { name: outcome, type: string }
+          - { name: myPart, label: My part, type: string }
+          - { name: status, type: string }
+      - name: items
+        label: Case studies
+        type: object
+        description: The featured one appears first, with its photograph. The rest follow the functions table.
+        list: { collapsible: { collapsed: true, summary: "{fields.ref} · {fields.title}" } }
+        fields:
+          - { name: ref, type: string, required: true, description: For example GSP-01. }
+          - { name: title, type: string, required: true }
+          - { name: featured, type: boolean, default: false }
+          - { name: photo, component: photoId, description: Optional. Shown with a featured case study. }
+          - { name: link, type: string, description: Optional page link, for example /gsp. }
+          - { name: problem, type: text }
+          - { name: approach, type: text, list: true, description: One entry per paragraph. }
+          - { name: outcomeLabel, label: Outcome heading override, type: string, description: Optional, for example "Outcome so far". }
+          - { name: outcome, type: text, list: true, description: One entry shows as a sentence; several show as a list. }
+          - { name: myPart, label: My part, type: text }
+          - { name: status, type: text }
+          - { name: stamp, label: Status stamp, component: status, description: Optional stamp next to the reference. }
+      - { name: lastUpdated, component: lastUpdated }
+      - { name: showLastUpdated, component: showLastUpdated }
+
+  - name: photos
+    label: Photographs
+    type: file
+    path: content/photos.json
+    fields:
+      - name: photos
+        type: object
+        description: Do not change the IDs. Pages place each photograph by its ID.
+        list: { collapsible: { collapsed: true, summary: "{fields.id} · {fields.caption}" } }
+        fields:
+          - { name: id, label: ID, type: string, required: true, readonly: true }
+          - { name: image, type: image, options: { media: photos } }
+          - { name: alt, label: Alt text, type: text, required: true, description: What the photograph shows, for screen readers. }
+          - { name: figure, label: Figure number, type: string, description: "For example 01. Leave empty for no number." }
+          - { name: caption, type: string, description: "Shown as FIG. 01 · CAPTION." }
 
   - name: metrics
-    label: Headline metrics
+    label: GSP figures
     type: file
     path: content/metrics.json
     fields:
-      - { name: headline, label: Home page figures, component: metricGroup }
       - { name: gsp, label: GSP page figures, component: metricGroup }
       - { name: gspOutcomes, label: GSP outcomes, component: metricGroup }
 
@@ -193,7 +351,7 @@ content:
     fields:
       - name: modules
         type: object
-        description: The order here is the order in the GSP module table. Drag to reorder.
+        description: The order here is the order in the GSP module schedule. Drag to reorder.
         list: { collapsible: { collapsed: true, summary: "{fields.title} · {fields.status}" } }
         fields:
           - { name: id, label: ID, type: string, required: true, description: "Short unique name, lower case with hyphens. Do not change the IDs commission-engine, student-portal or email-automation: GSP page sections read their status from them." }
@@ -202,17 +360,11 @@ content:
           - { name: scope, type: text }
           - { name: status, component: status, required: true }
           - { name: myPart, component: parts }
-          - { name: phase, type: string, description: Optional. Not shown on the site yet. }
-          - { name: showOnHome, label: Show on home page, type: boolean, default: false }
-          - { name: homeOrder, label: Home page position, type: number, description: Lower numbers come first in the home page schedule. }
-          - { name: homeTitle, label: Home page title, type: string, description: Optional shorter name for the home page. Leave empty to use the title. }
-          - { name: homeLine, label: Home page line, type: string, description: Short line on the right of the home page schedule. }
-          - { name: highlightOnHome, label: Highlight in red on home page, type: boolean, default: false }
       - { name: lastUpdated, component: lastUpdated }
       - { name: showLastUpdated, component: showLastUpdated }
 
   - name: gsp_case_study
-    label: GSP case study
+    label: GSP case study page
     type: file
     path: content/gsp-case-study.json
     fields:
@@ -223,16 +375,17 @@ content:
           - { name: title, type: string }
           - { name: description, type: text }
       - { name: period, label: Top line, type: string }
-      - { name: logo, type: image }
+      - { name: logo, type: image, options: { media: screenshots } }
       - { name: logoAlt, label: Logo alt text, type: string }
-      - { name: homeSummary, label: Home page summary, type: text }
-      - { name: homeFigure, label: Home page screenshot, component: figure }
       - name: hero
+        label: 00 Overview
         type: object
         fields:
+          - { name: label, component: sectionLabel }
           - { name: headline, type: string }
-          - { name: headlineEmphasis, label: Headline end (circled in red), type: string }
+          - { name: headlineEmphasis, label: Headline end, type: string }
           - { name: intro, type: text }
+          - { name: photo, component: photoId }
           - { name: lastUpdated, component: lastUpdated }
           - { name: showLastUpdated, component: showLastUpdated }
       - name: liveFigures
@@ -242,16 +395,18 @@ content:
           - { name: main, component: figure }
           - { name: more, component: figure, list: true }
       - name: problem
-        label: The problem
+        label: 01 The problem
         type: object
         fields:
+          - { name: title, label: Section label, type: string }
           - { name: items, component: item, list: true }
           - { name: lastUpdated, component: lastUpdated }
           - { name: showLastUpdated, component: showLastUpdated }
       - name: myPart
-        label: My part
+        label: 02 My part
         type: object
         fields:
+          - { name: title, label: Section label, type: string }
           - { name: intro, type: text }
           - name: roles
             label: Key to roles
@@ -260,6 +415,13 @@ content:
             fields:
               - { name: role, type: select, options: { values: [Designed, Specified, Led, Implemented, Hired] } }
               - { name: meaning, type: string }
+          - name: columns
+            label: Table column headings
+            type: object
+            fields:
+              - { name: area, type: string }
+              - { name: myPart, label: My part, type: string }
+              - { name: description, type: string }
           - name: ownership
             label: Ownership table
             type: object
@@ -271,9 +433,12 @@ content:
           - { name: lastUpdated, component: lastUpdated }
           - { name: showLastUpdated, component: showLastUpdated }
       - name: commission
+        label: 03 Commission
         type: object
         fields:
+          - { name: title, label: Section label, type: string }
           - { name: moduleId, label: Module ID for the status stamp, type: string, readonly: true }
+          - { name: stampPrefix, label: Stamp prefix, type: string, description: "Shown before the module status, for example GSP module launching." }
           - { name: myPart, component: parts }
           - { name: headline, type: string }
           - { name: intro, type: text }
@@ -282,7 +447,7 @@ content:
             list: true
             fields:
               - { name: label, type: string }
-              - { name: highlight, label: Highlight in red, type: boolean }
+              - { name: highlight, label: Highlight, type: boolean }
               - { name: items, component: item, list: true }
           - { name: figures, component: figure, list: true }
           - name: flows
@@ -290,15 +455,16 @@ content:
             list: true
             fields:
               - { name: label, type: string }
-              - { name: highlight, label: Highlight in red, type: boolean }
+              - { name: highlight, label: Highlight, type: boolean }
               - { name: steps, component: item, list: true }
           - { name: rules, label: Principles, component: item, list: true }
           - { name: lastUpdated, component: lastUpdated }
           - { name: showLastUpdated, component: showLastUpdated }
       - name: studentPortal
-        label: Student portal
+        label: 04 Student portal
         type: object
         fields:
+          - { name: title, label: Section label, type: string }
           - { name: moduleId, label: Module ID for the status stamp, type: string, readonly: true }
           - { name: myPart, component: parts }
           - { name: headline, type: string }
@@ -308,9 +474,10 @@ content:
           - { name: lastUpdated, component: lastUpdated }
           - { name: showLastUpdated, component: showLastUpdated }
       - name: emailAutomation
-        label: Email automation
+        label: 05 Email automation
         type: object
         fields:
+          - { name: title, label: Section label, type: string }
           - { name: moduleId, label: Module ID for the status stamp, type: string, readonly: true }
           - { name: myPart, component: parts }
           - { name: headline, type: string }
@@ -320,127 +487,111 @@ content:
           - { name: lastUpdated, component: lastUpdated }
           - { name: showLastUpdated, component: showLastUpdated }
       - name: adoption
-        label: Adoption
+        label: 06 Adoption and outcome
         type: object
         fields:
+          - { name: title, label: Section label, type: string }
           - { name: items, component: item, list: true }
           - { name: lastUpdated, component: lastUpdated }
           - { name: showLastUpdated, component: showLastUpdated }
+      - name: moduleTable
+        label: 07 Module schedule
+        type: object
+        description: The modules themselves are edited under "GSP modules".
+        fields:
+          - { name: title, label: Section label, type: string }
+          - name: columns
+            label: Column headings
+            type: object
+            fields:
+              - { name: ref, type: string }
+              - { name: module, type: string }
+              - { name: scope, type: string }
+              - { name: myPart, label: My part, type: string }
+              - { name: status, type: string }
       - name: method
-        label: How each module gets made
+        label: 08 How each module gets made
         type: object
         fields:
+          - { name: title, label: Section label, type: string }
           - { name: items, component: item, list: true }
           - { name: lastUpdated, component: lastUpdated }
           - { name: showLastUpdated, component: showLastUpdated }
       - name: footer
+        label: 09 Closing panel
         type: object
         fields:
-          - { name: eyebrow, type: string }
+          - { name: eyebrow, label: Section label, type: string }
           - { name: headline, type: string }
           - { name: text, type: text }
+          - { name: ctaLabel, label: Booking button, type: string }
+          - { name: backLabel, label: Back to home button, type: string }
 
-  - name: projects
-    label: Projects
-    type: file
-    path: content/projects.json
-    fields:
-      - { name: professional, label: Professional work, component: project, list: { collapsible: { collapsed: true, summary: "{fields.title}" } } }
-      - { name: independent, label: Independent builds, component: project, list: { collapsible: { collapsed: true, summary: "{fields.title}" } } }
-      - { name: lastUpdated, component: lastUpdated }
-      - { name: showLastUpdated, component: showLastUpdated }
-
-  - name: ai_work
-    label: Automation and AI
-    type: file
-    path: content/ai-work.json
-    fields:
-      - name: blocks
-        label: Text blocks
-        type: object
-        list: true
+  - name: archive_group
+    label: Not shown on the site
+    type: group
+    items:
+      - name: projects
+        label: Projects (previous design)
+        type: file
+        path: content/projects.json
         fields:
-          - { name: title, type: string }
-          - { name: text, type: text }
-      - name: recordFlow
-        label: How a record gets written
-        type: object
+          - { name: professional, label: Professional work, component: project, list: { collapsible: { collapsed: true, summary: "{fields.title}" } } }
+          - { name: independent, label: Independent builds, component: project, list: { collapsible: { collapsed: true, summary: "{fields.title}" } } }
+          - { name: lastUpdated, component: lastUpdated }
+          - { name: showLastUpdated, component: showLastUpdated }
+      - name: ai_work
+        label: Automation and AI (previous design)
+        type: file
+        path: content/ai-work.json
         fields:
-          - { name: title, type: string }
-          - name: steps
+          - name: blocks
+            label: Text blocks
             type: object
             list: true
             fields:
               - { name: title, type: string }
-              - { name: detail, type: string }
-          - { name: passLabel, label: Pass box, type: string }
-          - { name: holdLabel, label: Hold box, type: string }
-          - { name: note, type: text }
-      - { name: itemsHeading, label: Cards heading, type: string }
-      - name: items
-        label: Cards
-        type: object
-        list: { collapsible: { collapsed: true, summary: "{fields.title} · {fields.status}" } }
+              - { name: text, type: text }
+          - name: recordFlow
+            label: How a record gets written
+            type: object
+            fields:
+              - { name: title, type: string }
+              - name: steps
+                type: object
+                list: true
+                fields:
+                  - { name: title, type: string }
+                  - { name: detail, type: string }
+              - { name: passLabel, label: Pass box, type: string }
+              - { name: holdLabel, label: Hold box, type: string }
+              - { name: note, type: text }
+          - { name: itemsHeading, label: Cards heading, type: string }
+          - name: items
+            label: Cards
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{fields.title} · {fields.status}" } }
+            fields:
+              - { name: title, type: string, required: true }
+              - { name: organisation, type: string }
+              - { name: status, component: status, required: true }
+              - { name: highlight, label: Highlight, type: boolean, default: true }
+              - { name: description, type: text, required: true }
+              - { name: stack, type: string, list: true }
+              - { name: link, type: string }
+              - { name: image, type: image, options: { media: screenshots } }
+              - name: imageShape
+                label: Image shape
+                type: select
+                default: landscape
+                options:
+                  values: [{ value: landscape, label: Landscape (desktop screen) }, { value: portrait, label: Portrait (phone screen) }]
+          - { name: lastUpdated, component: lastUpdated }
+          - { name: showLastUpdated, component: showLastUpdated }
+      - name: archive
+        label: Principles (previous design)
+        type: file
+        path: content/archive.json
         fields:
-          - { name: title, type: string, required: true }
-          - { name: organisation, type: string, description: Optional small label at the top of the card. }
-          - { name: status, component: status, required: true }
-          - { name: highlight, label: Highlight in red, type: boolean, default: true }
-          - { name: description, type: text, required: true }
-          - { name: stack, type: string, list: true, description: Optional. Shown as "Materials". }
-          - { name: link, type: string }
-          - { name: image, type: image, description: Optional. Cards without an image have no screen frame. }
-          - name: imageShape
-            label: Image shape
-            type: select
-            default: landscape
-            options:
-              values: [{ value: landscape, label: Landscape (desktop screen) }, { value: portrait, label: Portrait (phone screen) }]
-      - { name: lastUpdated, component: lastUpdated }
-      - { name: showLastUpdated, component: showLastUpdated }
-
-  - name: writing
-    label: Writing
-    type: file
-    path: content/writing.json
-    fields:
-      - { name: heading, type: string }
-      - { name: profileUrl, label: All writing link, type: string }
-      - name: posts
-        type: object
-        list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
-        fields:
-          - { name: title, type: string, required: true }
-          - { name: date, type: date, required: true }
-          - { name: url, label: Link, type: string }
-      - { name: lastUpdated, component: lastUpdated }
-      - { name: showLastUpdated, component: showLastUpdated }
-
-  - name: work_with_me
-    label: Work with me
-    type: file
-    path: content/work-with-me.json
-    fields:
-      - { name: intro, type: text }
-      - name: options
-        type: object
-        list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
-        fields:
-          - { name: title, type: string, required: true }
-          - { name: description, type: text }
-          - { name: emailSubject, label: Email subject, type: string }
-      - name: callToAction
-        label: Closing panel
-        type: object
-        fields:
-          - { name: eyebrow, type: string }
-          - { name: headline, type: string }
-          - { name: text, type: text }
-      - name: facts
-        type: object
-        list: true
-        fields:
-          - { name: label, type: string }
-          - { name: value, type: string }
-      - { name: lastUpdated, component: lastUpdated }
-      - { name: showLastUpdated, component: showLastUpdated }
+          - { name: note, type: string, readonly: true }
+          - { name: principles, component: item, list: true }

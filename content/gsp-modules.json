@@ -10,13 +10,7 @@
         "Designed",
         "Specified",
         "Led"
-      ],
-      "phase": "",
-      "showOnHome": true,
-      "homeOrder": 1,
-      "homeTitle": "",
-      "homeLine": "Claims and payouts",
-      "highlightOnHome": true
+      ]
     },
     {
       "id": "multi-destination-pipeline",
@@ -27,13 +21,7 @@
       "myPart": [
         "Designed",
         "Led"
-      ],
-      "phase": "",
-      "showOnHome": true,
-      "homeOrder": 2,
-      "homeTitle": "",
-      "homeLine": "UK and EU flows",
-      "highlightOnHome": false
+      ]
     },
     {
       "id": "agent-portal",
@@ -44,30 +32,18 @@
       "myPart": [
         "Designed",
         "Led"
-      ],
-      "phase": "",
-      "showOnHome": true,
-      "homeOrder": 3,
-      "homeTitle": "Agent portal (B2B)",
-      "homeLine": "500+ partners",
-      "highlightOnHome": false
+      ]
     },
     {
       "id": "student-portal",
       "title": "Student portal",
       "description": "The B2C front door: students apply and track directly.",
       "scope": "Both UK and EU pipelines; Course Finder, shortlist and quick apply; action prompts raised by staff; fees inside each application.",
-      "status": "In delivery",
+      "status": "Launching",
       "myPart": [
         "Designed",
         "Led"
-      ],
-      "phase": "",
-      "showOnHome": true,
-      "homeOrder": 4,
-      "homeTitle": "Student portal (B2C)",
-      "homeLine": "Launching",
-      "highlightOnHome": true
+      ]
     },
     {
       "id": "dashboard",
@@ -79,13 +55,7 @@
         "Designed",
         "Specified",
         "Led"
-      ],
-      "phase": "",
-      "showOnHome": true,
-      "homeOrder": 5,
-      "homeTitle": "",
-      "homeLine": "Role-curated",
-      "highlightOnHome": false
+      ]
     },
     {
       "id": "international-reports",
@@ -97,13 +67,7 @@
         "Designed",
         "Specified",
         "Led"
-      ],
-      "phase": "",
-      "showOnHome": false,
-      "homeOrder": 0,
-      "homeTitle": "",
-      "homeLine": "",
-      "highlightOnHome": false
+      ]
     },
     {
       "id": "permissions",
@@ -111,13 +75,7 @@
       "description": "Access set by role, per employee, per agent and by lead status.",
       "scope": "Role, per-employee, agent and lead-status permissions; mandatory and accordion settings per stage.",
       "status": "Live",
-      "myPart": [],
-      "phase": "",
-      "showOnHome": true,
-      "homeOrder": 6,
-      "homeTitle": "Permissions",
-      "homeLine": "Per employee",
-      "highlightOnHome": false
+      "myPart": []
     },
     {
       "id": "activity-log",
@@ -125,13 +83,7 @@
       "description": "One chronological log of every action.",
       "scope": "Staff, Agents and Automation views, with a log drawer in each module.",
       "status": "Live",
-      "myPart": [],
-      "phase": "",
-      "showOnHome": true,
-      "homeOrder": 7,
-      "homeTitle": "Activity log and tasks",
-      "homeLine": "Every action",
-      "highlightOnHome": false
+      "myPart": []
     },
     {
       "id": "tasks",
@@ -139,13 +91,7 @@
       "description": "A board people actually use.",
       "scope": "Today, Tomorrow and Later; assign, snooze and complete from the card; reminders and an 08:30 digest.",
       "status": "Live",
-      "myPart": [],
-      "phase": "",
-      "showOnHome": false,
-      "homeOrder": 0,
-      "homeTitle": "",
-      "homeLine": "",
-      "highlightOnHome": false
+      "myPart": []
     },
     {
       "id": "duplicates-log",
@@ -157,13 +103,7 @@
         "Designed",
         "Specified",
         "Led"
-      ],
-      "phase": "",
-      "showOnHome": false,
-      "homeOrder": 0,
-      "homeTitle": "",
-      "homeLine": "",
-      "highlightOnHome": false
+      ]
     },
     {
       "id": "upload-and-match",
@@ -171,13 +111,7 @@
       "description": "Spreadsheets matched to GSP records before anything is written.",
       "scope": "Rows matched and confirmed before commit; university sheets mapped to GSP courses.",
       "status": "Live",
-      "myPart": [],
-      "phase": "",
-      "showOnHome": false,
-      "homeOrder": 0,
-      "homeTitle": "",
-      "homeLine": "",
-      "highlightOnHome": false
+      "myPart": []
     },
     {
       "id": "lead-attribution",
@@ -185,13 +119,7 @@
       "description": "Campaign data out of spreadsheets.",
       "scope": "Any subset of four attribution fields in one pass.",
       "status": "Live",
-      "myPart": [],
-      "phase": "",
-      "showOnHome": false,
-      "homeOrder": 0,
-      "homeTitle": "",
-      "homeLine": "",
-      "highlightOnHome": false
+      "myPart": []
     },
     {
       "id": "email-automation",
@@ -203,13 +131,7 @@
         "Designed",
         "Specified",
         "Led"
-      ],
-      "phase": "",
-      "showOnHome": true,
-      "homeOrder": 8,
-      "homeTitle": "",
-      "homeLine": "Delivery log",
-      "highlightOnHome": false
+      ]
     },
     {
       "id": "email-inbox",
@@ -221,13 +143,7 @@
         "Designed",
         "Specified",
         "Led"
-      ],
-      "phase": "",
-      "showOnHome": false,
-      "homeOrder": 0,
-      "homeTitle": "",
-      "homeLine": "",
-      "highlightOnHome": false
+      ]
     },
     {
       "id": "help-center",
@@ -235,13 +151,7 @@
       "description": "Support content and compliance.",
       "scope": "Videos, articles and FAQs by audience; WhatsApp captured to the record under UK GDPR.",
       "status": "Specified",
-      "myPart": [],
-      "phase": "",
-      "showOnHome": false,
-      "homeOrder": 0,
-      "homeTitle": "",
-      "homeLine": "",
-      "highlightOnHome": false
+      "myPart": []
     },
     {
       "id": "flow-builder",
@@ -251,13 +161,7 @@
       "status": "In build",
       "myPart": [
         "Led"
-      ],
-      "phase": "",
-      "showOnHome": true,
-      "homeOrder": 9,
-      "homeTitle": "",
-      "homeLine": "In build",
-      "highlightOnHome": false
+      ]
     }
   ],
   "lastUpdated": "",

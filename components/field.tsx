@@ -160,7 +160,7 @@ export function SiteFooter() {
   return (
     <footer className="e2 e2-wrap" style={{ paddingBottom: 40, background: "transparent" }}>
       <div className="e2-mono" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 16, paddingTop: 20, borderTop: "1px solid #1A1C20", fontSize: 11, letterSpacing: "0.06em", color: "#6B4A33" }}>
-        <span>{site.footer.line}</span>
+        <span style={{ fontSize: 12, letterSpacing: "0.02em" }}>{site.footer.line}</span>
         <span style={{ display: "flex", flexWrap: "wrap", gap: 20 }}>
           <a href={site.contact.linkedinUrl} rel="noopener" style={link}>
             {site.footer.linkedin}

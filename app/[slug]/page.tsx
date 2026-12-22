@@ -118,7 +118,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
                 </a>
               );
             })}
-            <a href="/#gsp" style={{ padding: "0 8px", fontWeight: 500, fontSize: 15 }}>
+            <a href="/#gsp" style={{ padding: 0, fontWeight: 500, fontSize: 15 }}>
               {t.back}
             </a>
           </div>

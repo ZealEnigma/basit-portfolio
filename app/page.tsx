@@ -38,7 +38,7 @@ function HeroAction({ name, index }: { name: ActionKey; index: number }) {
       </a>
     );
   return (
-    <a href={a.href} {...extra} style={{ alignSelf: "center", padding: "0 8px", fontWeight: 500, fontSize: 15 }}>
+    <a href={a.href} {...extra} style={{ alignSelf: "center", padding: 0, fontWeight: 500, fontSize: 15 }}>
       {a.label}
     </a>
   );
@@ -58,7 +58,7 @@ export default function Home() {
       <main id="main" className="e2">
         {/* Hero */}
         <section id="top" className="g e2-wrap" style={{ paddingTop: 48, paddingBottom: 56, rowGap: 32, alignItems: "start" }}>
-          <div style={{ gridColumn: "1 / span 9", display: "flex", flexDirection: "column", gap: 22 }}>
+          <div className="e2-hero-text" style={{ gridColumn: "1 / span 9", display: "flex", flexDirection: "column", gap: 22 }}>
             <p className="e2-mono" style={sectionLabel}>
               {hero.eyebrow}
             </p>
@@ -73,7 +73,7 @@ export default function Home() {
             </div>
             <LastUpdated {...hero} />
           </div>
-          <aside style={{ gridColumn: "10 / span 3", display: "flex", flexDirection: "column", gap: 14 }}>
+          <aside className="e2-hero-aside" style={{ gridColumn: "10 / span 3", display: "flex", flexDirection: "column", gap: 14 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={hero.portrait.image} alt={hero.portrait.alt} style={{ width: "100%", aspectRatio: "5 / 4", objectPosition: "50% 22%", objectFit: "cover", display: "block" }} />
             <dl style={{ margin: 0, display: "flex", flexDirection: "column", fontSize: 14, lineHeight: 1.45 }}>

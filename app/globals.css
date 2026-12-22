@@ -920,6 +920,11 @@ ol.cells {
   }
 }
 
+/* Counting figures keep one width per digit, so they do not wobble as they count. */
+.e2 [data-count] {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
 /* Type sizes, so phones can scale them down. */
 .e2-h1 {
   font-size: 78px;
@@ -938,6 +943,54 @@ ol.cells {
 }
 .e2-quote {
   font-size: 34px;
+}
+
+/*
+ * Large screens. Everything at 1440px and below stays as it was. Above it the
+ * content grows to 1440px wide and the type grows with the viewport, from about
+ * its 1440px size. The /gsp container (.wrap) follows the same width so every
+ * page's edges line up with the header.
+ */
+@media (min-width: 1441px) {
+  :root {
+    --max: 1440px;
+    --gutter: clamp(24px, 4vw, 64px);
+  }
+  .e2-wrap {
+    max-width: calc(var(--max) + 2 * var(--gutter));
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+  .e2-h1 {
+    font-size: clamp(48px, 5.4vw, 96px);
+  }
+  /* Keep the italic end of the headline on one line at the larger sizes. */
+  .e2-h1 em {
+    white-space: nowrap;
+  }
+  .e2-h2 {
+    font-size: clamp(40px, 3.6vw, 64px);
+  }
+  .e2-big {
+    font-size: clamp(44px, 3.8vw, 68px);
+  }
+  .e2-flag {
+    font-size: clamp(36px, 3vw, 52px);
+  }
+  .e2-quote {
+    font-size: clamp(28px, 2.4vw, 40px);
+  }
+}
+@media (min-width: 1600px) {
+  .e2 {
+    font-size: 18px;
+  }
+  .e2 .e2-hero-text {
+    grid-column: 1 / span 8 !important;
+  }
+  .e2 .e2-hero-aside {
+    grid-column: 9 / span 4 !important;
+  }
 }
 
 @media (max-width: 820px) {

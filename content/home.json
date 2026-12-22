@@ -1,0 +1,193 @@
+{
+  "hero": {
+    "eyebrow": "Operations · Business systems · AI adoption",
+    "headline": "I build the systems organisations scale on, then stay until",
+    "headlineEmphasis": "people use them.",
+    "intro": "I set the operating model, lead the platform and measure what people do with it after go live. Open to head of roles, advisory work and the right conversation.",
+    "actions": [
+      "downloadCv",
+      "bookCall",
+      "readCaseStudy"
+    ],
+    "portrait": {
+      "image": "/photos/portrait.jpg",
+      "alt": "Portrait of Basit Azeez"
+    },
+    "facts": [
+      {
+        "label": "Level",
+        "value": "Head of function · team of 20 · £500k+ budget"
+      },
+      {
+        "label": "Based",
+        "value": "West Sussex · London hybrid or remote"
+      },
+      {
+        "label": "Right to work",
+        "value": "UK to 2030, no sponsorship required"
+      },
+      {
+        "label": "Roles",
+        "value": "Head of Operations, Business Systems, Product Operations or AI Transformation"
+      },
+      {
+        "label": "Sectors",
+        "value": "Education, quick commerce and marketplaces; open to others"
+      }
+    ],
+    "lastUpdated": "",
+    "showLastUpdated": false
+  },
+  "evidence": {
+    "label": "Scale achieved",
+    "from": {
+      "year": "2023",
+      "line": "2 countries on spreadsheets · about 200 enrolments a year"
+    },
+    "to": {
+      "year": "2026",
+      "line": "7 countries on one platform · 1,500+ enrolments a year"
+    },
+    "box": "Study Now · 7.5x enrolments",
+    "lastUpdated": "",
+    "showLastUpdated": false
+  },
+  "lead": {
+    "heading": "What I lead",
+    "intro": "Six functions, in order of strength. The platforms are evidence, not the limit.",
+    "functions": [
+      {
+        "ref": "F-01",
+        "title": "Operating model and transformation",
+        "figurePrefix": "",
+        "figureCount": 7,
+        "figureSuffix": "",
+        "figureUnit": "countries",
+        "line": "Intake, prioritisation, release governance and reporting across 9 offices.",
+        "detail": "A £500k+ budget and a team of 20; Power BI and SQL reporting."
+      },
+      {
+        "ref": "F-02",
+        "title": "AI adoption and governance",
+        "figurePrefix": "",
+        "figureCount": 13,
+        "figureSuffix": "/16",
+        "figureUnit": "criteria",
+        "line": "168 automated tests and 13 of 16 criteria passed on the first staging run of a multi-tenant AI platform across 3 companies; Milestone 1 sign-off pending.",
+        "detail": "An AI interview simulator with rubric scoring and visa officer sign-off. Both in delivery."
+      },
+      {
+        "ref": "F-03",
+        "title": "Systems, integration and attribution",
+        "figurePrefix": "",
+        "figureCount": 50000,
+        "figureSuffix": "",
+        "figureUnit": "leads a month",
+        "line": "Attributed from external platforms into the CRM; 4 enterprise migrations.",
+        "detail": "Conversion and revenue by source for marketing and leadership; webhook integrations; development moved in house."
+      },
+      {
+        "ref": "F-04",
+        "title": "Platform and product delivery",
+        "figurePrefix": "1 → ",
+        "figureCount": 9,
+        "figureSuffix": "",
+        "figureUnit": "destinations",
+        "line": "In six months, on a proprietary platform holding 300,000+ records.",
+        "detail": "Interface in English, French, Arabic and Turkish; a marketplace launch in Germany."
+      },
+      {
+        "ref": "F-05",
+        "title": "Adoption and change",
+        "figurePrefix": "",
+        "figureCount": 500,
+        "figureSuffix": "+",
+        "figureUnit": "agents trained",
+        "line": "And a Microsoft 365 migration with zero critical downtime.",
+        "detail": "100+ staff moved onto a new HR system; 500+ partner organisations onboarded across 7 markets."
+      },
+      {
+        "ref": "F-06",
+        "title": "Growth and commercial operations",
+        "figurePrefix": "",
+        "figureCount": 37000,
+        "figureSuffix": "+",
+        "figureUnit": "event leads",
+        "line": "In H1 2026, from an event system that is now the template for every season.",
+        "detail": "Up from about 9,900 a year earlier, across two seasons a year; ten fairs planned for 2027."
+      }
+    ],
+    "lastUpdated": "",
+    "showLastUpdated": false
+  },
+  "practice": {
+    "heading": "Practice",
+    "intro": "A few engagements alongside leadership work, each with a written scope.",
+    "rows": [
+      {
+        "title": "Systems and tech stack review",
+        "description": "What you pay for, where it overlaps and where work falls between tools. You get a current state map, the cost of overlap and a prioritised plan to simplify."
+      },
+      {
+        "title": "Platforms, integration and automation",
+        "description": "CRMs, portals and workflows shaped around how your teams work, joined by webhooks and APIs so data moves once. Prototypes before code, release governance after."
+      },
+      {
+        "title": "AI adoption, governed",
+        "description": "A pipeline of use cases with business cases, delivered with confidence thresholds, human review and an audit trail. Measured on use, not demos."
+      }
+    ],
+    "lastUpdated": "",
+    "showLastUpdated": false
+  },
+  "about": {
+    "label": "Architect by training. Operator by choice.",
+    "quote": "I draw how an organisation should run before anyone builds it, and I judge the result by how people live in it after handover.",
+    "bio": "I trained as an architect in Nigeria and Germany, with an MA from Hochschule Anhalt in Dessau. I moved into operations with the founding team for Getir in Germany, then built Study Now's technology, business systems and operations function from nothing. I photograph buildings for the same reason.",
+    "career": [
+      {
+        "place": "Study Now, London",
+        "years": "2023 to now"
+      },
+      {
+        "place": "Getir, Germany",
+        "years": "2021 to 2022"
+      },
+      {
+        "place": "Development Hub, Germany",
+        "years": "2020 to 2021"
+      },
+      {
+        "place": "Architecture, Nigeria and Germany",
+        "years": "2010 to 2021"
+      }
+    ],
+    "credentialsLabel": "Credentials",
+    "credentials": "MBA, PMP, CSM, ITIL, Lean Six Sigma; MA, Hochschule Anhalt",
+    "lastUpdated": "",
+    "showLastUpdated": false
+  },
+  "contact": {
+    "heading": "Start a conversation",
+    "routes": [
+      {
+        "title": "Hiring for a head of role",
+        "subline": "Operations, business systems, product operations or AI transformation.",
+        "action": "downloadCv"
+      },
+      {
+        "title": "Advice on a platform or AI build",
+        "subline": "A 30 minute call, then a written scope.",
+        "action": "bookCall"
+      },
+      {
+        "title": "Something else",
+        "subline": "Speaking, writing, a partnership or a venture.",
+        "action": "writeToMe"
+      }
+    ],
+    "footnote": "I reply within two working days.",
+    "lastUpdated": "",
+    "showLastUpdated": false
+  }
+}

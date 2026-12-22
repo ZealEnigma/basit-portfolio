@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import site from "@/content/site.json";
 
 // Edge runtime; see app/icon.tsx for why. Fetching the font from Google's
 // CDN (rather than reading the local .ttf via new URL(..., import.meta.url))
@@ -9,7 +10,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const FONT_URL =
-  "https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-2zI.ttf";
+  "https://fonts.gstatic.com/s/spectral/v15/rnCs-xNNww_2s0amA9vKsV3G.ttf";
 
 export default async function Image() {
   const fontData = await fetch(FONT_URL).then((res) => res.arrayBuffer());
@@ -24,29 +25,29 @@ export default async function Image() {
           flexDirection: "column",
           alignItems: "flex-start",
           justifyContent: "center",
-          background: "#fafaf7", border: "16px solid #111110",
+          background: "#F6F3EE", border: "16px solid #1F2A44",
           padding: "0 96px",
         }}
       >
         <div
           style={{
-            fontFamily: "Instrument Serif",
+            fontFamily: "Spectral",
             fontSize: 96,
-            color: "#111110",
+            color: "#1F2A44",
             lineHeight: 1.05,
           }}
         >
-          Basit Azeez
+          {site.name}
         </div>
         <div
           style={{
-            fontFamily: "Instrument Serif",
+            fontFamily: "Spectral",
             fontSize: 40,
-            color: "#b21e17",
+            color: "#A4502F",
             marginTop: 28,
           }}
         >
-          Operations, Business Systems and Transformation
+          {site.role}
         </div>
       </div>
     ),
@@ -54,10 +55,10 @@ export default async function Image() {
       ...size,
       fonts: [
         {
-          name: "Instrument Serif",
+          name: "Spectral",
           data: fontData,
           style: "normal",
-          weight: 400,
+          weight: 500,
         },
       ],
     },

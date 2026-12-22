@@ -1,0 +1,47 @@
+{
+  "note": "Not shown on the site. Kept so the photographs can come back.",
+  "photos": [
+    {
+      "id": "stpauls",
+      "image": "/photos/stpauls.jpg",
+      "alt": "People walking across the Millennium Bridge towards the dome of St Paul’s Cathedral under a blue, cloudy sky",
+      "figure": "01",
+      "caption": "Millennium Bridge towards St Paul’s, London"
+    },
+    {
+      "id": "london",
+      "image": "/photos/london.jpg",
+      "alt": "Glass office towers rising behind older brick and stone buildings on a London street in the evening",
+      "figure": "02",
+      "caption": "London"
+    },
+    {
+      "id": "dessau-theatre",
+      "image": "/photos/dessau-theatre.jpg",
+      "alt": "The colonnaded front of the Anhaltisches Theater in Dessau at night, lit behind a row of street lamps",
+      "figure": "03",
+      "caption": "Anhaltisches Theater, Dessau"
+    },
+    {
+      "id": "dessau-church",
+      "image": "/photos/dessau-church.jpg",
+      "alt": "A brick Gothic Revival church with a tall spire, lit orange at night, as a yellow bus blurs past",
+      "figure": "04",
+      "caption": "Germany, February 2022"
+    },
+    {
+      "id": "bognor",
+      "image": "/photos/bognor.jpg",
+      "alt": "A red brick building with a clock tower and a bookshop on the ground floor",
+      "figure": "05",
+      "caption": "Bognor Regis, home"
+    },
+    {
+      "id": "wembley",
+      "image": "/photos/wembley.jpg",
+      "alt": "Housing blocks and gardens in London at sunset, with the Wembley Stadium arch on the skyline",
+      "figure": "06",
+      "caption": "Wembley Park, London"
+    }
+  ]
+}

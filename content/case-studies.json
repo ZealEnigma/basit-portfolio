@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "ref": "GSP-01",
+      "featured": true,
+      "label": "Flagship",
+      "title": "The system of record a seven country business runs on.",
+      "summary": "From spreadsheets to Monday.com to a proprietary admissions, partner and finance platform, designed from the operating model outwards and brought in house.",
+      "outcome": "",
+      "stamp": "",
+      "link": "/gsp",
+      "scheduleLabel": "Schedule of modules"
+    },
+    {
+      "ref": "OPS-02",
+      "featured": false,
+      "label": "",
+      "title": "The Monday.com operating system",
+      "summary": "Every department moved off spreadsheets onto one shared record, built module by module from admissions to commission boards, with the repeat work automated.",
+      "outcome": "Every department on one system, 500+ agents trained, and the design GSP was later built from.",
+      "stamp": "Live",
+      "link": "/ops",
+      "scheduleLabel": "",
+      "page": {
+        "problem": "A growing business with every department on spreadsheets and no shared record.",
+        "approach": [
+          "One shared record on Monday.com for every department, rolled out module by module from admissions to finance, with automations in place of manual repeat work."
+        ],
+        "outcomeLabel": "",
+        "outcome": [
+          "Every department on one system, 500+ agents trained, and the design that GSP was later built from."
+        ],
+        "myPart": "Designed and built every module myself, from admissions to the commission boards for university claims and agent payouts, and automated the repeat work. The design became the blueprint for GSP."
+      }
+    },
+    {
+      "ref": "AI-03",
+      "featured": false,
+      "label": "",
+      "title": "The AI Foundation",
+      "summary": "One governed base for AI across the group: Study Now, Platinum and Applyza as separate tenants, London region only, two approval code review. Zero data retention requested.",
+      "outcome": "168 automated tests and 13 of 16 acceptance criteria passed on the first staging run, with Milestone 1 sign-off pending.",
+      "stamp": "In delivery",
+      "link": "/ai",
+      "scheduleLabel": "",
+      "page": {
+        "problem": "AI projects across the group needed one governed base instead of separate experiments.",
+        "approach": [
+          "A multi-tenant AI platform with Study Now, Platinum and Applyza as separate tenants, a dedicated AWS account restricted to the London region, and GitHub governance with two approvals, code owner review and required checks. Zero data retention has been requested from the model provider."
+        ],
+        "outcomeLabel": "Outcome so far",
+        "outcome": [
+          "168 automated tests and 13 of 16 acceptance criteria passed on its first staging run, with Milestone 1 sign-off pending."
+        ],
+        "myPart": "I lead the apps that connect to the platform. That includes the interview simulator, which Andres conceived and I am revising and optimising, proposing its architecture and leading delivery for multi-tenant scale."
+      }
+    }
+  ],
+  "lastUpdated": "",
+  "showLastUpdated": false,
+  "pageLabels": {
+    "problem": "Problem",
+    "approach": "Approach",
+    "outcome": "Outcome",
+    "myPart": "My part",
+    "status": "Status",
+    "actions": [
+      "bookCall",
+      "writeToMe"
+    ],
+    "back": "Back to home"
+  }
+}

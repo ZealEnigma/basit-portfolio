@@ -3,13 +3,12 @@
 // through Pages CMS (see .pages.yml), and the field names are deliberately
 // design-neutral so a future redesign can read the same files.
 import siteJson from "@/content/site.json";
+import homeJson from "@/content/home.json";
+import caseStudiesJson from "@/content/case-studies.json";
+import notesJson from "@/content/notes.json";
 import metricsJson from "@/content/metrics.json";
 import modulesJson from "@/content/gsp-modules.json";
 import caseStudyJson from "@/content/gsp-case-study.json";
-import projectsJson from "@/content/projects.json";
-import aiJson from "@/content/ai-work.json";
-import writingJson from "@/content/writing.json";
-import workWithMeJson from "@/content/work-with-me.json";
 
 /** The fixed status vocabulary. Keep in step with the dropdown in .pages.yml. */
 export const STATUSES = ["Live", "Launching", "Rolling out", "In delivery", "In build", "Specified", "Planned"] as const;
@@ -17,10 +16,11 @@ export type Status = (typeof STATUSES)[number];
 
 export type Part = "Designed" | "Specified" | "Led" | "Implemented" | "Hired";
 
+/** The buttons and links a section can offer. Labels and targets come from site.json. */
+export type ActionKey = "downloadCv" | "bookCall" | "readCaseStudy" | "writeToMe" | "linkedin";
+
 /** Every section can carry an optional date, shown only when switched on. */
 export type Updated = { lastUpdated?: string; showLastUpdated?: boolean };
-export type Item = { title: string; description: string };
-export type Metric = { value: string; label: string };
 export type Figure = { image: string; alt: string; caption: string; note?: string };
 
 export type Module = {
@@ -30,41 +30,68 @@ export type Module = {
   scope: string;
   status: Status;
   myPart: Part[];
-  phase?: string;
-  showOnHome: boolean;
+  showOnHome?: boolean;
+  homeLabel?: string;
   homeOrder?: number;
-  homeTitle?: string;
-  homeLine?: string;
-  highlightOnHome?: boolean;
 };
 
-export type Project = {
+export type CaseStudy = {
+  ref: string;
+  featured?: boolean;
+  label?: string;
   title: string;
-  organisation?: string;
-  status: Status[];
-  statusLabel?: string;
-  highlight?: boolean;
-  image?: string;
-  imageShape?: "landscape" | "portrait";
-  description: string;
-  stack: string[];
+  summary: string;
+  outcome?: string;
+  stamp?: Status | "";
   link?: string;
+  scheduleLabel?: string;
+  /** The case study page at the link, for every case study except GSP-01, which has its own. */
+  page?: { problem: string; approach: string[]; outcomeLabel?: string; outcome: string[]; myPart?: string };
 };
 
-export type AiItem = {
+/** Headings and links shared by the case study pages. */
+export type CaseStudyLabels = { problem: string; approach: string; outcome: string; myPart: string; status: string; actions: ActionKey[]; back: string };
+
+/** A What I lead tile. The big figure is prefix, count (animated), suffix, then the unit in small type. */
+export type LeadFunction = {
+  ref: string;
   title: string;
-  organisation?: string;
-  status: Status;
-  highlight?: boolean;
-  description: string;
-  stack?: string[];
-  link?: string;
-  image?: string;
-  imageShape?: "landscape" | "portrait";
+  figurePrefix?: string;
+  figureCount: number;
+  figureSuffix?: string;
+  figureUnit?: string;
+  line: string;
+  detail?: string;
 };
 
 export const site = siteJson;
 export const metrics = metricsJson;
+export const notes = { ...notesJson, posts: notesJson.posts ?? [] };
+
+const rawHome = homeJson as typeof homeJson;
+export const home = {
+  ...rawHome,
+  hero: { ...rawHome.hero, actions: (rawHome.hero.actions ?? []) as ActionKey[], facts: rawHome.hero.facts ?? [] },
+  lead: { ...rawHome.lead, functions: (rawHome.lead.functions ?? []) as LeadFunction[] },
+  contact: { ...rawHome.contact, routes: rawHome.contact.routes as { title: string; subline: string; action: ActionKey }[] },
+};
+
+const rawCaseStudies = caseStudiesJson as Updated & { items: CaseStudy[]; pageLabels: CaseStudyLabels };
+export const caseStudies = {
+  ...rawCaseStudies,
+  items: rawCaseStudies.items.map((c) => ({
+    ...c,
+    page: c.page ? { ...c.page, approach: c.page.approach ?? [], outcome: c.page.outcome ?? [] } : undefined,
+  })),
+  pageLabels: { ...rawCaseStudies.pageLabels, actions: rawCaseStudies.pageLabels.actions ?? [] },
+};
+
+/** The page address of a case study, "/ops" becomes "ops". Only single segment links get a page. */
+export function caseSlug(c: CaseStudy): string | undefined {
+  const m = /^\/([a-z0-9-]+)$/.exec(c.link ?? "");
+  return m ? m[1] : undefined;
+}
+
 type CaseStudyJson = typeof caseStudyJson;
 type WithParts<T> = Omit<T, "myPart"> & { myPart: Part[] };
 export const caseStudy = caseStudyJson as Omit<CaseStudyJson, "myPart" | "commission" | "studentPortal" | "emailAutomation"> & {
@@ -73,22 +100,29 @@ export const caseStudy = caseStudyJson as Omit<CaseStudyJson, "myPart" | "commis
   studentPortal: WithParts<CaseStudyJson["studentPortal"]>;
   emailAutomation: WithParts<CaseStudyJson["emailAutomation"]>;
 };
+
 // The CMS may leave out a list that was emptied, so lists are defaulted here.
 const rawModules = modulesJson as Updated & { modules: Module[] };
 export const gspModules = { ...rawModules, modules: rawModules.modules.map((m) => ({ ...m, myPart: m.myPart ?? [] })) };
 
-const rawProjects = projectsJson as Updated & { professional?: Project[]; independent?: Project[] };
-const withLists = (p: Project): Project => ({ ...p, status: p.status ?? [], stack: p.stack ?? [] });
-export const projects = {
-  ...rawProjects,
-  professional: (rawProjects.professional ?? []).map(withLists),
-  independent: (rawProjects.independent ?? []).map(withLists),
-};
-
-const rawAi = aiJson as Omit<typeof aiJson, "items"> & { items?: AiItem[] };
-export const aiWork = { ...rawAi, items: rawAi.items ?? [] };
-export const writing = writingJson;
-export const workWithMe = workWithMeJson;
+/**
+ * The schedule in the home page GSP-01 block, read from the modules marked
+ * "show on home". Modules with the same home order share one row, labelled by
+ * the first one with a home label and showing the least advanced status.
+ */
+export function homeSchedule(): { module: string; status: Status }[] {
+  const shown = gspModules.modules.filter((m) => m.showOnHome).sort((a, b) => (a.homeOrder ?? 0) - (b.homeOrder ?? 0));
+  const rows: { order: number; modules: Module[] }[] = [];
+  for (const m of shown) {
+    const last = rows[rows.length - 1];
+    if (last && last.order === (m.homeOrder ?? 0)) last.modules.push(m);
+    else rows.push({ order: m.homeOrder ?? 0, modules: [m] });
+  }
+  return rows.map(({ modules }) => ({
+    module: modules.find((m) => m.homeLabel)?.homeLabel || modules[0].title,
+    status: modules.map((m) => m.status).reduce((a, b) => (STATUSES.indexOf(b) > STATUSES.indexOf(a) ? b : a)),
+  }));
+}
 
 export function moduleById(id: string): Module {
   const m = gspModules.modules.find((x) => x.id === id);
@@ -96,17 +130,24 @@ export function moduleById(id: string): Module {
   return m;
 }
 
-/** Modules flagged for the home page schedule, in their home order. */
-export function homeModules(): Module[] {
-  return gspModules.modules.filter((m) => m.showOnHome).sort((a, b) => (a.homeOrder ?? 0) - (b.homeOrder ?? 0));
+/** Label and target for each action key. */
+export function action(key: ActionKey): { label: string; href: string; download?: boolean; external?: boolean } {
+  const c = site.contact;
+  switch (key) {
+    case "downloadCv":
+      return { label: site.actions.downloadCv, href: c.cvUrl, download: true };
+    case "bookCall":
+      return { label: site.actions.bookCall, href: c.bookingUrl, external: true };
+    case "readCaseStudy":
+      return { label: site.actions.readCaseStudy, href: "/gsp" };
+    case "writeToMe":
+      return { label: site.actions.writeToMe, href: `mailto:${c.email}` };
+    case "linkedin":
+      return { label: site.actions.linkedin, href: c.linkedinUrl, external: true };
+  }
 }
 
-/** The stamp text for a project: an explicit label, or its statuses joined. */
-export function projectStamp(p: Project): string {
-  return p.statusLabel || p.status.join(" · ");
-}
-
-/** The link shown as plain text after a description, without the scheme. */
+/** The link shown as plain text, without the scheme. */
 export function displayUrl(url: string): string {
   return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 }
@@ -118,5 +159,5 @@ export function formatDate(iso: string): string {
   if (!iso) return "";
   const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
   if (!y || !m || !d) return iso;
-  return `${String(d).padStart(2, "0")} ${MONTHS[m - 1]} ${y}`;
+  return `${d} ${MONTHS[m - 1]} ${y}`;
 }

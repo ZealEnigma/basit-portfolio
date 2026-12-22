@@ -1,0 +1,53 @@
+{
+  "note": "Not shown on the site. Kept from the previous design so it can be brought back.",
+  "principles": [
+    {
+      "title": "A process nobody follows is worse than no process.",
+      "description": "Weight of governance is not quality of governance. The test is whether people use it without being chased."
+    },
+    {
+      "title": "Go-live is the halfway point.",
+      "description": "Every change ships with a rewritten SOP, a named owner and a check months later."
+    },
+    {
+      "title": "Run the manual process yourself first.",
+      "description": "Documentation tells you how it should work. Doing it tells you where it breaks."
+    },
+    {
+      "title": "Holding a defensible no makes the yeses credible.",
+      "description": "When demand exceeds capacity, the sequence is visible and the reasoning survives argument."
+    },
+    {
+      "title": "Automate the thing, do not absorb it into headcount.",
+      "description": "Adding a person to repeatable, growing work is a decision to pay for it forever."
+    },
+    {
+      "title": "Half the inefficiency lives in the handoffs.",
+      "description": "Every task in a swimlane and every step with a named owner surfaces more than the map itself."
+    },
+    {
+      "title": "Build capability, do not centralise it.",
+      "description": "If the process only runs when I am in the room, I have built a dependency, not a system."
+    }
+  ],
+  "caseStudyDetail": [
+    {
+      "ref": "GSP-01",
+      "problem": "Study Now ran two countries on spreadsheets, then Monday.com. It had seven markets to add, two audiences on one record (partner agents and students), UK and EU immigration rules, a sister company sharing the platform, and development held by an external partner.",
+      "approach": [
+        "I designed the platform from the operating model outwards: fixed application stages, a stage to owner map, per employee permissions and stage settings. I specified each module through HTML prototypes and briefs, governed every release, and moved development in house to a team I hired. A new destination became configuration, not a rebuild.",
+        "I also led the delivery of lead attribution from external platforms, with four attribution fields and upload, match and review before commit, so conversion and revenue can be tracked by source."
+      ],
+      "outcomeLabel": "",
+      "outcome": [
+        "1 to 9 study destinations in six months",
+        "300,000+ student records on one platform",
+        "500+ partner organisations onboarding through a six stage, AQF aligned flow",
+        "Annual enrolments from 200 to 1,500+, 2023 to 2026",
+        "Interface in English, French, Arabic and Turkish"
+      ],
+      "myPart": "Designed and led the platform; designed, specified and led the commission engine, dashboard and email automation; hired the development team.",
+      "status": "Pipeline, permissions, activity log, tasks, email automation, the agent portal, international reports, duplicates log and lead attribution live. Commission engine launching. Student portal in delivery."
+    }
+  ]
+}

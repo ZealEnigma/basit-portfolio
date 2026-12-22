@@ -5,7 +5,7 @@
       "title": "Commission engine",
       "description": "Institution claims and partner payouts on one record.",
       "scope": "Commission Claims and Agents and Partners pages; statements; part payments; multi-currency.",
-      "status": "Launching",
+      "status": "Live",
       "myPart": [
         "Designed",
         "Specified",
@@ -48,7 +48,7 @@
       "title": "Student portal",
       "description": "The B2C front door: students apply and track directly.",
       "scope": "Both UK and EU pipelines; Course Finder, shortlist and quick apply; action prompts raised by staff; fees inside each application.",
-      "status": "In delivery",
+      "status": "Live",
       "myPart": [
         "Designed",
         "Led"
@@ -62,7 +62,7 @@
       "title": "Dashboard and data health",
       "description": "Role-curated reporting across nine destinations.",
       "scope": "Ready, Complete and Unassigned per officer; unattributed applications surfaced; deposits and enrolments as separate targets.",
-      "status": "Specified",
+      "status": "Live",
       "myPart": [
         "Designed",
         "Specified",

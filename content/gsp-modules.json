@@ -6,7 +6,11 @@
       "description": "Institution claims and partner payouts on one record.",
       "scope": "Commission Claims and Agents and Partners pages; statements; part payments; multi-currency.",
       "status": "Launching",
-      "myPart": ["Designed", "Specified", "Led"],
+      "myPart": [
+        "Designed",
+        "Specified",
+        "Led"
+      ],
       "phase": "",
       "showOnHome": true,
       "homeOrder": 1,
@@ -20,7 +24,10 @@
       "description": "One engine running distinct UK and EU flows.",
       "scope": "CAS route and Final Acceptance Review route; conditional stages that appear only when needed; agent-handled visas waive compliance substages.",
       "status": "Live",
-      "myPart": ["Designed", "Led"],
+      "myPart": [
+        "Designed",
+        "Led"
+      ],
       "phase": "",
       "showOnHome": true,
       "homeOrder": 2,
@@ -33,8 +40,11 @@
       "title": "Agent portal and onboarding",
       "description": "The B2B side: agents onboard, submit and track applications.",
       "scope": "500+ partner organisations; agents manage their own pipelines; segment filter keeps agent and Study Now leads apart.",
-      "status": "Rolling out",
-      "myPart": ["Designed", "Led"],
+      "status": "Live",
+      "myPart": [
+        "Designed",
+        "Led"
+      ],
       "phase": "",
       "showOnHome": true,
       "homeOrder": 3,
@@ -47,8 +57,11 @@
       "title": "Student portal",
       "description": "The B2C front door: students apply and track directly.",
       "scope": "Both UK and EU pipelines; Course Finder, shortlist and quick apply; action prompts raised by staff; fees inside each application.",
-      "status": "Launching",
-      "myPart": ["Designed", "Led"],
+      "status": "In delivery",
+      "myPart": [
+        "Designed",
+        "Led"
+      ],
       "phase": "",
       "showOnHome": true,
       "homeOrder": 4,
@@ -62,7 +75,11 @@
       "description": "Role-curated reporting across nine destinations.",
       "scope": "Ready, Complete and Unassigned per officer; unattributed applications surfaced; deposits and enrolments as separate targets.",
       "status": "Specified",
-      "myPart": ["Designed", "Specified", "Led"],
+      "myPart": [
+        "Designed",
+        "Specified",
+        "Led"
+      ],
       "phase": "",
       "showOnHome": true,
       "homeOrder": 5,
@@ -75,8 +92,12 @@
       "title": "International reports",
       "description": "Reports for the UK and EU pipelines: lead handling, officer performance and conversion by intake, source, university and agent.",
       "scope": "",
-      "status": "Launching",
-      "myPart": ["Designed", "Specified", "Led"],
+      "status": "Live",
+      "myPart": [
+        "Designed",
+        "Specified",
+        "Led"
+      ],
       "phase": "",
       "showOnHome": false,
       "homeOrder": 0,
@@ -131,8 +152,12 @@
       "title": "Duplicates log",
       "description": "One log of repeat enquiries and duplicate records across the whole system, with permission-based approve and merge.",
       "scope": "",
-      "status": "Launching",
-      "myPart": ["Designed", "Specified", "Led"],
+      "status": "Live",
+      "myPart": [
+        "Designed",
+        "Specified",
+        "Led"
+      ],
       "phase": "",
       "showOnHome": false,
       "homeOrder": 0,
@@ -159,7 +184,7 @@
       "title": "Lead attribution bulk update",
       "description": "Campaign data out of spreadsheets.",
       "scope": "Any subset of four attribution fields in one pass.",
-      "status": "In build",
+      "status": "Live",
       "myPart": [],
       "phase": "",
       "showOnHome": false,
@@ -174,7 +199,11 @@
       "description": "Admin-configured stage emails.",
       "scope": "Sender and recipients per template; delivery log of sent and unfired emails.",
       "status": "Live",
-      "myPart": ["Designed", "Specified", "Led"],
+      "myPart": [
+        "Designed",
+        "Specified",
+        "Led"
+      ],
       "phase": "",
       "showOnHome": true,
       "homeOrder": 8,
@@ -188,7 +217,11 @@
       "description": "Replies threaded onto the record.",
       "scope": "Email replies kept on the application they belong to.",
       "status": "In build",
-      "myPart": ["Designed", "Specified", "Led"],
+      "myPart": [
+        "Designed",
+        "Specified",
+        "Led"
+      ],
       "phase": "",
       "showOnHome": false,
       "homeOrder": 0,
@@ -216,7 +249,9 @@
       "description": "GSP’s own automation layer, built from scratch.",
       "scope": "Triggers on stage and field changes; actions across email, tasks and records; Claude steps behind a confidence gate and a human review queue.",
       "status": "In build",
-      "myPart": ["Led"],
+      "myPart": [
+        "Led"
+      ],
       "phase": "",
       "showOnHome": true,
       "homeOrder": 9,

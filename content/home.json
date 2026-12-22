@@ -4,24 +4,54 @@
     "headline": "I build the systems organisations scale on, then stay until people use them.",
     "subline": "Operations, business systems and AI adoption. I set the operating model, lead the platform and measure what people do with it after go live.",
     "availability": "Open to head of roles, advisory work and the right conversation.",
-    "location": "West Sussex, UK; London hybrid or remote",
-    "actions": ["downloadCv", "bookCall", "readCaseStudy"],
+    "portrait": {
+      "image": "/photos/portrait.jpg",
+      "alt": "Basit Azeez in round glasses, a denim shirt and a brown tweed jacket",
+      "caption": "The author"
+    },
+    "actions": [
+      "downloadCv",
+      "bookCall",
+      "readCaseStudy"
+    ],
     "lastUpdated": "",
     "showLastUpdated": false
   },
   "atAGlance": {
     "title": "At a glance",
     "rows": [
-      { "label": "Roles", "value": "Head of Operations, Business Systems, Product Operations or AI Transformation" },
-      { "label": "Level", "value": "Head of function; leads a team of 20 and a £500k+ budget" },
-      { "label": "Sectors", "value": "Education, quick commerce and marketplaces; open to others" },
-      { "label": "Location", "value": "West Sussex, UK; London hybrid or remote" },
-      { "label": "Right to work", "value": "Right to work in the UK to 2030, no sponsorship required" },
-      { "label": "Credentials", "value": "MBA, PMP, CSM, ITIL, Lean Six Sigma; MA, Hochschule Anhalt" }
+      {
+        "label": "Roles",
+        "value": "Head of Operations, Business Systems, Product Operations or AI Transformation"
+      },
+      {
+        "label": "Level",
+        "value": "Head of function; leads a team of 20 and a £500k+ budget"
+      },
+      {
+        "label": "Sectors",
+        "value": "Education, quick commerce and marketplaces; open to others"
+      },
+      {
+        "label": "Location",
+        "value": "West Sussex, UK; London hybrid or remote"
+      },
+      {
+        "label": "Right to work",
+        "value": "Right to work in the UK to 2030, no sponsorship required"
+      },
+      {
+        "label": "Credentials",
+        "value": "MBA, PMP, CSM, ITIL, Lean Six Sigma; MA, Hochschule Anhalt"
+      }
     ],
     "nextStep": {
       "label": "Next step",
-      "actions": ["downloadCv", "linkedin", "bookCall"]
+      "actions": [
+        "downloadCv",
+        "linkedin",
+        "bookCall"
+      ]
     },
     "lastUpdated": "",
     "showLastUpdated": false
@@ -32,12 +62,36 @@
     "dimensionStart": "2023 · 2 countries, spreadsheets",
     "dimensionEnd": "2026 · 7 countries, one platform",
     "ledger": [
-      { "label": "Enrolments", "value": "200 to 1,500+", "detail": "a year, 2023 to 2026" },
-      { "label": "Destinations", "value": "1 to 9", "detail": "in six months" },
-      { "label": "Records", "value": "300,000+", "detail": "on a platform taken in house" },
-      { "label": "Leads", "value": "around 50,000", "detail": "a month, attributed by source" },
-      { "label": "Events", "value": "37,000+", "detail": "event leads in H1 2026 from six fairs; two event seasons a year" },
-      { "label": "Remit", "value": "£500k+", "detail": "technology and operations budget, a team of 20" }
+      {
+        "label": "Enrolments",
+        "value": "200 to 1,500+",
+        "detail": "a year, 2023 to 2026"
+      },
+      {
+        "label": "Destinations",
+        "value": "1 to 9",
+        "detail": "in six months"
+      },
+      {
+        "label": "Records",
+        "value": "300,000+",
+        "detail": "on a platform taken in house"
+      },
+      {
+        "label": "Leads",
+        "value": "around 50,000",
+        "detail": "a month, attributed by source"
+      },
+      {
+        "label": "Events",
+        "value": "37,000+",
+        "detail": "event leads in H1 2026 from six fairs; two event seasons a year"
+      },
+      {
+        "label": "Remit",
+        "value": "£500k+",
+        "detail": "technology and operations budget, a team of 20"
+      }
     ],
     "lastUpdated": "",
     "showLastUpdated": false
@@ -46,9 +100,18 @@
     "label": "Practice",
     "intro": "I take on a small number of engagements alongside leadership work. Each starts with a written scope.",
     "rows": [
-      { "title": "Systems and tech stack review", "description": "What you pay for, where it overlaps and where work falls between tools. You get a current state map, the cost of overlap and a prioritised plan to simplify." },
-      { "title": "Platforms, integration and automation", "description": "CRMs, portals and workflows shaped around how your teams work, joined by webhooks and APIs so data moves once. Prototypes before code, release governance after." },
-      { "title": "AI adoption, governed", "description": "A pipeline of use cases with business cases, then delivery with confidence thresholds, human review and an audit trail. Measured on use, not demos." }
+      {
+        "title": "Systems and tech stack review",
+        "description": "What you pay for, where it overlaps and where work falls between tools. You get a current state map, the cost of overlap and a prioritised plan to simplify."
+      },
+      {
+        "title": "Platforms, integration and automation",
+        "description": "CRMs, portals and workflows shaped around how your teams work, joined by webhooks and APIs so data moves once. Prototypes before code, release governance after."
+      },
+      {
+        "title": "AI adoption, governed",
+        "description": "A pipeline of use cases with business cases, then delivery with confidence thresholds, human review and an audit trail. Measured on use, not demos."
+      }
     ],
     "lastUpdated": "",
     "showLastUpdated": false
@@ -57,14 +120,42 @@
     "label": "What I lead",
     "intro": "The functions I lead, in order of strength, with a number for each. The platforms are evidence, not the limit.",
     "functions": {
-      "columns": { "ref": "Ref", "function": "Function", "evidence": "Evidence" },
+      "columns": {
+        "ref": "Ref",
+        "function": "Function",
+        "evidence": "Evidence"
+      },
       "items": [
-        { "ref": "F-01", "title": "Operating model and transformation", "evidence": "Intake, prioritisation, release governance and Power BI and SQL reporting across 7 countries and 9 offices; a £500k+ budget and a team of 20" },
-        { "ref": "F-02", "title": "AI adoption and governance", "evidence": "A multi-tenant AI platform across 3 companies, with 168 automated tests and 13 of 16 acceptance criteria passed on its first staging run; an AI interview simulator with rubric scoring and officer sign-off; both in delivery" },
-        { "ref": "F-03", "title": "Systems, integration and attribution", "evidence": "Lead attribution from external platforms into the CRM for around 50,000 leads a month, giving marketing and leadership conversion and revenue by source; 4 enterprise migrations; webhook integrations; development moved in house" },
-        { "ref": "F-04", "title": "Platform and product delivery", "evidence": "A proprietary platform taken from 1 to 9 study destinations in six months, holding 300,000+ records; a marketplace launch in Germany" },
-        { "ref": "F-05", "title": "Adoption and change", "evidence": "500+ agents trained; 100+ staff moved onto a new HR system; a Microsoft 365 migration with zero critical downtime" },
-        { "ref": "F-06", "title": "Growth and commercial operations", "evidence": "Designed the event fair system, from registration and automated emails to support outreach, attendance and hand-off into the sales pipeline: 37,000+ event leads in the H1 2026 season alone, up from about 9,900 a year earlier, across two event seasons a year; now the template each season runs on, including ten fairs planned for 2027; onboarding for 500+ partner organisations across 7 markets; commission claims and payouts consolidated across 2 companies" }
+        {
+          "ref": "F-01",
+          "title": "Operating model and transformation",
+          "evidence": "Intake, prioritisation, release governance and Power BI and SQL reporting across 7 countries and 9 offices; a £500k+ budget and a team of 20"
+        },
+        {
+          "ref": "F-02",
+          "title": "AI adoption and governance",
+          "evidence": "A multi-tenant AI platform across 3 companies, with 168 automated tests and 13 of 16 acceptance criteria passed on its first staging run; an AI interview simulator with rubric scoring and officer sign-off; both in delivery"
+        },
+        {
+          "ref": "F-03",
+          "title": "Systems, integration and attribution",
+          "evidence": "Lead attribution from external platforms into the CRM for around 50,000 leads a month, giving marketing and leadership conversion and revenue by source; 4 enterprise migrations; webhook integrations; development moved in house"
+        },
+        {
+          "ref": "F-04",
+          "title": "Platform and product delivery",
+          "evidence": "A proprietary platform taken from 1 to 9 study destinations in six months, holding 300,000+ records; a marketplace launch in Germany"
+        },
+        {
+          "ref": "F-05",
+          "title": "Adoption and change",
+          "evidence": "500+ agents trained; 100+ staff moved onto a new HR system; a Microsoft 365 migration with zero critical downtime"
+        },
+        {
+          "ref": "F-06",
+          "title": "Growth and commercial operations",
+          "evidence": "Designed the event fair system, from registration and automated emails to support outreach, attendance and hand-off into the sales pipeline: 37,000+ event leads in the H1 2026 season alone, up from about 9,900 a year earlier, across two event seasons a year; now the template each season runs on, including ten fairs planned for 2027; onboarding for 500+ partner organisations across 7 markets; commission claims and payouts consolidated across 2 companies"
+        }
       ]
     },
     "lastUpdated": "",
@@ -83,9 +174,21 @@
   "contact": {
     "label": "Contact",
     "routes": [
-      { "title": "Hiring for a head of role.", "description": "Operations, business systems, product operations or AI transformation.", "action": "downloadCv" },
-      { "title": "Advice on a platform or AI build.", "description": "I reply within two working days.", "action": "bookCall" },
-      { "title": "Something else.", "description": "Speaking, writing, a partnership or a venture.", "action": "writeToMe" }
+      {
+        "title": "Hiring for a head of role.",
+        "description": "Operations, business systems, product operations or AI transformation.",
+        "action": "downloadCv"
+      },
+      {
+        "title": "Advice on a platform or AI build.",
+        "description": "I reply within two working days.",
+        "action": "bookCall"
+      },
+      {
+        "title": "Something else.",
+        "description": "Speaking, writing, a partnership or a venture.",
+        "action": "writeToMe"
+      }
     ],
     "lastUpdated": "",
     "showLastUpdated": false

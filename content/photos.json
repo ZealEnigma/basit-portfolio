@@ -1,12 +1,6 @@
 {
+  "note": "Not shown on the site. Kept so the photographs can come back.",
   "photos": [
-    {
-      "id": "portrait",
-      "image": "/photos/portrait.jpg",
-      "alt": "Basit Azeez in round glasses, a denim shirt and a brown tweed jacket",
-      "figure": "",
-      "caption": "The author"
-    },
     {
       "id": "stpauls",
       "image": "/photos/stpauls.jpg",

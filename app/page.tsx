@@ -39,15 +39,10 @@ export default function Home() {
             <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
               <h1 className="h-display">{intro.headline}</h1>
               <p className="lede">{intro.subline}</p>
-              <div>
-                <p>{intro.availability}</p>
-                <p className="mono" style={{ marginTop: 6 }}>
-                  {intro.location}
-                </p>
-              </div>
+              <p>{intro.availability}</p>
               <Actions names={intro.actions} />
             </div>
-            <Photo id="portrait" className="portrait" eager />
+            <Photo {...intro.portrait} className="portrait" />
           </div>
           <LastUpdated {...intro} />
 
@@ -62,7 +57,7 @@ export default function Home() {
                   <dd>{r.value}</dd>
                 </div>
               ))}
-              <div>
+              <div className="span">
                 <dt className="mono">{atAGlance.nextStep.label}</dt>
                 <dd>
                   <div className="actions">
@@ -76,8 +71,6 @@ export default function Home() {
           </div>
           <LastUpdated {...atAGlance} />
         </Section>
-
-        <Photo id="stpauls" bleed />
 
         <Section id="evidence" num="01" label={evidence.label}>
           <h2 className="h-section">{evidence.heading}</h2>
@@ -122,7 +115,6 @@ export default function Home() {
           {featured.map((c) => (
             <article key={c.ref} className="flagship" aria-labelledby={`case-${c.ref}`}>
               <CaseBody c={c} />
-              {c.photo ? <Photo id={c.photo} /> : null}
             </article>
           ))}
           <table className="schedule">
@@ -158,22 +150,14 @@ export default function Home() {
           <LastUpdated {...caseStudies} />
         </Section>
 
-        <div className="pair wrap">
-          <Photo id="dessau-theatre" />
-          <Photo id="dessau-church" />
-        </div>
-
         <Section id="about" num="04" label={about.label}>
-          <div className="intro">
-            <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-              <h2 className="h-section">{about.heading}</h2>
-              {about.paragraphs.map((p) => (
-                <p key={p} className="lede">
-                  {p}
-                </p>
-              ))}
-            </div>
-            <Photo id="bognor" />
+          <h2 className="h-section">{about.heading}</h2>
+          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+            {about.paragraphs.map((p) => (
+              <p key={p} className="lede">
+                {p}
+              </p>
+            ))}
           </div>
           <LastUpdated {...about} />
         </Section>

@@ -4,8 +4,7 @@
 
 /* Field notes. Limestone paper, charcoal text, indigo headings and one
    laterite accent. Square corners, 1px rules, no shadows, gradients or
-   motion. Every section reads like a page of notes: a mono label in the left
-   margin, the content to the right.
+   motion. Every section opens with a small mono label above its content.
    Contrast on limestone: charcoal 15.4, indigo 12.9, umber 7.2, sage 5.9,
    laterite 5.0. Laterite fails on indigo (2.6), so the indigo band uses
    limestone for text and underlines. */
@@ -23,7 +22,6 @@
   --contact: #ede7dd;
   --max: 1280px;
   --gutter: clamp(16px, 4vw, 48px);
-  --margin-col: 200px;
 }
 
 html {
@@ -78,8 +76,9 @@ img {
 }
 
 /* ---------- Layout ---------- */
+/* Content uses the full 1280px; the gutters sit outside it. */
 .wrap {
-  max-width: var(--max);
+  max-width: calc(var(--max) + 2 * var(--gutter));
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
@@ -130,19 +129,14 @@ img {
   text-decoration: underline;
 }
 
-/* A section: mono label in the left margin, content on the right. */
+/* A section: a small mono label, then the content. */
 .section {
-  display: grid;
-  grid-template-columns: var(--margin-col) minmax(0, 1fr);
-  gap: 48px;
-  padding-top: 56px;
-  padding-bottom: 56px;
+  padding-top: 38px;
+  padding-bottom: 38px;
   border-top: 1px solid var(--rule);
 }
 .section:first-of-type,
-.bleed + .section,
-.band + .section,
-.pair + .section {
+.band + .section {
   border-top: 0;
 }
 .section-body {
@@ -163,7 +157,7 @@ img {
   font-weight: 400;
 }
 .label {
-  padding-top: 6px;
+  margin: 0 0 14px;
 }
 .label .num {
   font-weight: 500;
@@ -177,7 +171,7 @@ img {
 }
 
 .h-display {
-  font-size: clamp(34px, 4.6vw, 60px);
+  font-size: clamp(34px, 3.2vw, 46px);
   line-height: 1.1;
 }
 .h-section {
@@ -235,31 +229,6 @@ img {
 .photo figcaption {
   margin-top: 10px;
 }
-.bleed {
-  margin: 0;
-}
-.bleed img {
-  width: 100%;
-  height: clamp(320px, 62vh, 680px);
-  object-fit: cover;
-  object-position: center 30%;
-  background: var(--contact);
-}
-.bleed figcaption {
-  padding-top: 10px;
-}
-.pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  padding-top: 56px;
-  padding-bottom: 56px;
-  border-top: 1px solid var(--rule);
-}
-.pair img {
-  aspect-ratio: 4 / 5;
-}
-
 /* ---------- Intro ---------- */
 .intro {
   display: grid;
@@ -278,17 +247,25 @@ img {
   padding: 12px 18px;
   border-bottom: 1px solid var(--rule);
 }
+/* At a glance: label and value pairs in two columns; the next step row spans both. */
 .rows {
   margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .rows > div {
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
+  grid-template-columns: 140px minmax(0, 1fr);
   gap: 16px;
   padding: 14px 18px;
   border-bottom: 1px solid var(--rule);
 }
-.rows > div:last-child {
+.rows > div:nth-child(odd) {
+  border-right: 1px solid var(--rule);
+}
+.rows > div.span {
+  grid-column: 1 / -1;
+  border-right: 0;
   border-bottom: 0;
 }
 .rows dt {
@@ -396,11 +373,14 @@ img {
 
 /* ---------- Case studies ---------- */
 .flagship {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
-  gap: 40px;
   border: 1px solid var(--rule);
   padding: clamp(20px, 3vw, 36px);
+}
+/* The flagship runs full width, so its sections sit in two columns. */
+.flagship .case dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 48px;
 }
 .case {
   display: flex;
@@ -641,16 +621,18 @@ ol.cells {
 /* ---------- Phones ---------- */
 @media (max-width: 860px) {
   .section {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-    padding-top: 40px;
-    padding-bottom: 40px;
+    padding-top: 27px;
+    padding-bottom: 27px;
   }
   .intro,
-  .flagship,
+  .flagship .case dl,
   .case-pair,
-  .routes {
+  .routes,
+  .rows {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .rows > div:nth-child(odd) {
+    border-right: 0;
   }
   .intro .portrait {
     max-width: 220px;
@@ -687,11 +669,6 @@ ol.cells {
   .dimension > :last-child {
     order: 3;
     text-align: right;
-  }
-  .pair {
-    grid-template-columns: minmax(0, 1fr);
-    padding-top: 40px;
-    padding-bottom: 40px;
   }
   /* Schedules stack into cards: ref and name first, the rest underneath. */
   .schedule thead {

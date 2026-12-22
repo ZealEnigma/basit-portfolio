@@ -11,7 +11,6 @@
       "ref": "GSP-01",
       "title": "The system of record a seven country business runs on",
       "featured": true,
-      "photo": "london",
       "link": "/gsp",
       "problem": "Study Now ran two countries on spreadsheets, then Monday.com. It had seven markets to add, two audiences on one record (partner agents and students), UK and EU immigration rules, a sister company sharing the platform, and development held by an external partner.",
       "approach": [
@@ -34,7 +33,6 @@
       "ref": "OPS-02",
       "title": "The Monday.com operating system",
       "featured": false,
-      "photo": "",
       "link": "",
       "problem": "A growing business with every department on spreadsheets and no shared record.",
       "approach": [
@@ -52,7 +50,6 @@
       "ref": "AI-03",
       "title": "The AI Foundation",
       "featured": false,
-      "photo": "",
       "link": "",
       "problem": "AI projects across the group needed one governed base instead of separate experiments.",
       "approach": [

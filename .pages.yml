@@ -54,16 +54,10 @@ components:
         - { value: readCaseStudy, label: Read the GSP case study }
         - { value: writeToMe, label: Write to me }
         - { value: linkedin, label: LinkedIn }
-  photoId:
-    type: select
-    label: Photograph
-    description: One of the photographs in "Photographs".
-    options:
-      values: [portrait, stpauls, london, dessau-theatre, dessau-church, bognor, wembley]
   sectionLabel:
     type: string
     label: Section label
-    description: The mono label in the left margin. The number is added automatically.
+    description: The small mono label above the section. The number is added automatically.
   lastUpdated:
     type: date
     label: Last updated
@@ -165,7 +159,12 @@ content:
           - { name: headline, type: text, required: true }
           - { name: subline, type: text }
           - { name: availability, type: text }
-          - { name: location, type: string, description: Shown in mono under the availability line. }
+          - name: portrait
+            type: object
+            fields:
+              - { name: image, type: image, options: { media: photos } }
+              - { name: alt, label: Alt text, type: text, required: true, description: What the photograph shows, for screen readers. }
+              - { name: caption, type: string, description: Shown in capitals under the portrait. }
           - { name: actions, label: Buttons, component: action, list: true, description: The first button is filled. }
           - { name: lastUpdated, component: lastUpdated }
           - { name: showLastUpdated, component: showLastUpdated }
@@ -302,13 +301,12 @@ content:
       - name: items
         label: Case studies
         type: object
-        description: The featured one appears first, with its photograph. The rest follow the functions table.
+        description: The featured one appears first, as a full-width block. The rest follow the functions table.
         list: { collapsible: { collapsed: true, summary: "{fields.ref} · {fields.title}" } }
         fields:
           - { name: ref, type: string, required: true, description: For example GSP-01. }
           - { name: title, type: string, required: true }
           - { name: featured, type: boolean, default: false }
-          - { name: photo, component: photoId, description: Optional. Shown with a featured case study. }
           - { name: link, type: string, description: Optional page link, for example /gsp. }
           - { name: problem, type: text }
           - { name: approach, type: text, list: true, description: One entry per paragraph. }
@@ -319,22 +317,6 @@ content:
           - { name: stamp, label: Status stamp, component: status, description: Optional stamp next to the reference. }
       - { name: lastUpdated, component: lastUpdated }
       - { name: showLastUpdated, component: showLastUpdated }
-
-  - name: photos
-    label: Photographs
-    type: file
-    path: content/photos.json
-    fields:
-      - name: photos
-        type: object
-        description: Do not change the IDs. Pages place each photograph by its ID.
-        list: { collapsible: { collapsed: true, summary: "{fields.id} · {fields.caption}" } }
-        fields:
-          - { name: id, label: ID, type: string, required: true, readonly: true }
-          - { name: image, type: image, options: { media: photos } }
-          - { name: alt, label: Alt text, type: text, required: true, description: What the photograph shows, for screen readers. }
-          - { name: figure, label: Figure number, type: string, description: "For example 01. Leave empty for no number." }
-          - { name: caption, type: string, description: "Shown as FIG. 01 · CAPTION." }
 
   - name: metrics
     label: GSP figures
@@ -385,7 +367,6 @@ content:
           - { name: headline, type: string }
           - { name: headlineEmphasis, label: Headline end, type: string }
           - { name: intro, type: text }
-          - { name: photo, component: photoId }
           - { name: lastUpdated, component: lastUpdated }
           - { name: showLastUpdated, component: showLastUpdated }
       - name: liveFigures
@@ -531,6 +512,21 @@ content:
     label: Not shown on the site
     type: group
     items:
+      - name: photos
+        label: Photographs
+        type: file
+        path: content/photos.json
+        fields:
+          - { name: note, type: string, readonly: true }
+          - name: photos
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{fields.id} · {fields.caption}" } }
+            fields:
+              - { name: id, label: ID, type: string, required: true }
+              - { name: image, type: image, options: { media: photos } }
+              - { name: alt, label: Alt text, type: text, required: true }
+              - { name: figure, label: Figure number, type: string }
+              - { name: caption, type: string }
       - name: projects
         label: Projects (previous design)
         type: file

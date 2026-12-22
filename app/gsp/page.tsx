@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Colophon, LastUpdated, Parts, Photo, Section, Shot, SkipLink, StatusStamp } from "@/components/field";
+import { Colophon, LastUpdated, Parts, Section, Shot, SkipLink, StatusStamp } from "@/components/field";
 import { caseStudy, gspModules, metrics, moduleById, site, type Part } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -84,15 +84,12 @@ export default function GspPage() {
 
       <main id="main">
         <Section num="00" label={cs.hero.label}>
-          <div className="intro" style={{ gridTemplateColumns: "minmax(0, 1fr) minmax(0, 300px)" }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={cs.logo} alt={cs.logoAlt} style={{ width: "min(300px, 80%)", height: "auto" }} />
-              <p className="mono">{cs.period}</p>
-              <h1 className="h-display">{`${cs.hero.headline} ${cs.hero.headlineEmphasis}`}</h1>
-              <p className="lede">{cs.hero.intro}</p>
-            </div>
-            <Photo id={cs.hero.photo} eager />
+          <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={cs.logo} alt={cs.logoAlt} style={{ width: "min(300px, 80%)", height: "auto" }} />
+            <p className="mono">{cs.period}</p>
+            <h1 className="h-display">{`${cs.hero.headline} ${cs.hero.headlineEmphasis}`}</h1>
+            <p className="lede">{cs.hero.intro}</p>
           </div>
           <Measures items={metrics.gsp.items} />
           <LastUpdated {...metrics.gsp} />

@@ -1,15 +1,15 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { action, formatDate, photo, site, type ActionKey, type Part, type Status } from "@/lib/content";
+import { action, formatDate, site, type ActionKey, type Part, type Status } from "@/lib/content";
 
-/** A page section: a mono label in the left margin, content to the right. */
+/** A page section: a small mono label above the content. */
 export function Section({ id, num, label, children, labelledBy }: { id?: string; num: string; label: string; children: ReactNode; labelledBy?: string }) {
   return (
     <section id={id} className="section wrap" aria-labelledby={labelledBy}>
-      <div className="label">
+      <p className="label">
         <span className="num">{num}</span>
         {label}
-      </div>
+      </p>
       <div className="section-body">{children}</div>
     </section>
   );
@@ -43,19 +43,13 @@ export function Actions({ names }: { names: ActionKey[] }) {
   );
 }
 
-/** Caption text for a photograph: "FIG. 01 · PLACE", or just the caption. */
-function captionFor(figure: string | undefined, caption: string) {
-  return figure ? `Fig. ${figure} · ${caption}` : caption;
-}
-
-/** A photograph from content/photos.json. `bleed` spans the full width of the page. */
-export function Photo({ id, bleed = false, className, eager = false }: { id: string; bleed?: boolean; className?: string; eager?: boolean }) {
-  const p = photo(id);
+/** A captioned photograph, such as the portrait. */
+export function Photo({ image, alt, caption, className }: { image: string; alt: string; caption: string; className?: string }) {
   return (
-    <figure className={`${bleed ? "bleed" : "photo"}${className ? ` ${className}` : ""}`}>
+    <figure className={`photo${className ? ` ${className}` : ""}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={p.image} alt={p.alt} loading={eager ? "eager" : "lazy"} decoding="async" />
-      <figcaption className={`mono${bleed ? " wrap" : ""}`}>{captionFor(p.figure, p.caption)}</figcaption>
+      <img src={image} alt={alt} decoding="async" />
+      <figcaption className="mono">{caption}</figcaption>
     </figure>
   );
 }

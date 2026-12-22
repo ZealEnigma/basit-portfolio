@@ -1,6 +1,6 @@
 # Editing basitazeez.com
 
-All the words, figures, photographs and statuses on the site live in the JSON files in `/content`. You edit them through Pages CMS, which saves each change as a commit to this repository. Vercel then rebuilds and publishes the site, usually within a couple of minutes. You never need to touch the code.
+All the words, figures, the portrait and statuses on the site live in the JSON files in `/content`. You edit them through Pages CMS, which saves each change as a commit to this repository. Vercel then rebuilds and publishes the site, usually within a couple of minutes. You never need to touch the code.
 
 ## Signing in
 
@@ -12,14 +12,13 @@ The sidebar lists one entry per content file.
 | Sidebar entry | File | What it holds |
 | --- | --- | --- |
 | Site and contact | `content/site.json` | Name, search-engine title, email, booking link, LinkedIn, button labels, footer colophon |
-| Home page | `content/home.json` | 00 Introduction, At a glance panel, 01 Evidence, 02 Practice, 03 What I lead (functions table), 04 About, 06 Contact |
+| Home page | `content/home.json` | 00 Introduction (including the portrait), At a glance panel, 01 Evidence, 02 Practice, 03 What I lead (functions table), 04 About, 06 Contact |
 | Notes (writing) | `content/notes.json` | 05 Notes: intro and posts |
 | Case studies | `content/case-studies.json` | GSP-01, OPS-02, AI-03 |
-| Photographs | `content/photos.json` | Every photograph, with alt text, figure number and caption |
 | GSP figures | `content/metrics.json` | The figures on /gsp |
 | GSP modules | `content/gsp-modules.json` | Every GSP module and its status |
 | GSP case study page | `content/gsp-case-study.json` | Everything else on /gsp |
-| Not shown on the site | `projects.json`, `ai-work.json`, `archive.json` | Content from the previous design, kept so it can come back |
+| Not shown on the site | `photos.json`, `projects.json`, `ai-work.json`, `archive.json` | Photographs and content from earlier designs, kept so they can come back |
 
 ## Editing a section
 
@@ -28,7 +27,7 @@ The sidebar lists one entry per content file.
 3. Select **Save**. That one save is one commit, and the deploy starts by itself.
 4. Check progress on the Vercel dashboard, or reload the site after a few minutes.
 
-Every section has a **Section label**, which is the mono label in the left margin. The number ("00", "01" and so on) is added automatically from the section's position.
+Every section has a **Section label**, the small mono label above the section. The number ("00", "01" and so on) is added automatically from the section's position.
 
 Every section also has a **Last updated** date and a **Show "last updated" on the site** switch. The date only appears when the switch is on.
 
@@ -39,19 +38,14 @@ Every section also has a **Last updated** date and a **Show "last updated" on th
 - **Evidence ledger** (Home page, 01 Evidence). Each row has a label ("Leads"), the large value ("around 50,000") and a detail line ("a month, attributed by source"). The two dimension line fields are the mono labels at each end of the line above the ledger.
 - **Practice rows** (Home page, 02 Practice). A title and a description each.
 - **Functions table** (Home page, 03 What I lead). A reference (F-01), the function and the evidence. The column headings are editable too.
-- **Case studies.** Each one follows the same shape: problem, approach (one entry per paragraph), outcome (one entry shows as a sentence, several as a list), my part and status. Switch on **Featured** for the large block with a photograph; the others appear after the functions table. **Status stamp** adds a small status label next to the reference.
+- **Case studies.** Each one follows the same shape: problem, approach (one entry per paragraph), outcome (one entry shows as a sentence, several as a list), my part and status. Switch on **Featured** for the full-width block before the functions table; the others appear after it. **Status stamp** adds a small status label next to the reference.
 - **Notes.** Each post has a title, a date and a link. A post without a link shows its title without a link. The words in **Linked words in the intro** become a link to the profile.
 
-## Photographs
+## The portrait
 
-Open **Photographs**. Each photograph has:
+Open **Home page**, then **00 Introduction**, then **Portrait**. Upload a replacement under **Image** (uploads go to `public/photos`), keep the **Alt text** to one plain sentence describing the photograph, and edit the **Caption**, which shows in capitals under it.
 
-- **Image.** Upload a replacement here, for example a sharper original. Uploads go to `public/photos`.
-- **Alt text.** What the photograph shows, for people using screen readers. Keep it to one plain sentence.
-- **Figure number**, for example 01. Leave it empty for no number, as on the portrait.
-- **Caption.** Shown in capitals as "FIG. 01 · CAPTION".
-
-Do not change a photograph's ID. The pages place each one by its ID: `portrait`, `stpauls` (the full-width image), `london` (GSP-01), `dessau-theatre` and `dessau-church` (the pair), `bognor` (About) and `wembley` (/gsp).
+The other photographs are kept under **Not shown on the site**, then **Photographs**, with their alt text and captions, but the current design does not show them.
 
 ## Changing a status
 

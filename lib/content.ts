@@ -5,7 +5,6 @@
 import siteJson from "@/content/site.json";
 import homeJson from "@/content/home.json";
 import caseStudiesJson from "@/content/case-studies.json";
-import photosJson from "@/content/photos.json";
 import notesJson from "@/content/notes.json";
 import metricsJson from "@/content/metrics.json";
 import modulesJson from "@/content/gsp-modules.json";
@@ -24,8 +23,6 @@ export type ActionKey = "downloadCv" | "bookCall" | "readCaseStudy" | "writeToMe
 export type Updated = { lastUpdated?: string; showLastUpdated?: boolean };
 export type Figure = { image: string; alt: string; caption: string; note?: string };
 
-export type Photo = { id: string; image: string; alt: string; figure?: string; caption: string };
-
 export type Module = {
   id: string;
   title: string;
@@ -39,7 +36,6 @@ export type CaseStudy = {
   ref: string;
   title: string;
   featured?: boolean;
-  photo?: string;
   link?: string;
   problem: string;
   approach: string[];
@@ -85,12 +81,6 @@ export function moduleById(id: string): Module {
   const m = gspModules.modules.find((x) => x.id === id);
   if (!m) throw new Error(`content/gsp-modules.json has no module with id "${id}"`);
   return m;
-}
-
-export function photo(id: string): Photo {
-  const p = (photosJson.photos as Photo[]).find((x) => x.id === id);
-  if (!p) throw new Error(`content/photos.json has no photo with id "${id}"`);
-  return p;
 }
 
 /** Label and target for each action key. */

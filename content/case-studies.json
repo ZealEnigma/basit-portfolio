@@ -30,7 +30,7 @@
         "outcome": [
           "Every department on one system, 500+ agents trained, and the design that GSP was later built from."
         ],
-        "myPart": ""
+        "myPart": "Designed and built every module myself, from admissions to the commission boards for university claims and agent payouts, and automated the repeat work. The design became the blueprint for GSP."
       }
     },
     {
@@ -52,7 +52,7 @@
         "outcome": [
           "168 automated tests and 13 of 16 acceptance criteria passed on its first staging run, with Milestone 1 sign-off pending."
         ],
-        "myPart": ""
+        "myPart": "I lead the apps that connect to the platform. That includes the interview simulator, which Andres conceived and I am revising and optimising, proposing its architecture and leading delivery for multi-tenant scale."
       }
     }
   ],

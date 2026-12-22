@@ -6,10 +6,10 @@ import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "@fontsource/ibm-plex-mono/600.css";
 import "./globals.css";
+import { site } from "@/lib/content";
 
-const TITLE = "Basit Azeez | Operations, Business Systems and Transformation Leader";
-const DESCRIPTION =
-  "I build the systems that let organisations scale, then stay until people use them. Seven countries, a team of twenty, four enterprise migrations, and GSP, a platform taken from ideation to the system of record.";
+const TITLE = site.seo.title;
+const DESCRIPTION = site.seo.description;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.basitazeez.com"),

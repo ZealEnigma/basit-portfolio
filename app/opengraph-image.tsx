@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-// Edge runtime — see app/icon.tsx for why. Fetching the font from Google's
+// Edge runtime; see app/icon.tsx for why. Fetching the font from Google's
 // CDN (rather than reading the local .ttf via new URL(..., import.meta.url))
 // sidesteps the same local-file-URL resolution bug entirely.
 export const runtime = "edge";

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-// Edge runtime, not Node — @vercel/og's Node-runtime code path resolves its
+// Edge runtime, not Node: @vercel/og's Node-runtime code path resolves its
 // own internal asset URLs via fileURLToPath(import.meta.url), which breaks
 // under this repo's OneDrive path (contains " - ", the same class of bug
 // that breaks the `next` binary's own PATH resolution here). Edge runtime

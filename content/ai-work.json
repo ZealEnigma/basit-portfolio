@@ -1,0 +1,46 @@
+{
+  "blocks": [
+    { "title": "What I have built", "text": "Automations on Monday.com and Zapier that run commission, invoicing and lead routing today. Now a Flow Builder inside GSP, with Claude designed in from the start under the controls below." },
+    { "title": "How I keep it honest", "text": "Schema-constrained outputs, a confidence threshold and a value limit. Anything below or above routes to a human review queue." },
+    { "title": "Tooling", "text": "Claude Code daily, with custom skills I author for the team. MCP for tool connection. RAG where retrieval beats context stuffing." },
+    { "title": "Where AI is not the answer", "text": "Anything with a correct answer and a stable rule. Partial payments and duplicate transactions are deterministic problems." }
+  ],
+  "recordFlow": {
+    "title": "How a record gets written",
+    "steps": [
+      { "title": "Model output", "detail": "Claude via API" },
+      { "title": "Schema constrained", "detail": "Defined fields, no free text" },
+      { "title": "Confidence gate", "detail": "Threshold and value limit" }
+    ],
+    "passLabel": "Writes to record",
+    "holdLabel": "Human review queue",
+    "note": "Patterns seen twice become deterministic rules. The model’s surface area shrinks over time."
+  },
+  "itemsHeading": "In delivery",
+  "items": [
+    {
+      "title": "AI Foundation",
+      "organisation": "",
+      "status": "In delivery",
+      "highlight": true,
+      "description": "A multi-tenant AI platform with Study Now, Platinum and Applyza as separate tenants, on a dedicated AWS account restricted to the London region. GitHub governance requires two approvals, code-owner review and passing checks. 168 automated tests; 13 of 16 acceptance criteria passed on the first staging run, with Milestone 1 sign-off pending. I lead the apps that connect to it.",
+      "stack": ["AWS", "GitHub"],
+      "link": "",
+      "image": "",
+      "imageShape": "landscape"
+    },
+    {
+      "title": "Multi-tenant AI interview simulator",
+      "organisation": "",
+      "status": "In delivery",
+      "highlight": true,
+      "description": "An internal prototype taken to a scalable platform. Students practise visa and admissions interviews on their own, with answers scored against rubrics held in a knowledge base. Visa officers review each session and approve readiness before the real interview. Role-based access, with permissions an admin can adjust per user.",
+      "stack": [],
+      "link": "",
+      "image": "",
+      "imageShape": "landscape"
+    }
+  ],
+  "lastUpdated": "",
+  "showLastUpdated": false
+}

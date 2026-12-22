@@ -1,0 +1,80 @@
+{
+  "professional": [
+    {
+      "title": "Monday.com operating system",
+      "organisation": "Study Now",
+      "status": ["Live"],
+      "statusLabel": "",
+      "highlight": false,
+      "image": "/drawing/monday-commission-board.webp",
+      "imageShape": "landscape",
+      "description": "Every module built from scratch, from leads and applications to commission claims and agent payouts, serving every department, with 500+ agents trained onto it. GSP was designed from it.",
+      "stack": ["Monday.com", "automations", "Zapier"],
+      "link": ""
+    },
+    {
+      "title": "Automation layer",
+      "organisation": "Study Now",
+      "status": ["Live", "In build"],
+      "statusLabel": "",
+      "highlight": true,
+      "image": "/drawing/monday-automations.webp",
+      "imageShape": "landscape",
+      "description": "Built across the stack: Monday.com automations running commission statements, invoice documents and routing; webhook integrations feeding lead sources into GSP; and now a Flow Builder inside GSP, built from scratch, with Claude calls behind a confidence gate and a human review queue.",
+      "stack": ["Monday.com", "webhooks", "GSP Flow Builder", "Claude API"],
+      "link": ""
+    },
+    {
+      "title": "Deposit Tracker",
+      "organisation": "Internal",
+      "status": [],
+      "statusLabel": "Internal",
+      "highlight": false,
+      "image": "/drawing/deposit-tracker.webp",
+      "imageShape": "landscape",
+      "description": "Real-time multi-currency deposit reconciliation across 7 markets, replacing a manual process that took two people several days a month. Built after running the manual process myself to see where it broke.",
+      "stack": ["React", "Vite", "Supabase", "TypeScript"],
+      "link": ""
+    },
+    {
+      "title": "Employee Voting App",
+      "organisation": "Internal",
+      "status": [],
+      "statusLabel": "Internal",
+      "highlight": false,
+      "image": "/drawing/voting-admin.webp",
+      "imageShape": "landscape",
+      "description": "Governed Employee of the Month voting across Nigeria and Global tracks, with role-based access and an admin portal HR runs without a developer.",
+      "stack": ["Next.js", "Supabase", "Vercel"],
+      "link": ""
+    }
+  ],
+  "independent": [
+    {
+      "title": "Shuqs",
+      "organisation": "Personal",
+      "status": ["Live"],
+      "statusLabel": "",
+      "highlight": true,
+      "image": "/drawing/shuqs.webp",
+      "imageShape": "portrait",
+      "description": "A task PWA with onboarding, batch actions, cross-device sync and push notifications.",
+      "stack": ["React", "PWA", "Supabase"],
+      "link": "https://shuqs.vercel.app"
+    },
+    {
+      "title": "Isiro",
+      "organisation": "Personal",
+      "status": ["Live"],
+      "statusLabel": "",
+      "highlight": true,
+      "image": "/drawing/isiro.webp",
+      "imageShape": "portrait",
+      "description": "Personal finance built on the Dabasir allocation principle from The Richest Man in Babylon, multi-currency.",
+      "stack": ["React", "Vite", "Supabase", "Vercel"],
+      "link": "https://isiro-sigma.vercel.app"
+    }
+  ],
+  "lastUpdated": "",
+  "showLastUpdated": false
+}

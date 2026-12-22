@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { formatDate } from "@/lib/content";
 
 /** Architectural section marker: number over sheet code, then a plain title. */
 export function SectionHead({
@@ -67,6 +68,16 @@ export function Measure({ value, label }: { value: string; label: string }) {
         {label}
       </span>
     </div>
+  );
+}
+
+/** Optional "last updated" line for a section. Renders nothing unless switched on in the content. */
+export function LastUpdated({ lastUpdated, showLastUpdated }: { lastUpdated?: string; showLastUpdated?: boolean }) {
+  if (!showLastUpdated || !lastUpdated) return null;
+  return (
+    <p className="caption" style={{ margin: 0, color: "var(--muted)" }}>
+      {`Last updated ${formatDate(lastUpdated)}`}
+    </p>
   );
 }
 

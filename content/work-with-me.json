@@ -1,0 +1,23 @@
+{
+  "intro": "You do not need a vacancy to get in touch. If you are building something, fixing something, scaling something or working out what comes next, I would like to hear about it.",
+  "options": [
+    { "title": "Leadership roles", "description": "Head-of roles in operations, business systems, product operations and AI transformation.", "emailSubject": "Leadership role" },
+    { "title": "Advisory and consulting", "description": "Operating models, platform builds and migrations, CRM and commission design, intake and governance.", "emailSubject": "Advisory" },
+    { "title": "Systems and automation builds", "description": "Internal tools, portals, dashboards and automation, from prototype to production.", "emailSubject": "Build" },
+    { "title": "Speaking and writing", "description": "Talks, panels, podcasts and guest writing on operations, systems and adopting AI.", "emailSubject": "Speaking or writing" },
+    { "title": "Something else", "description": "Fractional leadership, a partnership, a venture or a problem that does not fit a box.", "emailSubject": "Conversation" }
+  ],
+  "callToAction": {
+    "eyebrow": "Issued for conversation",
+    "headline": "Hiring, building or fixing operations?",
+    "text": "A role, an advisory piece, a system that needs building or a conversation worth having. Tell me what you are working on and I will reply within two working days."
+  },
+  "facts": [
+    { "label": "Client", "value": "Organisations, teams and founders" },
+    { "label": "Location", "value": "West Sussex · London hybrid or remote" },
+    { "label": "Right to work", "value": "UK to 2030" },
+    { "label": "Sponsorship", "value": "Not required" }
+  ],
+  "lastUpdated": "",
+  "showLastUpdated": false
+}

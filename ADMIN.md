@@ -11,10 +11,10 @@ The sidebar lists one entry per content file.
 
 | Sidebar entry | File | What it holds |
 | --- | --- | --- |
-| Site and contact | `content/site.json` | Name, search-engine title, email, booking link, LinkedIn, button labels, footer colophon |
-| Home page | `content/home.json` | 00 Introduction (including the portrait), At a glance panel, 01 Evidence, 02 Practice, 03 What I lead (functions table), 04 About, 06 Contact |
-| Notes (writing) | `content/notes.json` | 05 Notes: intro and posts |
-| Case studies | `content/case-studies.json` | GSP-01, OPS-02, AI-03 |
+| Site, navigation and footer | `content/site.json` | Name, search-engine title, email, booking link, LinkedIn, button and link labels, header navigation, footer line |
+| Home page | `content/home.json` | Hero (with the portrait and facts), evidence band, What I lead tiles, Practice, About, Start a conversation |
+| Notes (writing) | `content/notes.json` | The notes list beside Start a conversation |
+| Case studies | `content/case-studies.json` | The GSP-01 indigo block with its schedule of modules, and the OPS-02 and AI-03 cards |
 | GSP figures | `content/metrics.json` | The figures on /gsp |
 | GSP modules | `content/gsp-modules.json` | Every GSP module and its status |
 | GSP case study page | `content/gsp-case-study.json` | Everything else on /gsp |
@@ -27,23 +27,25 @@ The sidebar lists one entry per content file.
 3. Select **Save**. That one save is one commit, and the deploy starts by itself.
 4. Check progress on the Vercel dashboard, or reload the site after a few minutes.
 
-Every section has a **Section label**, the small mono label above the section. The number ("00", "01" and so on) is added automatically from the section's position.
+Small labels, the navigation and the footer show in capitals on the site; type them in normal case in the CMS.
 
-Every section also has a **Last updated** date and a **Show "last updated" on the site** switch. The date only appears when the switch is on.
+Every section has a **Last updated** date and a **Show "last updated" on the site** switch. The date only appears when the switch is on.
 
-## The new fields
+## The home page fields
 
-- **At a glance rows** (Home page, At a glance panel). One row per line: a label such as "Right to work" and its value. On desktop the rows sit in two columns.
-- **Buttons.** Wherever a section has buttons, you choose from Download CV, Book 30 minutes, Read the GSP case study, Write to me and LinkedIn. Their wording lives under Site and contact, **Button labels**. The "GSP" link in the navigation is under **Navigation**; the other navigation links use the section labels. Their targets come from the contact details there: CV file, booking link, email and LinkedIn URL.
-- **Evidence ledger** (Home page, 01 Evidence). Each row has a label ("Leads"), the large value ("around 50,000") and a detail line ("a month, attributed by source"). The two dimension line fields are the mono labels at each end of the line above the ledger.
-- **Practice rows** (Home page, 02 Practice). A title and a description each.
-- **Functions table** (Home page, 03 What I lead). A reference (F-01), the function and the evidence. The column headings are editable too.
-- **Case studies.** Each has a reference, a title and **One line**. Switch on **Featured** for the block before the functions table: it also shows the **Outcomes** list, the **Status** text and a link to the full case study. The others appear after the functions table as short cards with a **Status stamp**. The longer write-ups from the previous design are kept under **Not shown on the site**.
-- **Notes.** Each post has a title, a date and a link. A post without a link shows its title without a link. The words in **Linked words in the intro** become a link to the profile.
+- **Hero.** The eyebrow line, the headline, and **Headline end**, which shows in laterite italic ("people use them."). Then the intro and the **Buttons**: the first is the filled button, the second the outlined one, the third a plain link. **Facts beside the portrait** are the label and value pairs under the photograph (Level, Based, Right to work, Roles, Sectors).
+- **Buttons and links.** You pick each one from Download CV, Book 30 minutes, Read the GSP case study, Write to me and LinkedIn. Their wording is under Site, navigation and footer, **Button and link labels**; their targets are the CV file, booking link, email and LinkedIn URL there.
+- **Evidence band.** The two years with their lines, and **Box on the dimension line** ("Study Now · 7.5x enrolments").
+- **What I lead tiles.** Each tile has a reference and title (shown together in capitals), a big figure and two lines. The big figure is built from four fields: **before the number** (for example "1 → "), **number** (counts up when the tile appears, shown with thousands commas), **after the number** (for example "+" or "/16") and **unit** (the smaller words, for example "countries").
+- **Practice.** The heading, the intro and three columns, numbered 01 to 03 automatically.
+- **About.** The label above the quote, the quote, the bio, the **Career index** (place and years) and the credentials.
+- **Start a conversation.** Each route has a title, a subline and the link on the right, picked from the button list. The footnote sits underneath.
+- **Case studies.** The featured one is the indigo GSP-01 block: label, title, summary, link and the **Schedule of modules** (a module and a status per row). The schedule is written for the home page and does not update from **GSP modules**, so change both when a status moves. The other case studies are the cards: summary, the outcome line under the rule and a status. A card shows "Read the case study" only when it has a link.
+- **Notes.** Each post has a title, a date and a link. A post without a link shows its title without a link.
 
 ## The portrait
 
-Open **Home page**, then **00 Introduction**, then **Portrait**. Upload a replacement under **Image** (uploads go to `public/photos`), keep the **Alt text** to one plain sentence describing the photograph, and edit the **Caption**, which shows in capitals under it.
+Open **Home page**, then **Hero**, then **Portrait**. Upload a replacement under **Image** (uploads go to `public/photos`) and keep the **Alt text** to one plain sentence. The site crops it to 5:4, centred slightly above the middle.
 
 The other photographs are kept under **Not shown on the site**, then **Photographs**, with their alt text and captions, but the current design does not show them.
 
@@ -56,12 +58,12 @@ The other photographs are kept under **Not shown on the site**, then **Photograp
 
 That one change updates the module schedule on /gsp. For the commission engine, student portal and email automation, it also updates that section's stamp.
 
-The **Status** text in each case study is written copy and does not update itself. If a module's status changes, update the GSP-01 status sentence under **Case studies** as well.
+The home page schedule in the GSP-01 block groups modules differently, so it has its own statuses under **Case studies**. Update it as well when a status changes.
 
 ## Adding a case study, function or note
 
-- **Case study:** open **Case studies**, select **Add an entry** under Case studies, and fill in the reference, title, one line and status stamp. Drag it into place.
-- **Function:** open **Home page**, then **03 What I lead**, then **Functions**, and add an entry with its reference, for example F-07.
+- **Case study card:** open **Case studies**, select **Add an entry**, and fill in the reference, title, summary, outcome and status. Drag it into place. Cards sit two to a row.
+- **Function tile:** open **Home page**, then **What I lead**, then **Function tiles**, and add an entry with its reference, for example F-07. Tiles sit three to a row.
 - **Note:** open **Notes (writing)**, add a post with its title, date and link, and drag it to the top.
 
 ## Rolling back a change
@@ -78,5 +80,6 @@ If a save ever breaks the build, Vercel keeps the previous version live and the 
 - The CV PDF is not managed through the CMS. Replace `public/Basit_Azeez_CV.pdf` directly if it ever changes.
 - Keep to British English and avoid em and en dashes. Use a colon, comma or full stop instead.
 - Salary is never stated on the site.
+- The site uses Vercel Analytics, which counts visits without cookies. Do not add anything that sets tracking cookies; the footer says there are none.
 - In **GSP modules**, do not change the IDs `commission-engine`, `student-portal` or `email-automation`. The /gsp sections read their status through those IDs.
 - To add a status to the dropdown, change both `.pages.yml` (the `status` and `statuses` components) and `STATUSES` in `lib/content.ts`.

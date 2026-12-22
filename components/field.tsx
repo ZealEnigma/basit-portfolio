@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { action, formatDate, home, notes, site, type ActionKey, type Part, type Status } from "@/lib/content";
+import { action, formatDate, notes, site, type ActionKey, type Part, type Status } from "@/lib/content";
 
 /** A page section: a small mono label above the content. */
 export function Section({ id, num, label, children, labelledBy }: { id?: string; num: string; label: string; children: ReactNode; labelledBy?: string }) {
@@ -100,38 +100,37 @@ export function LastUpdated({ lastUpdated, showLastUpdated }: { lastUpdated?: st
   return <p className="mono updated">{`Last updated ${formatDate(lastUpdated)}`}</p>;
 }
 
-/** Site navigation, the same on every page. Section links point at the home page, so they work from /gsp too. */
-export function Masthead({ current }: { current?: "gsp" }) {
-  const before = [
-    { href: "/#evidence", label: home.evidence.label },
-    { href: "/#practice", label: home.practice.label },
-    { href: "/#lead", label: home.lead.label },
-  ];
-  const after = [
-    { href: "/#about", label: home.about.label },
-    { href: "/#notes", label: notes.label },
-    { href: "/#contact", label: home.contact.label },
+/**
+ * Site header from design/e2-reference.html, on every page. On the home page the
+ * links jump to sections; elsewhere they go back to the home page sections, and
+ * GSP opens the case study.
+ */
+export function SiteHeader({ page }: { page: "home" | "gsp" }) {
+  const home = page === "home";
+  const to = (id: string) => (home ? `#${id}` : `/#${id}`);
+  const links = [
+    { href: to("lead"), label: site.nav.work },
+    { href: home ? "#gsp" : "/gsp", label: site.nav.gsp, current: page === "gsp" },
+    { href: to("practice"), label: site.nav.practice },
+    { href: to("about"), label: site.nav.about },
+    { href: to("contact"), label: site.nav.contact, accent: true },
   ];
   return (
-    <header className="masthead wrap">
-      <Link href="/" className="name">
-        {site.name}
-      </Link>
-      <nav aria-label="Site">
-        {before.map((n) => (
-          <a key={n.href} href={n.href}>
-            {n.label}
+    <header className="e2-header">
+      <div className="e2-wrap" style={{ paddingTop: 22 }}>
+        <nav aria-label="Site" style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", justifyContent: "space-between", gap: 16, paddingBottom: 16, borderBottom: "1px solid #1A1C20" }}>
+          <a href={home ? "#top" : "/"} className="e2-serif" style={{ textDecoration: "none", color: "#1F2A44", fontSize: 22, fontWeight: 500 }}>
+            {site.name}
           </a>
-        ))}
-        <Link href="/gsp" aria-current={current === "gsp" ? "page" : undefined}>
-          {site.nav.gsp}
-        </Link>
-        {after.map((n) => (
-          <a key={n.href} href={n.href}>
-            {n.label}
-          </a>
-        ))}
-      </nav>
+          <div className="e2-mono" style={{ display: "flex", flexWrap: "wrap", gap: 28, fontSize: 12, letterSpacing: "0.08em" }}>
+            {links.map((l) => (
+              <a key={l.label} href={l.href} aria-current={l.current ? "page" : undefined} style={{ textDecoration: l.current ? "underline" : "none", color: l.accent ? "#A4502F" : undefined }}>
+                {l.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+      </div>
     </header>
   );
 }
@@ -144,11 +143,23 @@ export function SkipLink() {
   );
 }
 
-export function Colophon() {
+/** Site footer from design/e2-reference.html, on every page. */
+export function SiteFooter() {
+  const link = { color: "#6B4A33" };
   return (
-    <footer className="colophon wrap">
-      <p>{site.colophon}</p>
-      <p className="mono">{`© ${site.copyrightYear} ${site.name} · ${site.domain}`}</p>
+    <footer className="e2 e2-wrap" style={{ paddingBottom: 40, background: "transparent" }}>
+      <div className="e2-mono" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 16, paddingTop: 20, borderTop: "1px solid #1A1C20", fontSize: 11, letterSpacing: "0.06em", color: "#6B4A33" }}>
+        <span>{site.footer.line}</span>
+        <span style={{ display: "flex", flexWrap: "wrap", gap: 20 }}>
+          <a href={site.contact.linkedinUrl} rel="noopener" style={link}>
+            {site.footer.linkedin}
+          </a>
+          <a href={notes.profileUrl} rel="noopener" style={link}>
+            {site.footer.substack}
+          </a>
+          <span>{`© ${site.copyrightYear} ${site.name}`}</span>
+        </span>
+      </div>
     </footer>
   );
 }

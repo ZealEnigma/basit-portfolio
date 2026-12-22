@@ -34,13 +34,27 @@ export type Module = {
 
 export type CaseStudy = {
   ref: string;
-  title: string;
   featured?: boolean;
-  link?: string;
+  label?: string;
+  title: string;
   summary: string;
-  outcome: string[];
-  status?: string;
+  outcome?: string;
   stamp?: Status | "";
+  link?: string;
+  scheduleLabel?: string;
+  schedule: { module: string; status: Status }[];
+};
+
+/** A What I lead tile. The big figure is prefix, count (animated), suffix, then the unit in small type. */
+export type LeadFunction = {
+  ref: string;
+  title: string;
+  figurePrefix?: string;
+  figureCount: number;
+  figureSuffix?: string;
+  figureUnit?: string;
+  line: string;
+  detail?: string;
 };
 
 export const site = siteJson;
@@ -50,14 +64,15 @@ export const notes = { ...notesJson, posts: notesJson.posts ?? [] };
 const rawHome = homeJson as typeof homeJson;
 export const home = {
   ...rawHome,
-  intro: { ...rawHome.intro, actions: (rawHome.intro.actions ?? []) as ActionKey[] },
-  contact: { ...rawHome.contact, routes: rawHome.contact.routes as { title: string; description: string; action: ActionKey }[] },
+  hero: { ...rawHome.hero, actions: (rawHome.hero.actions ?? []) as ActionKey[], facts: rawHome.hero.facts ?? [] },
+  lead: { ...rawHome.lead, functions: (rawHome.lead.functions ?? []) as LeadFunction[] },
+  contact: { ...rawHome.contact, routes: rawHome.contact.routes as { title: string; subline: string; action: ActionKey }[] },
 };
 
-const rawCaseStudies = caseStudiesJson as Updated & { labels: typeof caseStudiesJson.labels; items: CaseStudy[] };
+const rawCaseStudies = caseStudiesJson as Updated & { items: CaseStudy[] };
 export const caseStudies = {
   ...rawCaseStudies,
-  items: rawCaseStudies.items.map((c) => ({ ...c, outcome: c.outcome ?? [] })),
+  items: rawCaseStudies.items.map((c) => ({ ...c, schedule: c.schedule ?? [] })),
 };
 
 type CaseStudyJson = typeof caseStudyJson;

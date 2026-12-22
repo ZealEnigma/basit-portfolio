@@ -1,44 +1,48 @@
 {
-  "labels": {
-    "outcome": "Outcome",
-    "status": "Status"
-  },
   "items": [
     {
       "ref": "GSP-01",
-      "title": "The system of record a seven country business runs on",
       "featured": true,
+      "label": "Flagship",
+      "title": "The system of record a seven country business runs on.",
+      "summary": "From spreadsheets to Monday.com to a proprietary admissions, partner and finance platform, designed from the operating model outwards and brought in house.",
+      "outcome": "",
+      "stamp": "",
       "link": "/gsp",
-      "summary": "Two countries on spreadsheets, seven markets to add and two audiences on one record.",
-      "outcome": [
-        "1 to 9 study destinations in six months",
-        "300,000+ student records on one platform",
-        "500+ partner organisations onboarding through a six stage, AQF aligned flow",
-        "Annual enrolments from 200 to 1,500+, 2023 to 2026",
-        "Interface in English, French, Arabic and Turkish"
-      ],
-      "status": "Pipeline, permissions, activity log, tasks, email automation, the agent portal, international reports, duplicates log and lead attribution live. Commission engine launching. Student portal in delivery.",
-      "stamp": ""
+      "scheduleLabel": "Schedule of modules",
+      "schedule": [
+        { "module": "Multi-destination pipeline, 9 destinations", "status": "Live" },
+        { "module": "Agent portal, 500+ partners", "status": "Live" },
+        { "module": "Permissions, activity log and tasks", "status": "Live" },
+        { "module": "Email automation and attribution", "status": "Live" },
+        { "module": "International reports and duplicates log", "status": "Live" },
+        { "module": "Commission engine", "status": "Launching" },
+        { "module": "Student portal", "status": "In delivery" }
+      ]
     },
     {
       "ref": "OPS-02",
-      "title": "The Monday.com operating system",
       "featured": false,
+      "label": "",
+      "title": "The Monday.com operating system",
+      "summary": "Every department moved off spreadsheets onto one shared record, built module by module from admissions to commission boards, with the repeat work automated.",
+      "outcome": "Every department on one system, 500+ agents trained, and the design GSP was later built from.",
+      "stamp": "Live",
       "link": "",
-      "summary": "A growing business with every department on spreadsheets and no shared record.",
-      "outcome": [],
-      "status": "",
-      "stamp": "Live"
+      "scheduleLabel": "",
+      "schedule": []
     },
     {
       "ref": "AI-03",
-      "title": "The AI Foundation",
       "featured": false,
+      "label": "",
+      "title": "The AI Foundation",
+      "summary": "One governed base for AI across the group: Study Now, Platinum and Applyza as separate tenants, London region only, two approval code review. Zero data retention requested.",
+      "outcome": "168 automated tests and 13 of 16 acceptance criteria passed on the first staging run, with Milestone 1 sign-off pending.",
+      "stamp": "In delivery",
       "link": "",
-      "summary": "AI projects across the group needed one governed base instead of separate experiments.",
-      "outcome": [],
-      "status": "",
-      "stamp": "In delivery"
+      "scheduleLabel": "",
+      "schedule": []
     }
   ],
   "lastUpdated": "",

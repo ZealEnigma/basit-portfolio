@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-// Self-hosted fonts: Spectral for headlines, IBM Plex Sans for body text and
-// IBM Plex Mono for labels, references, statuses, captions and dates.
-import "@fontsource/spectral/400.css";
-import "@fontsource/spectral/500.css";
-import "@fontsource/ibm-plex-sans/400.css";
-import "@fontsource/ibm-plex-sans/500.css";
-import "@fontsource/ibm-plex-sans/600.css";
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/500.css";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Spectral } from "next/font/google";
+// Vercel Analytics is cookieless: no tracking cookies, no consent banner needed.
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { site } from "@/lib/content";
+
+// Fonts are downloaded at build time and served from this site, not Google.
+// Spectral for headlines, IBM Plex Sans for body text and IBM Plex Mono for
+// labels, references, statuses and dates.
+const spectral = Spectral({ subsets: ["latin"], weight: ["300", "400", "500"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
+const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans", display: "swap" });
+const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 
 const TITLE = site.seo.title;
 const DESCRIPTION = site.seo.description;
@@ -33,8 +34,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB">
-      <body>{children}</body>
+    <html lang="en-GB" className={`${spectral.variable} ${plexSans.variable} ${plexMono.variable}`}>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

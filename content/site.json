@@ -19,10 +19,19 @@
     "readCaseStudy": "Read the GSP case study",
     "writeToMe": "Write to me",
     "linkedin": "LinkedIn",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "readCase": "Read the case study"
   },
-  "colophon": "Set in Spectral, IBM Plex Sans and IBM Plex Mono. Kept current through a content system I built for myself.",
   "nav": {
-    "gsp": "GSP"
+    "work": "Work",
+    "gsp": "GSP",
+    "practice": "Practice",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "footer": {
+    "line": "No tracking cookies · visits counted anonymously · set in Spectral, IBM Plex Sans and IBM Plex Mono",
+    "linkedin": "LinkedIn",
+    "substack": "Substack"
   }
 }

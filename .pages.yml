@@ -112,7 +112,7 @@ components:
 
 content:
   - name: site
-    label: Site and contact
+    label: Site, navigation and footer
     type: file
     path: content/site.json
     fields:
@@ -134,51 +134,54 @@ content:
           - { name: linkedinUrl, label: LinkedIn URL, type: string }
           - { name: cvUrl, label: CV file, type: string, readonly: true, description: The CV PDF is managed outside the CMS. }
       - name: actions
-        label: Button labels
+        label: Button and link labels
         type: object
         fields:
           - { name: downloadCv, label: Download CV, type: string }
           - { name: bookCall, label: Book a call, type: string }
-          - { name: readCaseStudy, label: Read the GSP case study, type: string }
+          - { name: readCaseStudy, label: Read the GSP case study (hero), type: string }
           - { name: writeToMe, label: Write to me, type: string }
           - { name: linkedin, label: LinkedIn, type: string }
           - { name: skipToContent, label: Skip link (keyboard users), type: string }
+          - { name: readCase, label: Read the case study (GSP block and cards), type: string }
       - name: nav
         label: Navigation
         type: object
-        description: The other navigation links use the section labels.
+        description: Shown in capitals in the header.
         fields:
-          - { name: gsp, label: GSP case study link, type: string }
-      - { name: colophon, type: text, description: The line in the footer. }
+          - { name: work, type: string }
+          - { name: gsp, label: GSP, type: string }
+          - { name: practice, type: string }
+          - { name: about, type: string }
+          - { name: contact, type: string }
+      - name: footer
+        type: object
+        description: Shown in capitals.
+        fields:
+          - { name: line, type: text }
+          - { name: linkedin, label: LinkedIn link text, type: string }
+          - { name: substack, label: Substack link text, type: string, description: Links to the profile link under Notes. }
 
   - name: home
     label: Home page
     type: file
     path: content/home.json
     fields:
-      - name: intro
-        label: 00 Introduction
+      - name: hero
         type: object
         fields:
-          - { name: label, component: sectionLabel }
+          - { name: eyebrow, type: string, description: Small line above the headline, shown in capitals. }
           - { name: headline, type: text, required: true }
-          - { name: subline, type: text }
-          - { name: availability, type: text }
+          - { name: headlineEmphasis, label: Headline end (italic, laterite), type: string }
+          - { name: intro, type: text }
+          - { name: actions, label: Buttons, component: action, list: true, description: "The first is the filled button, the second the outlined one, the rest plain links." }
           - name: portrait
             type: object
             fields:
               - { name: image, type: image, options: { media: photos } }
-              - { name: alt, label: Alt text, type: text, required: true, description: What the photograph shows, for screen readers. }
-              - { name: caption, type: string, description: Shown in capitals under the portrait. }
-          - { name: actions, label: Buttons, component: action, list: true, description: The first button is filled. }
-          - { name: lastUpdated, component: lastUpdated }
-          - { name: showLastUpdated, component: showLastUpdated }
-      - name: atAGlance
-        label: At a glance panel
-        type: object
-        fields:
-          - { name: title, type: string }
-          - name: rows
+              - { name: alt, label: Alt text, type: string, required: true }
+          - name: facts
+            label: Facts beside the portrait
             type: object
             list: { collapsible: { collapsed: true, summary: "{fields.label}" } }
             fields:
@@ -187,80 +190,81 @@ content:
           - { name: lastUpdated, component: lastUpdated }
           - { name: showLastUpdated, component: showLastUpdated }
       - name: evidence
-        label: 01 Evidence
+        label: Evidence band
         type: object
         fields:
-          - { name: label, component: sectionLabel }
-          - { name: heading, type: string }
-          - { name: dimensionStart, label: Dimension line start, type: string }
-          - { name: dimensionEnd, label: Dimension line end, type: string }
-          - name: ledger
+          - { name: label, label: Label for screen readers, type: string }
+          - name: from
             type: object
-            list: { collapsible: { collapsed: true, summary: "{fields.label} · {fields.value}" } }
             fields:
-              - { name: label, type: string, required: true }
-              - { name: value, type: string, required: true, description: The large figure. }
-              - { name: detail, type: string }
-          - { name: lastUpdated, component: lastUpdated }
-          - { name: showLastUpdated, component: showLastUpdated }
-      - name: practice
-        label: 02 Practice
-        type: object
-        fields:
-          - { name: label, component: sectionLabel }
-          - { name: intro, type: text }
-          - { name: rows, component: item, list: { collapsible: { collapsed: true, summary: "{fields.title}" } } }
+              - { name: year, type: string }
+              - { name: line, type: string }
+          - name: to
+            type: object
+            fields:
+              - { name: year, type: string }
+              - { name: line, type: string }
+          - { name: box, label: Box on the dimension line, type: string }
           - { name: lastUpdated, component: lastUpdated }
           - { name: showLastUpdated, component: showLastUpdated }
       - name: lead
-        label: 03 What I lead
+        label: What I lead
         type: object
-        description: The case studies in this section are edited under "Case studies".
         fields:
-          - { name: label, component: sectionLabel }
+          - { name: heading, type: string }
           - { name: intro, type: text }
           - name: functions
-            label: Functions table
+            label: Function tiles
             type: object
+            list: { collapsible: { collapsed: true, summary: "{fields.ref} · {fields.title}" } }
             fields:
-              - name: columns
-                label: Column headings
-                type: object
-                fields:
-                  - { name: ref, type: string }
-                  - { name: function, type: string }
-                  - { name: evidence, type: string }
-              - name: items
-                label: Functions
-                type: object
-                list: { collapsible: { collapsed: true, summary: "{fields.ref} · {fields.title}" } }
-                fields:
-                  - { name: ref, type: string, required: true, description: For example F-01. }
-                  - { name: title, label: Function, type: string, required: true }
-                  - { name: evidence, type: text, required: true }
+              - { name: ref, type: string, required: true, description: For example F-01. }
+              - { name: title, type: string, required: true }
+              - { name: figurePrefix, label: Big figure, before the number, type: string, description: "Optional, for example 1 → " }
+              - { name: figureCount, label: Big figure, number, type: number, required: true, description: Counts up when the tile appears. Shown with thousands commas. }
+              - { name: figureSuffix, label: Big figure, after the number, type: string, description: "Optional, for example + or /16" }
+              - { name: figureUnit, label: Big figure, unit, type: string, description: "Smaller words after the figure, for example countries" }
+              - { name: line, label: Main line, type: text, required: true }
+              - { name: detail, label: Detail line, type: text }
+          - { name: lastUpdated, component: lastUpdated }
+          - { name: showLastUpdated, component: showLastUpdated }
+      - name: practice
+        type: object
+        fields:
+          - { name: heading, type: string }
+          - { name: intro, type: text }
+          - { name: rows, label: Columns, component: item, list: { collapsible: { collapsed: true, summary: "{fields.title}" } }, description: Numbered 01, 02, 03 automatically. }
           - { name: lastUpdated, component: lastUpdated }
           - { name: showLastUpdated, component: showLastUpdated }
       - name: about
-        label: 04 About
         type: object
         fields:
-          - { name: label, component: sectionLabel }
-          - { name: heading, type: string }
-          - { name: paragraphs, type: text, list: true }
+          - { name: label, type: string, description: Shown in capitals above the quote. }
+          - { name: quote, type: text }
+          - { name: bio, type: text }
+          - name: career
+            label: Career index
+            type: object
+            list: true
+            fields:
+              - { name: place, type: string, required: true }
+              - { name: years, type: string }
+          - { name: credentialsLabel, label: Credentials label, type: string }
+          - { name: credentials, type: text }
           - { name: lastUpdated, component: lastUpdated }
           - { name: showLastUpdated, component: showLastUpdated }
       - name: contact
-        label: 06 Contact
         type: object
         fields:
-          - { name: label, component: sectionLabel }
+          - { name: heading, type: string }
           - name: routes
             type: object
             list: true
             fields:
               - { name: title, type: string, required: true }
-              - { name: description, type: text }
-              - { name: action, component: action }
+              - { name: subline, type: string }
+              - { name: action, component: action, description: The link on the right, in capitals with an arrow. }
+          - { name: footnote, type: string }
           - { name: lastUpdated, component: lastUpdated }
           - { name: showLastUpdated, component: showLastUpdated }
 
@@ -269,10 +273,9 @@ content:
     type: file
     path: content/notes.json
     fields:
-      - { name: label, component: sectionLabel }
+      - { name: label, type: string, description: Shown in capitals. }
       - { name: intro, type: text }
-      - { name: profileLinkText, label: Linked words in the intro, type: string, description: These words in the intro link to the profile. }
-      - { name: profileUrl, label: Profile link, type: string }
+      - { name: profileUrl, label: Profile link, type: string, description: Used by the Substack link in the footer. }
       - name: posts
         type: object
         list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
@@ -288,26 +291,29 @@ content:
     type: file
     path: content/case-studies.json
     fields:
-      - name: labels
-        label: Headings in the featured case study
-        type: object
-        fields:
-          - { name: outcome, type: string }
-          - { name: status, type: string }
       - name: items
         label: Case studies
         type: object
-        description: The featured one appears before the functions table, with its outcomes, status and a link. The rest appear after it as short cards. The longer write-ups are kept under "Not shown on the site".
+        description: The featured one is the indigo block with its schedule of modules. The others are the cards below it.
         list: { collapsible: { collapsed: true, summary: "{fields.ref} · {fields.title}" } }
         fields:
           - { name: ref, type: string, required: true, description: For example GSP-01. }
-          - { name: title, type: string, required: true }
           - { name: featured, type: boolean, default: false }
-          - { name: link, type: string, description: Optional page link for the featured case study, for example /gsp. }
-          - { name: summary, label: One line, type: string, required: true }
-          - { name: outcome, label: Outcomes, type: string, list: true, description: Shown for the featured case study only. }
-          - { name: status, type: text, description: Shown for the featured case study only. }
-          - { name: stamp, label: Status stamp, component: status, description: Shown on the short cards. }
+          - { name: label, type: string, description: "Featured only. Shown after the reference, for example Flagship." }
+          - { name: title, type: string, required: true }
+          - { name: summary, type: text, required: true }
+          - { name: outcome, type: text, description: Cards only. The line under the rule. }
+          - { name: stamp, label: Status, component: status, description: Cards only. Shown top right. }
+          - { name: link, type: string, description: "Optional page link, for example /gsp. Without one, the card shows no link." }
+          - { name: scheduleLabel, label: Schedule heading, type: string, description: Featured only. }
+          - name: schedule
+            label: Schedule of modules
+            type: object
+            description: Featured only. These rows are written for the home page and do not update from "GSP modules".
+            list: true
+            fields:
+              - { name: module, type: string, required: true }
+              - { name: status, component: status, required: true }
       - { name: lastUpdated, component: lastUpdated }
       - { name: showLastUpdated, component: showLastUpdated }
 

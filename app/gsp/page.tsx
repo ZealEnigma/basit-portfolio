@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Colophon, LastUpdated, Masthead, Parts, Section, Shot, SkipLink, StatusStamp } from "@/components/field";
+import { LastUpdated, Parts, Section, Shot, SiteFooter, SiteHeader, SkipLink, StatusStamp } from "@/components/field";
 import { caseStudy, gspModules, metrics, moduleById, site, type Part } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -73,7 +73,7 @@ export default function GspPage() {
   return (
     <>
       <SkipLink />
-      <Masthead current="gsp" />
+      <SiteHeader page="gsp" />
 
       <main id="main">
         <Section num="00" label={cs.hero.label}>
@@ -251,7 +251,7 @@ export default function GspPage() {
         </div>
       </main>
 
-      <Colophon />
+      <SiteFooter />
     </>
   );
 }

@@ -24,7 +24,7 @@
       "page": {
         "problem": "A growing business with every department on spreadsheets and no shared record.",
         "approach": [
-          "I built every module on Monday.com myself, from admissions to the commission boards for university claims and agent payouts, and automated the repeat work."
+          "One shared record on Monday.com for every department, rolled out module by module from admissions to finance, with automations in place of manual repeat work."
         ],
         "outcomeLabel": "",
         "outcome": [
@@ -46,7 +46,7 @@
       "page": {
         "problem": "AI projects across the group needed one governed base instead of separate experiments.",
         "approach": [
-          "A multi-tenant AI platform with Study Now, Platinum and Applyza as separate tenants, a dedicated AWS account restricted to the London region, and GitHub governance with two approvals, code owner review and required checks. Zero data retention has been requested from the model provider. I lead the apps that connect to it, including the interview simulator."
+          "A multi-tenant AI platform with Study Now, Platinum and Applyza as separate tenants, a dedicated AWS account restricted to the London region, and GitHub governance with two approvals, code owner review and required checks. Zero data retention has been requested from the model provider."
         ],
         "outcomeLabel": "Outcome so far",
         "outcome": [

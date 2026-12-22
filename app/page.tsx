@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import { LastUpdated, SiteFooter, SiteHeader, SkipLink } from "@/components/field";
+import { LastUpdated, ON_CARD, SiteFooter, SiteHeader, SkipLink } from "@/components/field";
 import { Motion } from "@/components/motion";
-import { action, caseStudies, formatDate, home, notes, site, type ActionKey, type CaseStudy, type Status } from "@/lib/content";
+import { action, caseStudies, formatDate, home, homeSchedule, notes, site, type ActionKey, type CaseStudy, type Status } from "@/lib/content";
 
 // The home page, Direction E2. Layout, spacing and colours follow
 // design/e2-reference.html; every word comes from /content.
@@ -18,17 +18,6 @@ const ON_INDIGO: Record<Status, string> = {
   "Rolling out": "#C9CFDC",
   Specified: "#C9CFDC",
   Planned: "#C9CFDC",
-};
-
-/** Status colours on the case cards. */
-const ON_CARD: Record<Status, string> = {
-  Live: "#4F6347",
-  "In delivery": "#4F6347",
-  "Rolling out": "#4F6347",
-  Launching: "#A4502F",
-  "In build": "#A4502F",
-  Specified: "#6B4A33",
-  Planned: "#6B4A33",
 };
 
 const fmt = (n: number) => n.toLocaleString("en-GB");
@@ -327,6 +316,7 @@ export default function Home() {
 
 /** GSP-01: the indigo block with the schedule of modules. */
 function Flagship({ c }: { c: CaseStudy }) {
+  const schedule = homeSchedule();
   return (
     <div className="g e2-flagship" style={{ rowGap: 32, background: "#1F2A44", color: "#F6F3EE", padding: "44px 48px", alignItems: "center" }}>
       <div style={{ gridColumn: "1 / span 5", display: "flex", flexDirection: "column", gap: 20 }}>
@@ -343,17 +333,17 @@ function Flagship({ c }: { c: CaseStudy }) {
           </a>
         ) : null}
       </div>
-      {c.schedule.length ? (
+      {schedule.length ? (
         <div style={{ gridColumn: "7 / span 6" }}>
           <p className="e2-mono" style={{ margin: "0 0 12px", fontSize: 11, letterSpacing: "0.1em", color: "#D9A487" }}>
             {c.scheduleLabel}
           </p>
           <div data-io style={{ display: "flex", flexDirection: "column", fontSize: 15 }}>
-            {c.schedule.map((m, i) => (
+            {schedule.map((m, i) => (
               <p
                 key={m.module}
                 className="mod"
-                style={{ margin: 0, display: "flex", justifyContent: "space-between", gap: 12, padding: "11px 0", borderTop: "1px solid #4A5675", borderBottom: i === c.schedule.length - 1 ? "1px solid #4A5675" : undefined }}
+                style={{ margin: 0, display: "flex", justifyContent: "space-between", gap: 12, padding: "11px 0", borderTop: "1px solid #4A5675", borderBottom: i === schedule.length - 1 ? "1px solid #4A5675" : undefined }}
               >
                 <span>{m.module}</span>
                 <span className="st e2-mono" style={{ fontSize: 11, letterSpacing: "0.08em", color: ON_INDIGO[m.status] ?? "#C9CFDC" }}>

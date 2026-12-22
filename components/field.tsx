@@ -2,6 +2,17 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { action, formatDate, notes, site, type ActionKey, type Part, type Status } from "@/lib/content";
 
+/** Status colours on paper: the home page case cards and the case study pages. */
+export const ON_CARD: Record<Status, string> = {
+  Live: "#4F6347",
+  "In delivery": "#4F6347",
+  "Rolling out": "#4F6347",
+  Launching: "#A4502F",
+  "In build": "#A4502F",
+  Specified: "#6B4A33",
+  Planned: "#6B4A33",
+};
+
 /** A page section: a small mono label above the content. */
 export function Section({ id, num, label, children, labelledBy }: { id?: string; num: string; label: string; children: ReactNode; labelledBy?: string }) {
   return (
@@ -105,7 +116,7 @@ export function LastUpdated({ lastUpdated, showLastUpdated }: { lastUpdated?: st
  * links jump to sections; elsewhere they go back to the home page sections, and
  * GSP opens the case study.
  */
-export function SiteHeader({ page }: { page: "home" | "gsp" }) {
+export function SiteHeader({ page }: { page: "home" | "gsp" | "case" }) {
   const home = page === "home";
   const to = (id: string) => (home ? `#${id}` : `/#${id}`);
   const links = [

@@ -294,7 +294,7 @@ content:
       - name: items
         label: Case studies
         type: object
-        description: The featured one is the indigo block with its schedule of modules. The others are the cards below it.
+        description: The featured one is the indigo block on the home page; its schedule of modules comes from "GSP modules". The others are the cards below it, each with its own page.
         list: { collapsible: { collapsed: true, summary: "{fields.ref} · {fields.title}" } }
         fields:
           - { name: ref, type: string, required: true, description: For example GSP-01. }
@@ -304,16 +304,29 @@ content:
           - { name: summary, type: text, required: true }
           - { name: outcome, type: text, description: Cards only. The line under the rule. }
           - { name: stamp, label: Status, component: status, description: Cards only. Shown top right. }
-          - { name: link, type: string, description: "Optional page link, for example /gsp. Without one, the card shows no link." }
-          - { name: scheduleLabel, label: Schedule heading, type: string, description: Featured only. }
-          - name: schedule
-            label: Schedule of modules
+          - { name: link, type: string, description: "The page address, for example /ops. For cards, this is also where the page below is published. Without one, the card shows no link and has no page." }
+          - { name: scheduleLabel, label: Schedule heading, type: string, description: "Featured only. The rows come from GSP modules marked Show on home." }
+          - name: page
+            label: Case study page
             type: object
-            description: Featured only. These rows are written for the home page and do not update from "GSP modules".
-            list: true
+            description: Cards only. The page at the link. The status on the page is the Status above.
             fields:
-              - { name: module, type: string, required: true }
-              - { name: status, component: status, required: true }
+              - { name: problem, type: text }
+              - { name: approach, type: text, list: true, description: One paragraph per entry. }
+              - { name: outcomeLabel, label: Outcome heading, type: string, description: "Optional, for example Outcome so far. Leave empty for the usual heading." }
+              - { name: outcome, type: text, list: true, description: One entry shows as a paragraph; more show as a list. }
+              - { name: myPart, label: My part, type: text, description: Left out when empty. }
+      - name: pageLabels
+        label: Case study page headings and links
+        type: object
+        fields:
+          - { name: problem, type: string }
+          - { name: approach, type: string }
+          - { name: outcome, type: string }
+          - { name: myPart, label: My part, type: string }
+          - { name: status, type: string }
+          - { name: actions, label: Buttons, component: action, list: true, description: The first is the filled button, the second the outlined one. }
+          - { name: back, label: Back link, type: string }
       - { name: lastUpdated, component: lastUpdated }
       - { name: showLastUpdated, component: showLastUpdated }
 
@@ -341,6 +354,9 @@ content:
           - { name: scope, type: text }
           - { name: status, component: status, required: true }
           - { name: myPart, component: parts }
+          - { name: showOnHome, label: Show on home, type: boolean, default: false, description: Adds this module to the schedule in the home page GSP-01 block. }
+          - { name: homeLabel, label: Home label, type: string, description: "The row's wording on the home page. Empty uses the title." }
+          - { name: homeOrder, label: Home order, type: number, description: "Row position on the home page, 1 first. Modules with the same number share one row, which shows the least advanced status." }
       - { name: lastUpdated, component: lastUpdated }
       - { name: showLastUpdated, component: showLastUpdated }
 

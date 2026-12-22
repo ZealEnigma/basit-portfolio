@@ -30,6 +30,9 @@ export type Module = {
   scope: string;
   status: Status;
   myPart: Part[];
+  showOnHome?: boolean;
+  homeLabel?: string;
+  homeOrder?: number;
 };
 
 export type CaseStudy = {
@@ -42,8 +45,12 @@ export type CaseStudy = {
   stamp?: Status | "";
   link?: string;
   scheduleLabel?: string;
-  schedule: { module: string; status: Status }[];
+  /** The case study page at the link, for every case study except GSP-01, which has its own. */
+  page?: { problem: string; approach: string[]; outcomeLabel?: string; outcome: string[]; myPart?: string };
 };
+
+/** Headings and links shared by the case study pages. */
+export type CaseStudyLabels = { problem: string; approach: string; outcome: string; myPart: string; status: string; actions: ActionKey[]; back: string };
 
 /** A What I lead tile. The big figure is prefix, count (animated), suffix, then the unit in small type. */
 export type LeadFunction = {
@@ -69,11 +76,21 @@ export const home = {
   contact: { ...rawHome.contact, routes: rawHome.contact.routes as { title: string; subline: string; action: ActionKey }[] },
 };
 
-const rawCaseStudies = caseStudiesJson as Updated & { items: CaseStudy[] };
+const rawCaseStudies = caseStudiesJson as Updated & { items: CaseStudy[]; pageLabels: CaseStudyLabels };
 export const caseStudies = {
   ...rawCaseStudies,
-  items: rawCaseStudies.items.map((c) => ({ ...c, schedule: c.schedule ?? [] })),
+  items: rawCaseStudies.items.map((c) => ({
+    ...c,
+    page: c.page ? { ...c.page, approach: c.page.approach ?? [], outcome: c.page.outcome ?? [] } : undefined,
+  })),
+  pageLabels: { ...rawCaseStudies.pageLabels, actions: rawCaseStudies.pageLabels.actions ?? [] },
 };
+
+/** The page address of a case study, "/ops" becomes "ops". Only single segment links get a page. */
+export function caseSlug(c: CaseStudy): string | undefined {
+  const m = /^\/([a-z0-9-]+)$/.exec(c.link ?? "");
+  return m ? m[1] : undefined;
+}
 
 type CaseStudyJson = typeof caseStudyJson;
 type WithParts<T> = Omit<T, "myPart"> & { myPart: Part[] };
@@ -87,6 +104,25 @@ export const caseStudy = caseStudyJson as Omit<CaseStudyJson, "myPart" | "commis
 // The CMS may leave out a list that was emptied, so lists are defaulted here.
 const rawModules = modulesJson as Updated & { modules: Module[] };
 export const gspModules = { ...rawModules, modules: rawModules.modules.map((m) => ({ ...m, myPart: m.myPart ?? [] })) };
+
+/**
+ * The schedule in the home page GSP-01 block, read from the modules marked
+ * "show on home". Modules with the same home order share one row, labelled by
+ * the first one with a home label and showing the least advanced status.
+ */
+export function homeSchedule(): { module: string; status: Status }[] {
+  const shown = gspModules.modules.filter((m) => m.showOnHome).sort((a, b) => (a.homeOrder ?? 0) - (b.homeOrder ?? 0));
+  const rows: { order: number; modules: Module[] }[] = [];
+  for (const m of shown) {
+    const last = rows[rows.length - 1];
+    if (last && last.order === (m.homeOrder ?? 0)) last.modules.push(m);
+    else rows.push({ order: m.homeOrder ?? 0, modules: [m] });
+  }
+  return rows.map(({ modules }) => ({
+    module: modules.find((m) => m.homeLabel)?.homeLabel || modules[0].title,
+    status: modules.map((m) => m.status).reduce((a, b) => (STATUSES.indexOf(b) > STATUSES.indexOf(a) ? b : a)),
+  }));
+}
 
 export function moduleById(id: string): Module {
   const m = gspModules.modules.find((x) => x.id === id);

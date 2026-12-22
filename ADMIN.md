@@ -14,9 +14,9 @@ The sidebar lists one entry per content file.
 | Site, navigation and footer | `content/site.json` | Name, search-engine title, email, booking link, LinkedIn, button and link labels, header navigation, footer line |
 | Home page | `content/home.json` | Hero (with the portrait and facts), evidence band, What I lead tiles, Practice, About, Start a conversation |
 | Notes (writing) | `content/notes.json` | The notes list beside Start a conversation |
-| Case studies | `content/case-studies.json` | The GSP-01 indigo block with its schedule of modules, and the OPS-02 and AI-03 cards |
+| Case studies | `content/case-studies.json` | The GSP-01 indigo block, the OPS-02 and AI-03 cards, and the OPS-02 and AI-03 pages (/ops and /ai) |
 | GSP figures | `content/metrics.json` | The figures on /gsp |
-| GSP modules | `content/gsp-modules.json` | Every GSP module and its status |
+| GSP modules | `content/gsp-modules.json` | Every GSP module and its status, the schedule on /gsp and the schedule in the home page GSP-01 block |
 | GSP case study page | `content/gsp-case-study.json` | Everything else on /gsp |
 | Not shown on the site | `photos.json`, `projects.json`, `ai-work.json`, `archive.json` | Photographs and content from earlier designs, kept so they can come back |
 
@@ -40,7 +40,8 @@ Every section has a **Last updated** date and a **Show "last updated" on the sit
 - **Practice.** The heading, the intro and three columns, numbered 01 to 03 automatically.
 - **About.** The label above the quote, the quote, the bio, the **Career index** (place and years) and the credentials.
 - **Start a conversation.** Each route has a title, a subline and the link on the right, picked from the button list. The footnote sits underneath.
-- **Case studies.** The featured one is the indigo GSP-01 block: label, title, summary, link and the **Schedule of modules** (a module and a status per row). The schedule is written for the home page and does not update from **GSP modules**, so change both when a status moves. The other case studies are the cards: summary, the outcome line under the rule and a status. A card shows "Read the case study" only when it has a link.
+- **Case studies.** The featured one is the indigo GSP-01 block: label, title, summary, link and the schedule heading. Its rows come from **GSP modules** (see below). The other case studies are the cards: summary, the outcome line under the rule and a status. A card shows "Read the case study" only when it has a link.
+- **Case study pages.** Each card's **Link** (for example /ops) is also the address of its page, built from one template. Fill in **Case study page**: the problem, the approach (one paragraph per entry), the outcome (one entry is a paragraph, more become a list, and **Outcome heading** can replace the usual heading, for example "Outcome so far") and **My part**, which is left out when empty. The page shows the card's **Status**, so there is nothing to change twice. The headings, buttons and back link shared by every page are under **Case study page headings and links**. GSP-01 keeps its own page at /gsp.
 - **Notes.** Each post has a title, a date and a link. A post without a link shows its title without a link.
 
 ## The portrait
@@ -58,11 +59,15 @@ The other photographs are kept under **Not shown on the site**, then **Photograp
 
 That one change updates the module schedule on /gsp. For the commission engine, student portal and email automation, it also updates that section's stamp.
 
-The home page schedule in the GSP-01 block groups modules differently, so it has its own statuses under **Case studies**. Update it as well when a status changes.
+It also updates the schedule in the home page GSP-01 block. Three fields on each module control that schedule:
+
+- **Show on home** puts the module on the home page.
+- **Home label** is its wording there, for example "Agent portal, 500+ partners". Empty uses the title.
+- **Home order** is the row position, 1 first. Modules with the same number share one row: the row takes the first home label it finds in that group and shows the least advanced status. For example, permissions, activity log and tasks are all order 3 and read as one row, "Permissions, activity log and tasks".
 
 ## Adding a case study, function or note
 
-- **Case study card:** open **Case studies**, select **Add an entry**, and fill in the reference, title, summary, outcome and status. Drag it into place. Cards sit two to a row.
+- **Case study card:** open **Case studies**, select **Add an entry**, and fill in the reference, title, summary, outcome and status. Give it a link of one word after a slash, for example /hr, and fill in **Case study page**; the page is published at that address on the next build. Drag it into place. Cards sit two to a row.
 - **Function tile:** open **Home page**, then **What I lead**, then **Function tiles**, and add an entry with its reference, for example F-07. Tiles sit three to a row.
 - **Note:** open **Notes (writing)**, add a post with its title, date and link, and drag it to the top.
 

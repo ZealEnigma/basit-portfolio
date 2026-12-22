@@ -10,7 +10,10 @@
         "Designed",
         "Specified",
         "Led"
-      ]
+      ],
+      "showOnHome": true,
+      "homeLabel": "Commission engine",
+      "homeOrder": 6
     },
     {
       "id": "multi-destination-pipeline",
@@ -21,7 +24,10 @@
       "myPart": [
         "Designed",
         "Led"
-      ]
+      ],
+      "showOnHome": true,
+      "homeLabel": "Multi-destination pipeline, 9 destinations",
+      "homeOrder": 1
     },
     {
       "id": "agent-portal",
@@ -32,7 +38,10 @@
       "myPart": [
         "Designed",
         "Led"
-      ]
+      ],
+      "showOnHome": true,
+      "homeLabel": "Agent portal, 500+ partners",
+      "homeOrder": 2
     },
     {
       "id": "student-portal",
@@ -43,7 +52,10 @@
       "myPart": [
         "Designed",
         "Led"
-      ]
+      ],
+      "showOnHome": true,
+      "homeLabel": "Student portal",
+      "homeOrder": 7
     },
     {
       "id": "dashboard",
@@ -55,7 +67,10 @@
         "Designed",
         "Specified",
         "Led"
-      ]
+      ],
+      "showOnHome": false,
+      "homeLabel": "",
+      "homeOrder": 0
     },
     {
       "id": "international-reports",
@@ -67,7 +82,10 @@
         "Designed",
         "Specified",
         "Led"
-      ]
+      ],
+      "showOnHome": true,
+      "homeLabel": "International reports and duplicates log",
+      "homeOrder": 5
     },
     {
       "id": "permissions",
@@ -75,7 +93,10 @@
       "description": "Access set by role, per employee, per agent and by lead status.",
       "scope": "Role, per-employee, agent and lead-status permissions; mandatory and accordion settings per stage.",
       "status": "Live",
-      "myPart": []
+      "myPart": [],
+      "showOnHome": true,
+      "homeLabel": "Permissions, activity log and tasks",
+      "homeOrder": 3
     },
     {
       "id": "activity-log",
@@ -83,7 +104,10 @@
       "description": "One chronological log of every action.",
       "scope": "Staff, Agents and Automation views, with a log drawer in each module.",
       "status": "Live",
-      "myPart": []
+      "myPart": [],
+      "showOnHome": true,
+      "homeLabel": "",
+      "homeOrder": 3
     },
     {
       "id": "tasks",
@@ -91,7 +115,10 @@
       "description": "A board people actually use.",
       "scope": "Today, Tomorrow and Later; assign, snooze and complete from the card; reminders and an 08:30 digest.",
       "status": "Live",
-      "myPart": []
+      "myPart": [],
+      "showOnHome": true,
+      "homeLabel": "",
+      "homeOrder": 3
     },
     {
       "id": "duplicates-log",
@@ -103,7 +130,10 @@
         "Designed",
         "Specified",
         "Led"
-      ]
+      ],
+      "showOnHome": true,
+      "homeLabel": "",
+      "homeOrder": 5
     },
     {
       "id": "upload-and-match",
@@ -111,7 +141,10 @@
       "description": "Spreadsheets matched to GSP records before anything is written.",
       "scope": "Rows matched and confirmed before commit; university sheets mapped to GSP courses.",
       "status": "Live",
-      "myPart": []
+      "myPart": [],
+      "showOnHome": false,
+      "homeLabel": "",
+      "homeOrder": 0
     },
     {
       "id": "lead-attribution",
@@ -119,7 +152,10 @@
       "description": "Campaign data out of spreadsheets.",
       "scope": "Any subset of four attribution fields in one pass.",
       "status": "Live",
-      "myPart": []
+      "myPart": [],
+      "showOnHome": true,
+      "homeLabel": "",
+      "homeOrder": 4
     },
     {
       "id": "email-automation",
@@ -131,7 +167,10 @@
         "Designed",
         "Specified",
         "Led"
-      ]
+      ],
+      "showOnHome": true,
+      "homeLabel": "Email automation and attribution",
+      "homeOrder": 4
     },
     {
       "id": "email-inbox",
@@ -143,7 +182,10 @@
         "Designed",
         "Specified",
         "Led"
-      ]
+      ],
+      "showOnHome": false,
+      "homeLabel": "",
+      "homeOrder": 0
     },
     {
       "id": "help-center",
@@ -151,7 +193,10 @@
       "description": "Support content and compliance.",
       "scope": "Videos, articles and FAQs by audience; WhatsApp captured to the record under UK GDPR.",
       "status": "Specified",
-      "myPart": []
+      "myPart": [],
+      "showOnHome": false,
+      "homeLabel": "",
+      "homeOrder": 0
     },
     {
       "id": "flow-builder",
@@ -161,7 +206,10 @@
       "status": "In build",
       "myPart": [
         "Led"
-      ]
+      ],
+      "showOnHome": false,
+      "homeLabel": "",
+      "homeOrder": 0
     }
   ],
   "lastUpdated": "",

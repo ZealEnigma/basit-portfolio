@@ -33,12 +33,12 @@ Every section also has a **Last updated** date and a **Show "last updated" on th
 
 ## The new fields
 
-- **At a glance rows** (Home page, At a glance panel). One row per line: a label such as "Right to work" and its value. The **Next step row** picks its buttons from a fixed list.
-- **Buttons.** Wherever a section has buttons, you choose from Download CV, Book 30 minutes, Read the GSP case study, Write to me and LinkedIn. Their wording lives under Site and contact, **Button labels**. Their targets come from the contact details there: CV file, booking link, email and LinkedIn URL.
+- **At a glance rows** (Home page, At a glance panel). One row per line: a label such as "Right to work" and its value. On desktop the rows sit in two columns.
+- **Buttons.** Wherever a section has buttons, you choose from Download CV, Book 30 minutes, Read the GSP case study, Write to me and LinkedIn. Their wording lives under Site and contact, **Button labels**. The "GSP" link in the navigation is under **Navigation**; the other navigation links use the section labels. Their targets come from the contact details there: CV file, booking link, email and LinkedIn URL.
 - **Evidence ledger** (Home page, 01 Evidence). Each row has a label ("Leads"), the large value ("around 50,000") and a detail line ("a month, attributed by source"). The two dimension line fields are the mono labels at each end of the line above the ledger.
 - **Practice rows** (Home page, 02 Practice). A title and a description each.
 - **Functions table** (Home page, 03 What I lead). A reference (F-01), the function and the evidence. The column headings are editable too.
-- **Case studies.** Each one follows the same shape: problem, approach (one entry per paragraph), outcome (one entry shows as a sentence, several as a list), my part and status. Switch on **Featured** for the full-width block before the functions table; the others appear after it. **Status stamp** adds a small status label next to the reference.
+- **Case studies.** Each has a reference, a title and **One line**. Switch on **Featured** for the block before the functions table: it also shows the **Outcomes** list, the **Status** text and a link to the full case study. The others appear after the functions table as short cards with a **Status stamp**. The longer write-ups from the previous design are kept under **Not shown on the site**.
 - **Notes.** Each post has a title, a date and a link. A post without a link shows its title without a link. The words in **Linked words in the intro** become a link to the profile.
 
 ## The portrait
@@ -60,7 +60,7 @@ The **Status** text in each case study is written copy and does not update itsel
 
 ## Adding a case study, function or note
 
-- **Case study:** open **Case studies**, select **Add an entry** under Case studies, and fill in the reference, title and sections. Drag it into place.
+- **Case study:** open **Case studies**, select **Add an entry** under Case studies, and fill in the reference, title, one line and status stamp. Drag it into place.
 - **Function:** open **Home page**, then **03 What I lead**, then **Functions**, and add an entry with its reference, for example F-07.
 - **Note:** open **Notes (writing)**, add a post with its title, date and link, and drag it to the top.
 

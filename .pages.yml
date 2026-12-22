@@ -142,8 +142,13 @@ content:
           - { name: readCaseStudy, label: Read the GSP case study, type: string }
           - { name: writeToMe, label: Write to me, type: string }
           - { name: linkedin, label: LinkedIn, type: string }
-          - { name: home, label: Link back to the home page, type: string }
           - { name: skipToContent, label: Skip link (keyboard users), type: string }
+      - name: nav
+        label: Navigation
+        type: object
+        description: The other navigation links use the section labels.
+        fields:
+          - { name: gsp, label: GSP case study link, type: string }
       - { name: colophon, type: text, description: The line in the footer. }
 
   - name: home
@@ -179,12 +184,6 @@ content:
             fields:
               - { name: label, type: string, required: true }
               - { name: value, type: text, required: true }
-          - name: nextStep
-            label: Next step row
-            type: object
-            fields:
-              - { name: label, type: string }
-              - { name: actions, label: Buttons, component: action, list: true }
           - { name: lastUpdated, component: lastUpdated }
           - { name: showLastUpdated, component: showLastUpdated }
       - name: evidence
@@ -290,31 +289,25 @@ content:
     path: content/case-studies.json
     fields:
       - name: labels
-        label: Headings inside each case study
+        label: Headings in the featured case study
         type: object
         fields:
-          - { name: problem, type: string }
-          - { name: approach, type: string }
           - { name: outcome, type: string }
-          - { name: myPart, label: My part, type: string }
           - { name: status, type: string }
       - name: items
         label: Case studies
         type: object
-        description: The featured one appears first, as a full-width block. The rest follow the functions table.
+        description: The featured one appears before the functions table, with its outcomes, status and a link. The rest appear after it as short cards. The longer write-ups are kept under "Not shown on the site".
         list: { collapsible: { collapsed: true, summary: "{fields.ref} · {fields.title}" } }
         fields:
           - { name: ref, type: string, required: true, description: For example GSP-01. }
           - { name: title, type: string, required: true }
           - { name: featured, type: boolean, default: false }
-          - { name: link, type: string, description: Optional page link, for example /gsp. }
-          - { name: problem, type: text }
-          - { name: approach, type: text, list: true, description: One entry per paragraph. }
-          - { name: outcomeLabel, label: Outcome heading override, type: string, description: Optional, for example "Outcome so far". }
-          - { name: outcome, type: text, list: true, description: One entry shows as a sentence; several show as a list. }
-          - { name: myPart, label: My part, type: text }
-          - { name: status, type: text }
-          - { name: stamp, label: Status stamp, component: status, description: Optional stamp next to the reference. }
+          - { name: link, type: string, description: Optional page link for the featured case study, for example /gsp. }
+          - { name: summary, label: One line, type: string, required: true }
+          - { name: outcome, label: Outcomes, type: string, list: true, description: Shown for the featured case study only. }
+          - { name: status, type: text, description: Shown for the featured case study only. }
+          - { name: stamp, label: Status stamp, component: status, description: Shown on the short cards. }
       - { name: lastUpdated, component: lastUpdated }
       - { name: showLastUpdated, component: showLastUpdated }
 
@@ -585,9 +578,21 @@ content:
           - { name: lastUpdated, component: lastUpdated }
           - { name: showLastUpdated, component: showLastUpdated }
       - name: archive
-        label: Principles (previous design)
+        label: Principles and case study write-ups (previous design)
         type: file
         path: content/archive.json
         fields:
           - { name: note, type: string, readonly: true }
           - { name: principles, component: item, list: true }
+          - name: caseStudyDetail
+            label: Case study write-ups (previous design)
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{fields.ref}" } }
+            fields:
+              - { name: ref, type: string }
+              - { name: problem, type: text }
+              - { name: approach, type: text, list: true }
+              - { name: outcomeLabel, label: Outcome heading, type: string }
+              - { name: outcome, type: text, list: true }
+              - { name: myPart, label: My part, type: text }
+              - { name: status, type: text }

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { action, formatDate, site, type ActionKey, type Part, type Status } from "@/lib/content";
+import { action, formatDate, home, notes, site, type ActionKey, type Part, type Status } from "@/lib/content";
 
 /** A page section: a small mono label above the content. */
 export function Section({ id, num, label, children, labelledBy }: { id?: string; num: string; label: string; children: ReactNode; labelledBy?: string }) {
@@ -98,6 +98,42 @@ export function Parts({ parts }: { parts: Part[] }) {
 export function LastUpdated({ lastUpdated, showLastUpdated }: { lastUpdated?: string; showLastUpdated?: boolean }) {
   if (!showLastUpdated || !lastUpdated) return null;
   return <p className="mono updated">{`Last updated ${formatDate(lastUpdated)}`}</p>;
+}
+
+/** Site navigation, the same on every page. Section links point at the home page, so they work from /gsp too. */
+export function Masthead({ current }: { current?: "gsp" }) {
+  const before = [
+    { href: "/#evidence", label: home.evidence.label },
+    { href: "/#practice", label: home.practice.label },
+    { href: "/#lead", label: home.lead.label },
+  ];
+  const after = [
+    { href: "/#about", label: home.about.label },
+    { href: "/#notes", label: notes.label },
+    { href: "/#contact", label: home.contact.label },
+  ];
+  return (
+    <header className="masthead wrap">
+      <Link href="/" className="name">
+        {site.name}
+      </Link>
+      <nav aria-label="Site">
+        {before.map((n) => (
+          <a key={n.href} href={n.href}>
+            {n.label}
+          </a>
+        ))}
+        <Link href="/gsp" aria-current={current === "gsp" ? "page" : undefined}>
+          {site.nav.gsp}
+        </Link>
+        {after.map((n) => (
+          <a key={n.href} href={n.href}>
+            {n.label}
+          </a>
+        ))}
+      </nav>
+    </header>
+  );
 }
 
 export function SkipLink() {

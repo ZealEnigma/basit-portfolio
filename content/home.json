@@ -45,14 +45,6 @@
         "value": "MBA, PMP, CSM, ITIL, Lean Six Sigma; MA, Hochschule Anhalt"
       }
     ],
-    "nextStep": {
-      "label": "Next step",
-      "actions": [
-        "downloadCv",
-        "linkedin",
-        "bookCall"
-      ]
-    },
     "lastUpdated": "",
     "showLastUpdated": false
   },
@@ -79,8 +71,8 @@
       },
       {
         "label": "Leads",
-        "value": "around 50,000",
-        "detail": "a month, attributed by source"
+        "value": "50,000",
+        "detail": "leads a month, attributed by source"
       },
       {
         "label": "Events",
@@ -154,7 +146,7 @@
         {
           "ref": "F-06",
           "title": "Growth and commercial operations",
-          "evidence": "Designed the event fair system, from registration and automated emails to support outreach, attendance and hand-off into the sales pipeline: 37,000+ event leads in the H1 2026 season alone, up from about 9,900 a year earlier, across two event seasons a year; now the template each season runs on, including ten fairs planned for 2027; onboarding for 500+ partner organisations across 7 markets; commission claims and payouts consolidated across 2 companies"
+          "evidence": "An event system from registration to sales pipeline: 37,000+ event leads in H1 2026; template for every season. 500+ partners onboarding; commission across 2 companies."
         }
       ]
     },

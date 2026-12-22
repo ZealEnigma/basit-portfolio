@@ -1,16 +1,6 @@
 import Link from "next/link";
-import { Actions, ActionLink, Colophon, LastUpdated, Photo, Section, SkipLink, StatusStamp } from "@/components/field";
+import { Actions, ActionLink, Colophon, LastUpdated, Masthead, Photo, Section, SkipLink, StatusStamp } from "@/components/field";
 import { caseStudies, formatDate, home, notes, site, type CaseStudy } from "@/lib/content";
-
-/** Section anchors, in page order. Labels come from content/home.json and content/notes.json. */
-const NAV = [
-  { href: "#evidence", label: home.evidence.label },
-  { href: "#practice", label: home.practice.label },
-  { href: "#lead", label: home.lead.label },
-  { href: "#about", label: home.about.label },
-  { href: "#notes", label: notes.label },
-  { href: "#contact", label: home.contact.label },
-];
 
 export default function Home() {
   const { intro, atAGlance, evidence, practice, lead, about, contact } = home;
@@ -20,18 +10,7 @@ export default function Home() {
   return (
     <>
       <SkipLink />
-      <header className="masthead wrap">
-        <Link href="/" className="name">
-          {site.name}
-        </Link>
-        <nav aria-label="Sections">
-          {NAV.map((n) => (
-            <a key={n.href} href={n.href}>
-              {n.label}
-            </a>
-          ))}
-        </nav>
-      </header>
+      <Masthead />
 
       <main id="main">
         <Section id="introduction" num="00" label={intro.label}>
@@ -57,16 +36,6 @@ export default function Home() {
                   <dd>{r.value}</dd>
                 </div>
               ))}
-              <div className="span">
-                <dt className="mono">{atAGlance.nextStep.label}</dt>
-                <dd>
-                  <div className="actions">
-                    {atAGlance.nextStep.actions.map((a) => (
-                      <ActionLink key={a} name={a} />
-                    ))}
-                  </div>
-                </dd>
-              </div>
             </dl>
           </div>
           <LastUpdated {...atAGlance} />
@@ -113,9 +82,7 @@ export default function Home() {
         <Section id="lead" num="03" label={lead.label}>
           <p className="lede">{lead.intro}</p>
           {featured.map((c) => (
-            <article key={c.ref} className="flagship" aria-labelledby={`case-${c.ref}`}>
-              <CaseBody c={c} />
-            </article>
+            <FlagshipCase key={c.ref} c={c} />
           ))}
           <table className="schedule">
             <thead>
@@ -141,9 +108,7 @@ export default function Home() {
           </table>
           <div className="case-pair">
             {others.map((c) => (
-              <article key={c.ref} aria-labelledby={`case-${c.ref}`}>
-                <CaseBody c={c} />
-              </article>
+              <CaseCard key={c.ref} c={c} />
             ))}
           </div>
           <LastUpdated {...lead} />
@@ -221,11 +186,47 @@ function NotesIntro() {
   );
 }
 
-/** A case study in the shared shape: problem, approach, outcome, my part, status. */
-function CaseBody({ c }: { c: CaseStudy }) {
+/** The featured case study, compact: one line, the outcomes, the status and a link to the full case study. */
+function FlagshipCase({ c }: { c: CaseStudy }) {
   const L = caseStudies.labels;
   return (
-    <div className="case">
+    <article className="flagship" aria-labelledby={`case-${c.ref}`}>
+      <div className="case">
+        <span className="mono">{c.ref}</span>
+        <h3 id={`case-${c.ref}`} className="h-item">
+          {c.title}
+        </h3>
+        <p>{c.summary}</p>
+        <div>
+          <p className="mono">{L.status}</p>
+          <p style={{ marginTop: 4 }}>{c.status}</p>
+        </div>
+        {c.link ? (
+          <div className="actions">
+            <Link href={c.link} className="btn primary">
+              {site.actions.readCaseStudy}
+            </Link>
+          </div>
+        ) : null}
+      </div>
+      {c.outcome.length ? (
+        <div className="case">
+          <p className="mono">{L.outcome}</p>
+          <ul>
+            {c.outcome.map((o) => (
+              <li key={o}>{o}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </article>
+  );
+}
+
+/** A short case study card: reference, title, one line and a status stamp. */
+function CaseCard({ c }: { c: CaseStudy }) {
+  return (
+    <article className="case" aria-labelledby={`case-${c.ref}`}>
       <div className="case-head">
         <span className="mono">{c.ref}</span>
         {c.stamp ? <StatusStamp status={c.stamp} /> : null}
@@ -233,51 +234,7 @@ function CaseBody({ c }: { c: CaseStudy }) {
       <h3 id={`case-${c.ref}`} className="h-item">
         {c.title}
       </h3>
-      <dl>
-        <div>
-          <dt className="mono">{L.problem}</dt>
-          <dd>{c.problem}</dd>
-        </div>
-        <div>
-          <dt className="mono">{L.approach}</dt>
-          <dd>
-            {c.approach.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </dd>
-        </div>
-        <div>
-          <dt className="mono">{c.outcomeLabel || L.outcome}</dt>
-          <dd>
-            {c.outcome.length > 1 ? (
-              <ul>
-                {c.outcome.map((o) => (
-                  <li key={o}>{o}</li>
-                ))}
-              </ul>
-            ) : (
-              c.outcome[0]
-            )}
-          </dd>
-        </div>
-        {c.myPart ? (
-          <div>
-            <dt className="mono">{L.myPart}</dt>
-            <dd>{c.myPart}</dd>
-          </div>
-        ) : null}
-        <div>
-          <dt className="mono">{L.status}</dt>
-          <dd>{c.status}</dd>
-        </div>
-      </dl>
-      {c.link ? (
-        <div className="actions">
-          <Link href={c.link} className="btn primary">
-            {site.actions.readCaseStudy}
-          </Link>
-        </div>
-      ) : null}
-    </div>
+      <p>{c.summary}</p>
+    </article>
   );
 }

@@ -9,7 +9,7 @@
   "hero": {
     "headline": "The system of record a seven-country business",
     "headlineEmphasis": "runs on.",
-    "intro": "A proprietary admissions, partner and finance platform I took from ideation and HTML prototypes to production, then brought in-house. It serves both sides of the business: B2B, where 500+ partner agents submit and track their students’ applications and see their commission, and B2C, where students apply directly, with a student portal about to launch. Counsellors, compliance and finance work from the same record, and a new destination is configuration rather than a rebuild.",
+    "intro": "A proprietary admissions, partner and finance platform I took from ideation and HTML prototypes to production, then brought in-house. It serves both sides of the business: B2B, where 500+ partner agents submit and track their students’ applications and see their commission, and B2C, where students apply directly, with a student portal in delivery. Counsellors, compliance and finance work from the same record, and a new destination is configuration rather than a rebuild.",
     "lastUpdated": "",
     "showLastUpdated": false,
     "label": "Overview"
@@ -118,7 +118,7 @@
           "Designed",
           "Led"
         ],
-        "description": "The B2C side, launching soon."
+        "description": "The B2C side, in delivery."
       },
       {
         "area": "Commission engine",
@@ -379,7 +379,7 @@
       },
       {
         "title": "Students",
-        "description": "A student portal for direct applicants, launching soon, showing only what the platform actually holds."
+        "description": "A student portal for direct applicants, in delivery, showing only what the platform actually holds."
       },
       {
         "title": "Checked, not assumed",
@@ -419,7 +419,7 @@
   },
   "footer": {
     "eyebrow": "B2B and B2C · Walkthrough on request",
-    "headline": "Used by staff, partner agents and, soon, students.",
+    "headline": "Used by staff and partner agents, with a student portal in delivery.",
     "text": "I am glad to walk through the platform, the prototypes and the thinking behind any module on a call.",
     "ctaLabel": "Book a walkthrough",
     "backLabel": "Back to home"

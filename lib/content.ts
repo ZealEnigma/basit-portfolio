@@ -37,12 +37,9 @@ export type CaseStudy = {
   title: string;
   featured?: boolean;
   link?: string;
-  problem: string;
-  approach: string[];
-  outcomeLabel?: string;
+  summary: string;
   outcome: string[];
-  myPart?: string;
-  status: string;
+  status?: string;
   stamp?: Status | "";
 };
 
@@ -54,14 +51,13 @@ const rawHome = homeJson as typeof homeJson;
 export const home = {
   ...rawHome,
   intro: { ...rawHome.intro, actions: (rawHome.intro.actions ?? []) as ActionKey[] },
-  atAGlance: { ...rawHome.atAGlance, nextStep: { ...rawHome.atAGlance.nextStep, actions: (rawHome.atAGlance.nextStep.actions ?? []) as ActionKey[] } },
   contact: { ...rawHome.contact, routes: rawHome.contact.routes as { title: string; description: string; action: ActionKey }[] },
 };
 
 const rawCaseStudies = caseStudiesJson as Updated & { labels: typeof caseStudiesJson.labels; items: CaseStudy[] };
 export const caseStudies = {
   ...rawCaseStudies,
-  items: rawCaseStudies.items.map((c) => ({ ...c, approach: c.approach ?? [], outcome: c.outcome ?? [] })),
+  items: rawCaseStudies.items.map((c) => ({ ...c, outcome: c.outcome ?? [] })),
 };
 
 type CaseStudyJson = typeof caseStudyJson;

@@ -124,6 +124,11 @@ img {
   color: var(--umber);
   padding: 6px 0;
 }
+.masthead nav a[aria-current="page"] {
+  color: var(--charcoal);
+  text-decoration: underline;
+  text-decoration-color: var(--laterite);
+}
 .masthead nav a:hover {
   color: var(--laterite);
   text-decoration: underline;
@@ -247,7 +252,7 @@ img {
   padding: 12px 18px;
   border-bottom: 1px solid var(--rule);
 }
-/* At a glance: label and value pairs in two columns; the next step row spans both. */
+/* At a glance: label and value pairs in two columns, one on phones. */
 .rows {
   margin: 0;
   display: grid;
@@ -263,9 +268,9 @@ img {
 .rows > div:nth-child(odd) {
   border-right: 1px solid var(--rule);
 }
-.rows > div.span {
-  grid-column: 1 / -1;
-  border-right: 0;
+/* The panel's own border closes the last row in each column. */
+.rows > div:last-child,
+.rows > div:nth-last-child(2):nth-child(odd) {
   border-bottom: 0;
 }
 .rows dt {
@@ -376,11 +381,12 @@ img {
   border: 1px solid var(--rule);
   padding: clamp(20px, 3vw, 36px);
 }
-/* The flagship runs full width, so its sections sit in two columns. */
-.flagship .case dl {
+/* Compact flagship: summary, status and link on the left, outcomes on the right. */
+.flagship {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 48px;
+  gap: 24px 48px;
+  align-items: start;
 }
 .case {
   display: flex;
@@ -415,6 +421,7 @@ img {
 .case-pair > article {
   border: 1px solid var(--rule);
   padding: 24px;
+  gap: 10px;
 }
 .case-head {
   display: flex;
@@ -625,7 +632,7 @@ ol.cells {
     padding-bottom: 27px;
   }
   .intro,
-  .flagship .case dl,
+  .flagship,
   .case-pair,
   .routes,
   .rows {
@@ -633,6 +640,9 @@ ol.cells {
   }
   .rows > div:nth-child(odd) {
     border-right: 0;
+  }
+  .rows > div:nth-last-child(2):nth-child(odd) {
+    border-bottom: 1px solid var(--rule);
   }
   .intro .portrait {
     max-width: 220px;

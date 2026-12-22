@@ -19,8 +19,10 @@
     "readCaseStudy": "Read the GSP case study",
     "writeToMe": "Write to me",
     "linkedin": "LinkedIn",
-    "home": "Home",
     "skipToContent": "Skip to content"
   },
-  "colophon": "Set in Spectral, IBM Plex Sans and IBM Plex Mono. Kept current through a content system I built for myself."
+  "colophon": "Set in Spectral, IBM Plex Sans and IBM Plex Mono. Kept current through a content system I built for myself.",
+  "nav": {
+    "gsp": "GSP"
+  }
 }

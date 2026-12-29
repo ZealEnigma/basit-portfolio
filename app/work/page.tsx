@@ -33,7 +33,7 @@ export default function WorkPage() {
               <p className="e2-mono" style={label}>
                 {`${f.ref} · ${f.title}`}
               </p>
-              <BigFigure of={f} />
+              <BigFigure of={f} count />
               <p style={{ margin: 0, fontSize: 15, color: "#33363D" }}>{f.line}</p>
             </article>
           ))}

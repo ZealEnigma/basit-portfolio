@@ -38,13 +38,13 @@ export function PageIntro({ heading, intro }: { heading: string; intro?: string 
 
 type Figure = { figurePrefix?: string; figureCount: number; figureSuffix?: string; figureUnit?: string };
 
-/** The big serif figure; the number counts up once when it appears. */
-export function BigFigure({ of }: { of: Figure }) {
+/** The big serif figure. With count, the number counts up once when it appears. */
+export function BigFigure({ of, count = false }: { of: Figure; count?: boolean }) {
   const { figurePrefix, figureCount, figureSuffix, figureUnit } = of;
   return (
     <p className="e2-serif e2-big" style={{ margin: "8px 0 0", fontWeight: 300, lineHeight: 1, color: "#1F2A44" }}>
       {figurePrefix}
-      <span data-count={figureCount}>{figureCount.toLocaleString("en-GB")}</span>
+      <span data-count={count ? figureCount : undefined}>{figureCount.toLocaleString("en-GB")}</span>
       {figureSuffix}
       {figureUnit ? (
         <>

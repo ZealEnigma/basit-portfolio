@@ -49,6 +49,15 @@
       }
     ]
   },
+  "clientCard": {
+    "label": "Client engagement · Dec 2026",
+    "title": "CRM readiness for a student recruitment agency",
+    "meta": "Independent consultant · 10-hour fixed engagement",
+    "body": "An agency working with sub-agents needed its new student recruitment CRM ready for its first live intake in January 2027. I tested the full student journey from first enquiry to enrolment, then configured the stage rules, automations, permissions and staff assignments needed to run it. I also designed the commission process, separating what universities owe the agency from what the agency owes its sub-agents, with each sub-agent seeing only its own payments.",
+    "outcome": "A complete workflow, guides for each role and a prioritised set of engineering recommendations, so the client knows what works now, what must be built before launch and what can wait.",
+    "testimonial": "",
+    "testimonialAttribution": ""
+  },
   "lastUpdated": "",
   "showLastUpdated": false
 }

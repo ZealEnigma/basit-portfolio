@@ -1,12 +1,12 @@
 import { ThreeRoutes } from "@/components/drawings";
 import { LastUpdated } from "@/components/field";
 import { label, PageFrame, PageIntro, pageMetadata } from "@/components/page";
-import { practice } from "@/lib/content";
+import { practice, type ClientCard } from "@/lib/content";
 
 export const metadata = pageMetadata(practice.seo, "/practice");
 
 export default function PracticePage() {
-  const { engagement } = practice;
+  const { engagement, clientCard } = practice;
 
   return (
     <PageFrame page="practice">
@@ -50,8 +50,40 @@ export default function PracticePage() {
             </li>
           ))}
         </ol>
+        <div className="g" data-io style={{ marginTop: 48 }}>
+          <EngagementCard c={clientCard} />
+        </div>
         <LastUpdated {...practice} />
       </section>
     </PageFrame>
+  );
+}
+
+/** A client engagement, in the style of the case cards on /work. */
+function EngagementCard({ c }: { c: ClientCard }) {
+  return (
+    <article className="card rv e2-card" style={{ gridColumn: "1 / span 8", border: "1px solid #1A1C20", padding: "28px 32px", display: "flex", flexDirection: "column", gap: 12 }}>
+      <p className="e2-mono" style={label}>
+        {c.label}
+      </p>
+      <h2 className="e2-serif" style={{ margin: 0, fontWeight: 400, fontSize: 28, lineHeight: 1.15, color: "#1F2A44" }}>
+        {c.title}
+      </h2>
+      {c.meta ? <p style={{ margin: 0, fontSize: 14, color: "#4A4E57" }}>{c.meta}</p> : null}
+      <p style={{ margin: 0, fontSize: 15, color: "#33363D" }}>{c.body}</p>
+      {c.outcome ? <p style={{ margin: 0, paddingTop: 12, borderTop: "1px solid #CFC9BE", fontSize: 15, color: "#1A1C20" }}>{c.outcome}</p> : null}
+      {c.testimonial ? (
+        <figure style={{ margin: 0, paddingTop: 12, borderTop: "1px solid #CFC9BE", display: "flex", flexDirection: "column", gap: 8 }}>
+          <blockquote className="e2-serif" style={{ margin: 0, fontStyle: "italic", fontWeight: 300, fontSize: 22, lineHeight: 1.35, color: "#1F2A44" }}>
+            {c.testimonial}
+          </blockquote>
+          {c.testimonialAttribution ? (
+            <figcaption className="e2-mono" style={label}>
+              {c.testimonialAttribution}
+            </figcaption>
+          ) : null}
+        </figure>
+      ) : null}
+    </article>
   );
 }

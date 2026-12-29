@@ -286,6 +286,18 @@ content:
               - { name: label, type: string, description: "Shown in capitals, for example First, Then or Or." }
               - { name: title, type: string, required: true }
               - { name: description, type: text }
+      - name: clientCard
+        label: Client engagement card
+        type: object
+        description: Under How an engagement works. Do not name the client.
+        fields:
+          - { name: label, type: string, required: true, description: Shown in capitals. }
+          - { name: title, type: string, required: true }
+          - { name: meta, label: Line under the title, type: string }
+          - { name: body, type: text, required: true }
+          - { name: outcome, type: text, description: The line under the rule. }
+          - { name: testimonial, type: text, description: Optional. Left out when empty. }
+          - { name: testimonialAttribution, label: Testimonial attribution, type: string, description: Optional. Only shows with a testimonial. }
       - { name: lastUpdated, component: lastUpdated }
       - { name: showLastUpdated, component: showLastUpdated }
 

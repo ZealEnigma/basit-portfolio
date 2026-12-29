@@ -67,6 +67,17 @@ export type LeadFunction = {
   line: string;
 };
 
+/** The client engagement card on /practice. The testimonial is left out when empty. */
+export type ClientCard = {
+  label: string;
+  title: string;
+  meta?: string;
+  body: string;
+  outcome?: string;
+  testimonial?: string;
+  testimonialAttribution?: string;
+};
+
 export const site = siteJson;
 export const metrics = metricsJson;
 export const notes = { ...notesJson, posts: notesJson.posts ?? [] };
@@ -81,6 +92,7 @@ export const practice = {
   ...practiceJson,
   rows: practiceJson.rows ?? [],
   engagement: { ...practiceJson.engagement, steps: practiceJson.engagement.steps ?? [] },
+  clientCard: practiceJson.clientCard as ClientCard,
 };
 export const about = { ...aboutJson, bio: aboutJson.bio ?? [], career: aboutJson.career ?? [] };
 export const contact = { ...contactJson, routes: (contactJson.routes ?? []) as { title: string; subline: string; action: ActionKey }[] };

@@ -4,6 +4,10 @@
 // design-neutral so a future redesign can read the same files.
 import siteJson from "@/content/site.json";
 import homeJson from "@/content/home.json";
+import workJson from "@/content/work.json";
+import practiceJson from "@/content/practice.json";
+import aboutJson from "@/content/about.json";
+import contactJson from "@/content/contact.json";
 import caseStudiesJson from "@/content/case-studies.json";
 import notesJson from "@/content/notes.json";
 import metricsJson from "@/content/metrics.json";
@@ -61,20 +65,25 @@ export type LeadFunction = {
   figureSuffix?: string;
   figureUnit?: string;
   line: string;
-  detail?: string;
 };
 
 export const site = siteJson;
 export const metrics = metricsJson;
 export const notes = { ...notesJson, posts: notesJson.posts ?? [] };
 
-const rawHome = homeJson as typeof homeJson;
 export const home = {
-  ...rawHome,
-  hero: { ...rawHome.hero, actions: (rawHome.hero.actions ?? []) as ActionKey[], facts: rawHome.hero.facts ?? [] },
-  lead: { ...rawHome.lead, functions: (rawHome.lead.functions ?? []) as LeadFunction[] },
-  contact: { ...rawHome.contact, routes: rawHome.contact.routes as { title: string; subline: string; action: ActionKey }[] },
+  ...homeJson,
+  hero: { ...homeJson.hero, actions: (homeJson.hero.actions ?? []) as ActionKey[], facts: homeJson.hero.facts ?? [] },
+  doorways: { ...homeJson.doorways, cards: homeJson.doorways.cards ?? [] },
 };
+export const work = { ...workJson, functions: (workJson.functions ?? []) as LeadFunction[] };
+export const practice = {
+  ...practiceJson,
+  rows: practiceJson.rows ?? [],
+  engagement: { ...practiceJson.engagement, steps: practiceJson.engagement.steps ?? [] },
+};
+export const about = { ...aboutJson, bio: aboutJson.bio ?? [], career: aboutJson.career ?? [] };
+export const contact = { ...contactJson, routes: (contactJson.routes ?? []) as { title: string; subline: string; action: ActionKey }[] };
 
 const rawCaseStudies = caseStudiesJson as Updated & { items: CaseStudy[]; pageLabels: CaseStudyLabels };
 export const caseStudies = {
@@ -106,7 +115,7 @@ const rawModules = modulesJson as Updated & { modules: Module[] };
 export const gspModules = { ...rawModules, modules: rawModules.modules.map((m) => ({ ...m, myPart: m.myPart ?? [] })) };
 
 /**
- * The schedule in the home page GSP-01 block, read from the modules marked
+ * The schedule in the GSP-01 block on /work, read from the modules marked
  * "show on home". Modules with the same home order share one row, labelled by
  * the first one with a home label and showing the least advanced status.
  */

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { action, formatDate, notes, site, type ActionKey, type Part, type Status } from "@/lib/content";
 
-/** Status colours on paper: the home page case cards and the case study pages. */
+/** Status colours on paper: the case cards on /work and the case study pages. */
 export const ON_CARD: Record<Status, string> = {
   Live: "#4F6347",
   "In delivery": "#4F6347",
@@ -111,21 +111,21 @@ export function LastUpdated({ lastUpdated, showLastUpdated }: { lastUpdated?: st
   return <p className="mono updated">{`Last updated ${formatDate(lastUpdated)}`}</p>;
 }
 
+export type PageKey = "home" | "work" | "practice" | "about" | "contact" | "gsp" | "case";
+
 /**
- * Site header from design/e2-reference.html, on every page. On the home page the
- * links jump to sections; elsewhere they go back to the home page sections, and
- * GSP opens the case study.
+ * Site header from design/e2-reference.html, on every page. The current page is
+ * underlined; /gsp and the case study pages belong to Work.
  */
-export function SiteHeader({ page }: { page: "home" | "gsp" | "case" }) {
+export function SiteHeader({ page }: { page: PageKey }) {
   const home = page === "home";
-  const to = (id: string) => (home ? `#${id}` : `/#${id}`);
-  const links = [
-    { href: to("lead"), label: site.nav.work },
-    { href: home ? "#gsp" : "/gsp", label: site.nav.gsp, current: page === "gsp" },
-    { href: to("practice"), label: site.nav.practice },
-    { href: to("about"), label: site.nav.about },
-    { href: to("contact"), label: site.nav.contact, accent: true },
+  const links: { key: PageKey; href: string; label: string; accent?: boolean }[] = [
+    { key: "work", href: "/work", label: site.nav.work },
+    { key: "practice", href: "/practice", label: site.nav.practice },
+    { key: "about", href: "/about", label: site.nav.about },
+    { key: "contact", href: "/contact", label: site.nav.contact, accent: true },
   ];
+  const current = (key: PageKey) => (key === page ? "page" : key === "work" && (page === "gsp" || page === "case") ? "true" : undefined);
   return (
     <header className="e2-header">
       <div className="e2-wrap" style={{ paddingTop: 22 }}>
@@ -135,7 +135,7 @@ export function SiteHeader({ page }: { page: "home" | "gsp" | "case" }) {
           </a>
           <div className="e2-mono" style={{ display: "flex", flexWrap: "wrap", gap: 28, fontSize: 12, letterSpacing: "0.08em" }}>
             {links.map((l) => (
-              <a key={l.label} href={l.href} aria-current={l.current ? "page" : undefined} style={{ textDecoration: l.current ? "underline" : "none", color: l.accent ? "#A4502F" : undefined }}>
+              <a key={l.label} href={l.href} aria-current={current(l.key)} style={{ textDecoration: current(l.key) ? "underline" : "none", color: l.accent ? "#A4502F" : undefined }}>
                 {l.label}
               </a>
             ))}

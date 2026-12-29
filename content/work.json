@@ -1,0 +1,70 @@
+{
+  "seo": {
+    "title": "Work | Basit Azeez",
+    "description": "Six functions Basit Azeez leads, from operating model to AI adoption, with case studies on GSP, the Monday.com operating system and the AI Foundation."
+  },
+  "heading": "What I lead",
+  "intro": "Six functions, in order of strength. The platforms are evidence, not the limit.",
+  "drawing": {
+    "title": "The platform at work",
+    "text": "A student record travels the pipeline whilst the modules beneath it carry the load, without a single screenshot."
+  },
+  "functions": [
+    {
+      "ref": "F-01",
+      "title": "Operating model and transformation",
+      "figurePrefix": "",
+      "figureCount": 7,
+      "figureSuffix": "",
+      "figureUnit": "countries",
+      "line": "Intake, prioritisation, release governance and reporting across 9 offices."
+    },
+    {
+      "ref": "F-02",
+      "title": "AI adoption and governance",
+      "figurePrefix": "",
+      "figureCount": 13,
+      "figureSuffix": "/16",
+      "figureUnit": "criteria",
+      "line": "168 automated tests and 13 of 16 criteria passed on the first staging run of a multi-tenant AI platform across 3 companies; Milestone 1 sign-off pending."
+    },
+    {
+      "ref": "F-03",
+      "title": "Systems, integration and attribution",
+      "figurePrefix": "",
+      "figureCount": 50000,
+      "figureSuffix": "",
+      "figureUnit": "leads a month",
+      "line": "Attributed from external platforms into the CRM; 4 enterprise migrations."
+    },
+    {
+      "ref": "F-04",
+      "title": "Platform and product delivery",
+      "figurePrefix": "1 → ",
+      "figureCount": 9,
+      "figureSuffix": "",
+      "figureUnit": "destinations",
+      "line": "In six months, on a proprietary platform holding 300,000+ records."
+    },
+    {
+      "ref": "F-05",
+      "title": "Adoption and change",
+      "figurePrefix": "",
+      "figureCount": 500,
+      "figureSuffix": "+",
+      "figureUnit": "agents trained",
+      "line": "And a Microsoft 365 migration with zero critical downtime."
+    },
+    {
+      "ref": "F-06",
+      "title": "Growth and commercial operations",
+      "figurePrefix": "",
+      "figureCount": 37000,
+      "figureSuffix": "+",
+      "figureUnit": "event leads",
+      "line": "In H1 2026, from an event system that is now the template for every season."
+    }
+  ],
+  "lastUpdated": "",
+  "showLastUpdated": false
+}

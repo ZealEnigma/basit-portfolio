@@ -1,0 +1,40 @@
+{
+  "seo": {
+    "title": "About | Basit Azeez",
+    "description": "Basit Azeez trained as an architect in Nigeria and Germany, then moved into operations with Getir and Study Now. Career, credentials and writing."
+  },
+  "heading": "Architect by training. Operator by choice.",
+  "intro": "From architecture in Nigeria and Germany to operations in London.",
+  "drawing": {
+    "title": "Architect to operator",
+    "text": "A floor plan redraws itself as an operating model: the same discipline, a different building."
+  },
+  "quote": "I draw how an organisation should run before anyone builds it, and I judge the result by how people live in it after handover.",
+  "bio": [
+    "I trained as an architect in Nigeria and Germany, with an MA from Hochschule Anhalt in Dessau.",
+    "I moved into operations with the founding team for Getir in Germany, then built Study Now's technology, business systems and operations function from nothing."
+  ],
+  "careerLabel": "Career",
+  "career": [
+    {
+      "place": "Study Now, London",
+      "years": "2023 to now"
+    },
+    {
+      "place": "Getir, Germany",
+      "years": "2021 to 2022"
+    },
+    {
+      "place": "Development Hub, Germany",
+      "years": "2020 to 2021"
+    },
+    {
+      "place": "Architecture, Nigeria and Germany",
+      "years": "2010 to 2021"
+    }
+  ],
+  "credentialsLabel": "Credentials",
+  "credentials": "MBA, PMP, CSM, ITIL, Lean Six Sigma; MA, Hochschule Anhalt",
+  "lastUpdated": "",
+  "showLastUpdated": false
+}

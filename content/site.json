@@ -24,13 +24,12 @@
   },
   "nav": {
     "work": "Work",
-    "gsp": "GSP",
     "practice": "Practice",
     "about": "About",
     "contact": "Contact"
   },
   "footer": {
-    "line": "No tracking cookies · visits counted anonymously · set in Spectral, IBM Plex Sans and IBM Plex Mono",
+    "line": "No tracking cookies",
     "linkedin": "LinkedIn",
     "substack": "Substack"
   }

@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "Contact | Basit Azeez",
+    "description": "Contact Basit Azeez about a head of role, advice on a platform or AI build, or something else. Replies within two working days."
+  },
+  "heading": "Start a conversation",
+  "intro": "Choose the route closest to what you need.",
+  "drawing": {
+    "title": "Three routes, one person",
+    "text": "Whatever brings you here, it reaches the same desk."
+  },
+  "routes": [
+    {
+      "title": "Hiring for a head of role",
+      "subline": "Operations, business systems, product operations or AI transformation.",
+      "action": "downloadCv"
+    },
+    {
+      "title": "Advice on a platform or AI build",
+      "subline": "A 30 minute call, then a written scope.",
+      "action": "bookCall"
+    },
+    {
+      "title": "Something else",
+      "subline": "Speaking, writing, a partnership or a venture.",
+      "action": "writeToMe"
+    }
+  ],
+  "footnote": "I reply within two working days.",
+  "lastUpdated": "",
+  "showLastUpdated": false
+}

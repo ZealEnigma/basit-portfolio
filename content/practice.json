@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "Practice | Basit Azeez",
+    "description": "Systems and tech stack reviews, platforms and automation, and governed AI adoption. Every engagement starts with a discovery call and has a written scope."
+  },
+  "heading": "Practice",
+  "intro": "A few engagements alongside leadership work, each with a written scope.",
+  "drawing": {
+    "title": "Three routes from one conversation",
+    "text": "Every engagement starts with a discovery call, then takes the route the problem needs."
+  },
+  "servicesLabel": "Services",
+  "rows": [
+    {
+      "title": "Systems and tech stack review",
+      "description": "What you pay for, where it overlaps and where work falls between tools. You get a current state map, the cost of overlap and a prioritised plan to simplify."
+    },
+    {
+      "title": "Platforms, integration and automation",
+      "description": "CRMs, portals and workflows shaped around how your teams work, joined by webhooks and APIs so data moves once. Prototypes before code, release governance after."
+    },
+    {
+      "title": "AI adoption, governed",
+      "description": "A pipeline of use cases with business cases, delivered with confidence thresholds, human review and an audit trail. Measured on use, not demos."
+    }
+  ],
+  "engagement": {
+    "heading": "How an engagement works",
+    "steps": [
+      {
+        "label": "First",
+        "title": "Discovery call",
+        "description": "A 30 minute call about the problem and what a good result looks like."
+      },
+      {
+        "label": "Then",
+        "title": "Rate card",
+        "description": "For standard work."
+      },
+      {
+        "label": "Or",
+        "title": "Fixed quote",
+        "description": "For a defined project, sent in 3 working days."
+      },
+      {
+        "label": "Or",
+        "title": "Growth and Systems Audit",
+        "description": "For when the problem needs mapping before the work is scoped."
+      }
+    ]
+  },
+  "clientCard": {
+    "label": "Client engagement · Dec 2026",
+    "title": "CRM readiness for a student recruitment agency",
+    "meta": "Independent consultant · 10-hour fixed engagement",
+    "body": "An agency working with sub-agents needed its new student recruitment CRM ready for its first live intake in January 2027. I tested the full student journey from first enquiry to enrolment, then configured the stage rules, automations, permissions and staff assignments needed to run it. I also designed the commission process, separating what universities owe the agency from what the agency owes its sub-agents, with each sub-agent seeing only its own payments.",
+    "outcome": "A complete workflow, guides for each role and a prioritised set of engineering recommendations, so the client knows what works now, what must be built before launch and what can wait.",
+    "testimonial": "",
+    "testimonialAttribution": ""
+  },
+  "lastUpdated": "",
+  "showLastUpdated": false
+}

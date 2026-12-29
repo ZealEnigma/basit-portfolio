@@ -1035,3 +1035,107 @@ ol.cells {
     text-align: left !important;
   }
 }
+
+/* ==========================================================================
+   Page illustrations (design/illustrations-reference.html). The finished
+   drawing is the default state; the class "in" draws it once. Text and drawing
+   sit side by side from 1280px, where the drawing is wide enough to keep its
+   labels at 11px or more. Under 840px the simpler narrow version shows instead.
+   ========================================================================== */
+.drawing {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 48px;
+  align-items: center;
+  padding: 40px 0;
+  border-top: 1px solid #cfc9be;
+}
+.drawing.plain {
+  border-top: 0;
+}
+.drawing svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.drawing svg.narrow {
+  display: none;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.drawing .lbl {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  fill: #6b4a33;
+}
+.drawing .nm {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 13px;
+  fill: #1a1c20;
+}
+@keyframes drawing-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes drawing-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes drawing-travel {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+.drawing.in .d {
+  stroke-dasharray: 1;
+  animation: drawing-draw 1.4s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+.drawing.in .f {
+  animation: drawing-fade 0.6s ease both;
+}
+.drawing.in .d2 {
+  animation-delay: 0.5s;
+}
+.drawing.in .d3 {
+  animation-delay: 0.9s;
+}
+.drawing.in .d4 {
+  animation-delay: 1.3s;
+}
+.drawing .dot {
+  offset-path: path("M70 120 H690");
+  offset-distance: 0%;
+}
+.drawing .narrow .dot {
+  offset-path: path("M20 46 H280");
+}
+.drawing.in .dot {
+  animation: drawing-travel 7s linear 1.6s infinite;
+}
+@media (max-width: 1279px) {
+  .drawing {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+@media (max-width: 839px) {
+  .drawing svg.wide {
+    display: none;
+  }
+  .drawing svg.narrow {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawing.in .d,
+  .drawing.in .f,
+  .drawing.in .dot {
+    animation: none;
+  }
+}

@@ -3,9 +3,10 @@
 import { useEffect } from "react";
 
 /**
- * Motion for the home page, from design/e2-reference.html. Sections marked
+ * Motion for the E2 pages, from design/e2-reference.html. Sections marked
  * data-io get the class "in" once, at a 0.25 threshold; big numbers marked
  * data-count count up once over 900ms; the reading bar follows the scroll.
+ * Page illustrations marked data-draw draw themselves once, at a 0.3 threshold.
  * Without JavaScript, or with reduced motion, everything shows its final state.
  */
 export function Motion() {
@@ -41,6 +42,17 @@ export function Motion() {
     );
     document.querySelectorAll("[data-io]").forEach((el) => io.observe(el));
 
+    const draw = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add("in");
+          draw.unobserve(e.target);
+        }),
+      { threshold: 0.3 },
+    );
+    document.querySelectorAll("[data-draw]").forEach((el) => draw.observe(el));
+
     const onScroll = () => {
       const d = document.documentElement;
       const max = d.scrollHeight - d.clientHeight;
@@ -51,6 +63,7 @@ export function Motion() {
 
     return () => {
       io.disconnect();
+      draw.disconnect();
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
